@@ -1,0 +1,308 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://metaclaw.local/schemas/canonical-extraction/2.0/canonical-extraction.schema.yaml
+title: MetaClaw Canonical Extraction Bundle
+description: Deterministic, provenance-carrying extraction of one production solver skill into validated SimIR with an explicit adapter loss report.
+type: object
+required:
+  - schema
+  - metadata
+  - source
+  - canonical
+  - simir
+  - validation
+additionalProperties: false
+properties:
+  schema:
+    type: object
+    required:
+      - name
+      - version
+    additionalProperties: false
+    properties:
+      name:
+        const: metaclaw.canonical_extraction
+      version:
+        const: '2.0'
+  metadata:
+    type: object
+    required:
+      - created_at
+      - generator
+      - content_sha256
+    additionalProperties: false
+    properties:
+      created_at:
+        type: string
+        format: date-time
+      generator:
+        type: object
+        required:
+          - name
+          - version
+        additionalProperties: false
+        properties:
+          name:
+            const: metaclaw.hfss_skill_to_simir
+          version:
+            const: '2.0'
+      content_sha256:
+        $ref: '#/$defs/Sha256'
+  source:
+    type: object
+    required:
+      - path
+      - sha256
+      - hash_basis
+      - skill_key
+      - hfss_pattern
+      - document
+    additionalProperties: false
+    properties:
+      path:
+        type: string
+        minLength: 1
+        pattern: '^(?!/)(?![A-Za-z]:)(?!.*\\)(?!.*(?:^|/)\.\.(?:/|$)).+$'
+        description: Normalized repository-relative source path.
+      sha256:
+        $ref: '#/$defs/Sha256'
+      hash_basis:
+        const: metaclaw.canonical-extraction-yaml/2
+      skill_key:
+        type: string
+        minLength: 1
+      hfss_pattern:
+        const: passive_cuboid
+      profile_schema_version:
+        const: '1.0.0'
+      document:
+        type: object
+  canonical:
+    type: object
+    required:
+      - sha256
+      - document
+    additionalProperties: false
+    properties:
+      sha256:
+        $ref: '#/$defs/Sha256'
+      document:
+        type: object
+  simir:
+    type: object
+    required:
+      - semantic_sha256
+      - document
+    additionalProperties: false
+    properties:
+      semantic_sha256:
+        $ref: '#/$defs/Sha256'
+      document:
+        type: object
+  validation:
+    type: object
+    required:
+      - source_accounting
+      - canonical
+      - simir
+      - hfss_adapter
+      - canonical_simir
+      - extraction
+    additionalProperties: false
+    properties:
+      source_accounting:
+        type: object
+        required:
+          - mapped
+          - cross_checked
+          - ignored
+        additionalProperties: false
+        properties:
+          mapped:
+            $ref: '#/$defs/SourceDispositions'
+          cross_checked:
+            $ref: '#/$defs/SourceDispositions'
+          ignored:
+            $ref: '#/$defs/SourceDispositions'
+      canonical:
+        $ref: '#/$defs/SuccessfulValidation'
+      simir:
+        $ref: '#/$defs/SuccessfulValidation'
+      hfss_adapter:
+        type: object
+        required:
+          - adapter_id
+          - compatible
+          - compatibility_status
+          - severity_counts
+          - losses
+        additionalProperties: false
+        properties:
+          adapter_id:
+            const: hfss_pyaedt
+          compatible:
+            const: true
+          compatibility_status:
+            enum:
+              - compatible
+              - compatible_with_information
+              - compatible_with_warnings
+          severity_counts:
+            type: object
+            required:
+              - info
+              - warning
+              - error
+            additionalProperties: false
+            properties:
+              info:
+                type: integer
+                minimum: 0
+              warning:
+                type: integer
+                minimum: 0
+              error:
+                const: 0
+          losses:
+            type: array
+            items:
+              $ref: '#/$defs/AdapterLoss'
+      canonical_simir:
+        type: object
+        required:
+          - consistent
+          - errors
+        additionalProperties: false
+        properties:
+          consistent:
+            const: true
+          errors:
+            type: array
+            maxItems: 0
+            items:
+              type: string
+      extraction:
+        type: object
+        required:
+          - status
+          - normalizations
+          - losses
+        additionalProperties: false
+        properties:
+          status:
+            enum:
+              - complete
+              - complete_with_information
+              - complete_with_warnings
+          normalizations:
+            type: array
+            items:
+              $ref: '#/$defs/Normalization'
+          losses:
+            type: array
+            items:
+              $ref: '#/$defs/ExtractionLoss'
+$defs:
+  SourceDispositions:
+    type: array
+    items:
+      type: object
+      required:
+        - path
+        - reason
+      additionalProperties: false
+      properties:
+        path:
+          type: string
+          minLength: 1
+        reason:
+          type: string
+          minLength: 1
+  SuccessfulValidation:
+    type: object
+    required:
+      - valid
+      - errors
+    additionalProperties: false
+    properties:
+      valid:
+        const: true
+      errors:
+        type: array
+        maxItems: 0
+        items:
+          type: string
+  Sha256:
+    type: string
+    pattern: '^[0-9a-f]{64}$'
+  AdapterLoss:
+    type: object
+    required:
+      - severity
+      - code
+      - message
+      - simir_path
+      - unsupported_value
+      - recommended_action
+    additionalProperties: false
+    properties:
+      severity:
+        enum:
+          - info
+          - warning
+          - error
+      code:
+        type: string
+        minLength: 1
+      message:
+        type: string
+        minLength: 1
+      simir_path:
+        type: string
+      unsupported_value: {}
+      recommended_action:
+        type: string
+  Normalization:
+    type: object
+    required:
+      - target
+      - source
+      - rule
+    additionalProperties: false
+    properties:
+      target:
+        type: string
+        minLength: 1
+      source:
+        type: string
+        minLength: 1
+      rule:
+        type: string
+        minLength: 1
+  ExtractionLoss:
+    type: object
+    required:
+      - path
+      - severity
+      - code
+      - message
+      - unsupported_value
+      - recommended_action
+    additionalProperties: false
+    properties:
+      path:
+        type: string
+      severity:
+        enum:
+          - info
+          - warning
+          - error
+      code:
+        type: string
+        minLength: 1
+      message:
+        type: string
+        minLength: 1
+      unsupported_value: {}
+      recommended_action:
+        type: string
+        minLength: 1

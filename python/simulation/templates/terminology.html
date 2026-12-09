@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/static/yaml-data.js" nonce="{{ csp_nonce }}"></script>
+<link rel="stylesheet" href="/static/metahz-theme.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MetaClaw Terminology Library</title>
+<script nonce="{{ csp_nonce }}" src="/static/control-auth.js"></script>
+<link rel="stylesheet" href="/static/terminology-library.css">
+<style nonce="{{ csp_nonce }}">:root{color-scheme:light}</style>
+<script nonce="{{ csp_nonce }}" src="/static/terminology-library.js" defer></script>
+<link rel="stylesheet" href="/static/metahz-runtime-theme.css">
+</head>
+<body class="mh-runtime mh-page-terminology">
+<link rel="stylesheet" href="../static/metaclaw-nav.css">
+<div id="mcnav-root"></div>
+<script nonce="{{ csp_nonce }}" src="../static/metaclaw-nav.js"></script>
+<main class="tl-shell"
+ data-api-catalog="/api/terminology/catalog"
+ data-api-search="/api/terminology/search"
+ data-api-verify="/api/terminology/verify"
+ data-api-translate="/api/terminology/translate">
+  <header class="tl-header">
+    <div>
+      <p class="tl-eyebrow">THE SIMULATION REFERENCE</p>
+      <h1>MetaClaw Terminology Library</h1>
+      <p class="tl-lead">Understand the physics. Find the right term in every solver.</p>
+    </div>
+    <a class="tl-button tl-secondary" href="/#simulation">Plan a simulation ↗</a>
+  </header>
+  <div class="tl-library-status"><p id="catalogStatus" role="status">Loading the terminology registry…</p><button id="retryCatalog" class="tl-link" type="button" hidden>Retry connection</button></div>
+  <nav class="tl-tabs" aria-label="Library sections">
+    <button type="button" data-panel="browse" aria-current="page">Explore concepts</button>
+    <button type="button" data-panel="translate">Translate terminology</button>
+    <button type="button" data-panel="coverage">Vocabulary coverage</button>
+  </nav>
+
+  <section id="browsePanel" aria-label="Explore concepts">
+    <div class="tl-searchbar">
+      <label for="searchInput">Search definitions, aliases, or solver API names</label>
+      <div class="tl-search-input"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Try wave port, permittivity, S-parameters, create_box…" autocomplete="off" maxlength="200"><button type="button" id="clearSearch" class="tl-link">Clear</button></div>
+    </div>
+    <div class="tl-examples" aria-label="Suggested searches"><span>Start with</span><button type="button" data-query="wave port">Wave ports</button><button type="button" data-query="permittivity">Materials</button><button type="button" data-query="Floquet">Periodic structures</button><button type="button" data-query="S-parameters">S-parameters</button></div>
+    <div class="tl-explorer">
+      <aside class="tl-browser" aria-label="Concept browser">
+        <div class="tl-filters"><label for="category">Category</label><label for="vocabularyFilter">Vocabulary</label><select id="category" disabled><option value="">All categories</option></select><select id="vocabularyFilter" disabled><option value="">All vocabularies</option></select></div>
+        <p id="searchStatus" role="status" class="tl-small">Loading concepts…</p><div id="conceptList" class="tl-concept-list" aria-label="Matching concepts"></div>
+      </aside>
+      <article id="conceptDetail" class="tl-detail" aria-label="Concept details"><div class="tl-empty"><h2>A common language for simulation</h2><p>Choose a concept to read its definition and compare how solvers name it.</p></div></article>
+    </div>
+  </section>
+
+  <section id="translatePanel" aria-label="Translate terminology" hidden>
+    <div class="tl-section-title"><div><p class="tl-eyebrow">CROSS-SOLVER REFERENCE</p><h2>Same concept. Different vocabulary.</h2><p>Translate a term or configuration keys through the canonical registry. Values and units are preserved; a translated configuration still needs a solver-specific implementation.</p></div></div>
+    <div class="tl-translation-grid">
+      <form id="translateForm" class="tl-card"><fieldset id="translationFields" disabled><legend class="tl-sr-only">Translation inputs</legend>
+        <div class="tl-mode"><label><input type="radio" name="mode" value="term" checked> Single term</label><label><input type="radio" name="mode" value="config"> Configuration object</label></div>
+        <div class="tl-fields"><div><label for="source">Source vocabulary</label><select id="source"></select></div><div><label for="target">Target vocabulary</label><select id="target"></select></div></div>
+        <p id="versionHint" class="tl-small"></p>
+        <div id="termField"><label for="term">Term or canonical concept</label><input id="term" value="Wave Port" maxlength="500" list="termSuggestions"><datalist id="termSuggestions"></datalist><label for="representation">Representation</label><select id="representation"><option value="term">Display term</option><option value="config">Configuration key / API path</option></select></div>
+        <div id="configField" hidden><label for="config">YAML configuration object</label><textarea id="config" rows="7" spellcheck="false">setup.props.Frequency: 2.4GHz</textarea><p class="tl-small">Nested objects are accepted. Output uses flat dotted keys. This does not convert values, units, expressions, geometry, or solver files.</p></div>
+        <details class="tl-advanced"><summary>Versions and disambiguation</summary><div class="tl-fields"><div><label for="sourceVersion">Source product/API version (optional)</label><input id="sourceVersion" maxlength="64"></div><div><label for="targetVersion">Target product/API version (optional)</label><input id="targetVersion" maxlength="64"></div></div><label for="context">Disambiguation context (YAML, optional)</label><textarea id="context" rows="3" spellcheck="false">{}</textarea><p class="tl-small">Use scope, physics, or canonical_prefix to select a meaning. Conditional mappings state their requirements in the result.</p><label class="tl-check"><input id="strict" type="checkbox" checked> Strict: report unresolved keys as incomplete</label><label class="tl-check"><input id="modelAssist" type="checkbox"> Use configured Ollama only for ambiguity</label><p class="tl-small">Optional model assistance only selects among registry candidates. Configuration translation is deterministic.</p></details>
+        <div class="tl-actions"><button id="translateBtn" type="submit" class="tl-button">Translate</button><button id="verifyBtn" type="button" class="tl-button tl-secondary">Compare pair coverage</button></div>
+      </fieldset></form>
+      <div class="tl-card tl-result-card"><p id="translateStatus" role="status">Choose the source and target vocabulary to begin.</p><div id="translateOutput"><div class="tl-empty"><h3>A traceable translation</h3><p>See the canonical meaning, native term, mapping conditions, and any unresolved choices here.</p></div></div><div id="resultActions" class="tl-actions" hidden><button type="button" id="copyResult" class="tl-button tl-secondary">Copy result</button><button type="button" id="downloadResult" class="tl-link">Download report YAML</button></div></div>
+    </div>
+  </section>
+
+  <section id="coveragePanel" aria-label="Vocabulary coverage" hidden><div class="tl-section-title"><div><p class="tl-eyebrow">WHAT THE REGISTRY KNOWS</p><h2>Vocabulary coverage</h2><p>Each vocabulary records its mapped terms, documented versions, and sources. A registered adapter is separate from an installed and licensed solver.</p></div></div><div id="coverageSummary" class="tl-stats"></div><div id="coverageCards" class="tl-coverage-grid"></div></section>
+  <footer class="tl-footer">Definitions and mappings are a reference for building simulation workflows; these APIs never launch a solver. <a href="/">Runtime dashboard</a></footer>
+  <noscript><p>This library needs JavaScript to search and translate. Enable JavaScript and reload.</p></noscript>
+</main>
+<footer class="mh-copyright"><span>©2026 MetaHz.ai. All rights reserved.</span><a href="https://metahz.ai/license">Copyright &amp; license</a></footer>
+</body>
+</html>

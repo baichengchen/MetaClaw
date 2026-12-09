@@ -1,0 +1,1031 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://metaclaw.org/schemas/canonical-ir-1.0.0.json
+title: MetaClaw Canonical Intermediate Representation
+description: Domain-general, engine-agnostic description of a metasurface/metamaterial unit cell for simulation across RF, optics, and acoustics solvers.
+type: object
+required:
+  - schema_version
+  - physics_domain
+  - unit_cell
+  - layers
+  - frequency
+  - outputs
+additionalProperties: false
+properties:
+  schema_version:
+    const: '1.0.0'
+    description: Version of the MetaClaw canonical IR contract. Producers must emit this field explicitly.
+  physics_domain:
+    enum:
+      - rf
+      - electromagnetics
+      - optics
+      - acoustics
+    description: Primary physics domain — determines which material properties are required and which solvers are compatible.
+  unit_cell:
+    type: object
+    required:
+      - width_mm
+      - height_mm
+    properties:
+      width_mm:
+        type: number
+        exclusiveMinimum: 0
+        description: Cell period in X (mm)
+      height_mm:
+        type: number
+        exclusiveMinimum: 0
+        description: Cell period in Y (mm)
+      depth_mm:
+        type: number
+        exclusiveMinimum: 0
+        description: Cell extent in Z if non-planar (mm)
+  layers:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      required:
+        - name
+        - role
+        - material
+        - thickness_mm
+      properties:
+        name:
+          type: string
+          description: Human label (e.g. ground, substrate, superstrate, resonator)
+        role:
+          enum:
+            - metal
+            - dielectric
+            - air_gap
+            - fluid
+            - elastic_solid
+          description: Physical role in the stack
+        material:
+          type: string
+          description: Material name
+        thickness_mm:
+          type: number
+          minimum: 0
+        eps_r:
+          type: number
+          exclusiveMinimum: 0
+          description: Relative permittivity (RF/EM dielectrics)
+        mu_r:
+          type: number
+          exclusiveMinimum: 0
+          default: 1.0
+          description: Relative permeability (RF/EM)
+        loss_tangent:
+          type: number
+          minimum: 0
+          description: Dielectric loss tangent (RF/EM)
+        sigma_S_m:
+          type: number
+          minimum: 0
+          description: Electrical conductivity in S/m (RF/EM metals)
+        refractive_index:
+          type: number
+          exclusiveMinimum: 0
+          description: Real part of refractive index n (optics)
+        extinction_coeff:
+          type: number
+          minimum: 0
+          description: Imaginary part of refractive index k (optics)
+        wavelength_nm:
+          type: number
+          exclusiveMinimum: 0
+          description: Reference wavelength for n,k values (optics)
+        dispersive:
+          type: boolean
+          default: false
+          description: Whether n,k vary with wavelength (optics)
+        dispersion_model:
+          enum:
+            - constant
+            - sellmeier
+            - drude
+            - lorentz
+            - tabulated
+          description: Dispersion model type (optics)
+        dispersion_data:
+          type: object
+          description: Dispersion model coefficients (optics)
+          additionalProperties: true
+        density_kg_m3:
+          type: number
+          exclusiveMinimum: 0
+          description: Mass density in kg/m³ (acoustics)
+        speed_m_s:
+          type: number
+          exclusiveMinimum: 0
+          description: Speed of sound in m/s (acoustics)
+        damping:
+          type: number
+          minimum: 0
+          description: Acoustic damping coefficient (acoustics)
+        bulk_modulus_Pa:
+          type: number
+          exclusiveMinimum: 0
+          description: Bulk modulus in Pa (acoustics fluids)
+        youngs_modulus_Pa:
+          type: number
+          exclusiveMinimum: 0
+          description: Young's modulus in Pa (acoustics solids)
+        poissons_ratio:
+          type: number
+          minimum: 0
+          maximum: 0.5
+          description: Poisson's ratio (acoustics solids)
+        parametric:
+          type: object
+          description: If this layer has a swept dimension
+          properties:
+            field:
+              type: string
+              description: Which property is swept (e.g. thickness_mm)
+            min:
+              type: number
+            max:
+              type: number
+            steps:
+              type: integer
+              minimum: 2
+          required:
+            - field
+            - min
+            - max
+        repeat:
+          type: integer
+          minimum: 1
+          default: 1
+          description: Number of identical copies of this layer
+  pattern:
+    enum:
+      - none
+      - patch
+      - split_ring
+      - meander
+      - cross_slot
+      - cross_dipole
+      - huygens
+      - strip
+      - nanopillar
+      - nanodisk
+      - nanorod
+      - v_antenna
+      - grating
+      - bullseye
+      - helmholtz
+      - labyrinthine
+      - membrane
+      - coiled
+      - perforated_plate
+    default: none
+    description: 'Geometry pattern family. RF: patch/split_ring/etc. Optics: nanopillar/nanodisk/etc. Acoustics: helmholtz/labyrinthine/etc.'
+  pattern_params:
+    type: object
+    description: Pattern-specific parameters (engine translators interpret these)
+    additionalProperties: true
+  boundaries:
+    type: object
+    properties:
+      xy:
+        enum:
+          - periodic
+          - pml
+          - pec
+          - pmc
+          - rigid
+          - impedance
+          - radiation
+        default: periodic
+      z_min:
+        enum:
+          - pec
+          - pml
+          - open
+          - periodic
+          - rigid
+          - impedance
+          - radiation
+        default: pec
+      z_top:
+        enum:
+          - open
+          - pml
+          - pec
+          - periodic
+          - rigid
+          - impedance
+          - radiation
+        default: open
+    default:
+      xy: periodic
+      z_min: pec
+      z_top: open
+  excitation:
+    type: object
+    description: Source / excitation configuration
+    properties:
+      type:
+        enum:
+          - floquet_port
+          - waveguide_port
+          - lumped_port
+          - coaxial_port
+          - plane_wave
+          - gaussian_beam
+          - dipole
+          - point_source
+          - piston_source
+        description: 'Excitation type. RF: floquet/waveguide/lumped. Optics: plane_wave/gaussian_beam. Acoustics: plane_wave/point_source.'
+      location:
+        enum:
+          - top
+          - bottom
+          - both
+          - custom
+      deembed_mm:
+        type: number
+        minimum: 0
+        default: 0
+      deembed_ref:
+        enum:
+          - cuboid_top
+          - cuboid_bottom
+        default: cuboid_top
+      polarization:
+        enum:
+          - TE
+          - TM
+          - LHCP
+          - RHCP
+          - linear_x
+          - linear_y
+          - unpolarized
+        description: Wave polarization (EM/optics)
+      angle_theta_deg:
+        type: number
+        description: Incidence angle from normal (degrees)
+      angle_phi_deg:
+        type: number
+        description: Azimuthal incidence angle (degrees)
+      beam_waist_mm:
+        type: number
+        exclusiveMinimum: 0
+        description: Gaussian beam waist radius (optics)
+      numerical_aperture:
+        type: number
+        exclusiveMinimum: 0
+        description: NA of focused beam (optics)
+  ports:
+    type: array
+    description: Legacy port definition (use 'excitation' for new designs). Kept for backward compatibility with existing RF skills.
+    items:
+      type: object
+      required:
+        - type
+        - location
+      properties:
+        type:
+          enum:
+            - floquet
+            - waveguide
+            - lumped
+            - coaxial
+        location:
+          enum:
+            - top
+            - bottom
+            - both
+        deembed_mm:
+          type: number
+          minimum: 0
+          default: 0
+        deembed_ref:
+          enum:
+            - cuboid_top
+            - cuboid_bottom
+          default: cuboid_top
+  frequency:
+    type: object
+    description: Operating frequency. Use center_ghz for RF/EM, center_thz for optics, center_hz for acoustics. At least one center field required.
+    properties:
+      center_ghz:
+        type: number
+        exclusiveMinimum: 0
+        description: Center frequency in GHz (RF/EM)
+      span_ghz:
+        type: number
+        minimum: 0
+      start_ghz:
+        type: number
+        exclusiveMinimum: 0
+      stop_ghz:
+        type: number
+        exclusiveMinimum: 0
+      step_ghz:
+        type: number
+        exclusiveMinimum: 0
+      center_thz:
+        type: number
+        exclusiveMinimum: 0
+        description: Center frequency in THz (optics)
+      span_thz:
+        type: number
+        minimum: 0
+      start_thz:
+        type: number
+        exclusiveMinimum: 0
+      stop_thz:
+        type: number
+        exclusiveMinimum: 0
+      wavelength_nm:
+        type: number
+        exclusiveMinimum: 0
+        description: Center wavelength in nm (optics, alternative to center_thz)
+      wavelength_start_nm:
+        type: number
+        exclusiveMinimum: 0
+      wavelength_stop_nm:
+        type: number
+        exclusiveMinimum: 0
+      center_hz:
+        type: number
+        exclusiveMinimum: 0
+        description: Center frequency in Hz (acoustics)
+      span_hz:
+        type: number
+        minimum: 0
+      start_hz:
+        type: number
+        exclusiveMinimum: 0
+      stop_hz:
+        type: number
+        exclusiveMinimum: 0
+      sweep_points:
+        type: integer
+        minimum: 2
+        description: Number of frequency samples for a requested span or start/stop sweep.
+      sweep_type:
+        enum:
+          - Interpolating
+          - Discrete
+          - Fast
+        description: Explicit HFSS sweep algorithm when the canonical record is lowered to HFSS.
+  outputs:
+    type: array
+    items:
+      enum:
+        - S11
+        - S12
+        - S21
+        - S22
+        - phase_S11
+        - phase_S21
+        - gain
+        - reflectance
+        - transmittance
+        - absorptance
+        - phase_reflection
+        - phase_transmission
+        - diffraction_efficiency
+        - polarization_conversion
+        - far_field
+        - near_field
+        - field_profile
+        - transmission_loss
+        - absorption_coefficient
+        - insertion_loss
+        - impedance
+        - path_gain
+        - channel_impulse_response
+        - delay_spread
+    minItems: 1
+    description: 'Requested output quantities. RF: S-parameters. Optics: reflectance/transmittance/efficiency. Acoustics: TL/absorption.'
+  design_flags:
+    type: object
+    properties:
+      transmissive:
+        type: boolean
+        default: false
+      ground_plane:
+        type: boolean
+        default: true
+      is_unit_cell:
+        type: boolean
+        default: true
+      reconfigurable:
+        type: boolean
+        default: false
+      polarization_rotating:
+        type: boolean
+        default: false
+      tunable:
+        type: boolean
+        default: false
+        description: Active tuning element (varactor, PIN, phase-change, etc.)
+      nonlinear:
+        type: boolean
+        default: false
+        description: Nonlinear material response
+      chiral:
+        type: boolean
+        default: false
+        description: Chirality / circular dichroism
+  solver_hints:
+    type: object
+    description: Optional hints for solver selection and configuration
+    properties:
+      preferred_method:
+        enum:
+          - fem
+          - fdtd
+          - rcwa
+          - mom
+          - bem
+          - tlm
+          - tmm
+          - ray_tracing
+        description: Preferred numerical method
+      mesh_resolution:
+        type: string
+        enum:
+          - coarse
+          - normal
+          - fine
+          - adaptive
+        default: normal
+      symmetry:
+        type: array
+        items:
+          enum:
+            - x
+            - 'y'
+            - z
+            - rotational
+        description: Symmetry planes to exploit
+      max_memory_gb:
+        type: number
+        description: Memory budget for the solver
+      gpu_preferred:
+        type: boolean
+        default: false
+  application_context:
+    type: object
+    description: High-level research task metadata. Optional but useful for cross-domain foundation-model workflows and paper indexing.
+    properties:
+      task_type:
+        type: string
+        description: Primary task, e.g. coverage_optimization, localization, health_sensing, imaging, beamforming, deployment_validation
+      objective:
+        type: string
+        description: Natural-language summary of the design or sensing objective
+      metrics:
+        type: array
+        items:
+          type: string
+        description: Target metrics such as gain, accuracy, throughput, latency, absorption, efficiency
+      target_metrics:
+        type: array
+        items:
+          type: string
+        description: Alias for metrics used by paper extraction and older records
+      domain_tags:
+        type: array
+        items:
+          type: string
+        description: Freeform cross-disciplinary tags
+  modality:
+    type: object
+    description: Signal or sensing modality tags for cross-disciplinary retrieval and digital-twin routing.
+    properties:
+      primary:
+        type: string
+        description: Primary modality, e.g. mmwave, wifi, rf, optics, acoustics, sub_thz, rfid, satellite
+      secondary:
+        type: array
+        items:
+          type: string
+        description: Secondary modalities or fused channels
+      bands:
+        type: array
+        items:
+          type: string
+        description: Named bands or channel families, e.g. WiGig, Ka-band, visible, ultrasound
+      data_sources:
+        type: array
+        items:
+          type: string
+        description: Measurement or sensor sources such as CSI, radar_cube, image, video, imu, telemetry, VNA_trace
+  model_stack:
+    type: object
+    description: Optional AI/model metadata attached to the physical design or sensing pipeline.
+    properties:
+      family:
+        type: string
+        description: Model family, e.g. federated, transformer, foundation_model, llm, diffusion, nerf, surrogate
+      backbone:
+        type: string
+        description: Named backbone or model identifier
+      training_mode:
+        type: string
+        description: Training or adaptation mode, e.g. offline, federated, continual, personalization, test_time_adaptation
+      deployment_target:
+        type: string
+        description: Deployment target, e.g. mobile_cpu, mobile_gpu, npu, edge_server, gpu_cluster
+      synthetic_data:
+        type: boolean
+        default: false
+        description: Whether synthetic or simulation-generated data is used
+      uses_synthetic_data:
+        type: boolean
+        default: false
+      multimodal_fusion:
+        type: boolean
+        default: false
+        description: Whether the model fuses multiple modalities
+      uses_multimodal_fusion:
+        type: boolean
+        default: false
+      signal_text_alignment:
+        type: boolean
+        default: false
+        description: Whether the workflow aligns signals with text or language supervision
+      uses_signal_text_alignment:
+        type: boolean
+        default: false
+      hardware_in_the_loop:
+        type: boolean
+        default: false
+        description: Whether the workflow includes hardware-in-the-loop evaluation
+      uses_hardware_in_loop:
+        type: boolean
+        default: false
+  control_loop:
+    type: object
+    description: Optional closed-loop control metadata for programmable surfaces, adaptive sensing, or scene-aware retuning.
+    properties:
+      closed_loop:
+        type: boolean
+        default: false
+      controller_type:
+        type: string
+        description: Controller or policy family, e.g. heuristic, optimization, rl, llm_agent
+      feedback_sources:
+        type: array
+        items:
+          type: string
+        description: Feedback channels such as csi, radar_trace, camera, touchstone, telemetry
+      observation_sources:
+        type: array
+        items:
+          type: string
+        description: Observation channels such as CSI, camera, radar, user_feedback, telemetry
+      control_target:
+        type: string
+        description: What is being controlled, e.g. surface phase, beam, route, imaging configuration
+      update_policy:
+        type: string
+        description: Update policy such as static, periodic, event_driven, adaptive, agentic
+      retune_interval_ms:
+        type: number
+        minimum: 0
+        description: Retune interval in milliseconds for adaptive systems
+      retuning_interval_ms:
+        type: number
+        exclusiveMinimum: 0
+        description: Retune interval in milliseconds for adaptive systems
+      adaptation_target:
+        type: string
+        description: What is being adapted, e.g. phase_profile, beam_direction, topology, schedule
+  fabrication:
+    type: object
+    description: Fabrication metadata and manufacturability notes.
+    properties:
+      process:
+        type: string
+        description: Process such as pcb, fdm_3d_print, mjf, photolithography, cnc, laser_cut
+      material_system:
+        type: string
+        description: Fabrication-oriented material stack label
+      material_library:
+        type: array
+        items:
+          type: string
+        description: Named fabrication materials or stock
+      tolerance_mm:
+        type: number
+        minimum: 0
+        description: Representative fabrication tolerance in millimeters
+      postprocess:
+        type: array
+        items:
+          type: string
+        description: Post-processing steps such as plating, curing, assembly, soldering
+      fabricated:
+        type: boolean
+        description: Whether a fabricated artifact exists
+      manufacturable:
+        type: boolean
+        description: Whether the current design has been judged manufacturable
+  measurement:
+    type: object
+    description: Measurement and validation metadata for sim-to-real workflows.
+    properties:
+      artifact_types:
+        type: array
+        items:
+          type: string
+        description: Measurement artifact types such as touchstone, sigmf, csv, vna_trace, radar_cube
+      instrument_types:
+        type: array
+        items:
+          type: string
+        description: Instrument classes such as VNA, SDR, radar, camera, IMU, spectrum_analyzer
+      hardware_in_loop:
+        type: boolean
+        default: false
+      calibration_required:
+        type: boolean
+        default: false
+      dataset_refs:
+        type: array
+        items:
+          type: string
+        description: External or internal dataset references
+      file_refs:
+        type: array
+        items:
+          type: string
+        description: Relative or absolute references to measurement artifacts
+      measurement_files:
+        type: array
+        items:
+          type: string
+        description: Attached or expected measurement artifacts
+      measured:
+        type: boolean
+        description: Whether the work reports measured results
+  deployment:
+    type: object
+    description: Deployment metadata for room-scale, wearable, vehicular, or infrastructure settings.
+    properties:
+      environment_type:
+        type: string
+        description: Environment class such as indoor_room, warehouse, wearable, vehicular, satellite_link
+      mounting_surface:
+        type: string
+        description: Surface or anchor, e.g. wall, ceiling, floor, body, desktop, vehicle
+      mounting_type:
+        type: string
+        description: How the surface or device is mounted, e.g. wall, ceiling, body, pcb, handheld
+      mobility:
+        type: string
+        description: Mobility class such as static, handheld, vehicular, aerial
+      power_budget_mw:
+        type: number
+        minimum: 0
+        description: Representative power budget in milliwatts
+      latency_budget_ms:
+        type: number
+        minimum: 0
+        description: Representative end-to-end latency budget in milliseconds
+      real_world_validated:
+        type: boolean
+        description: Whether the deployment was validated beyond the bench
+  digital_twin:
+    type: object
+    description: Bridge metadata for scene-level deployment and digital-twin export.
+    properties:
+      scene_ref:
+        type: string
+        description: Scene or deployment record reference
+      scene_kind:
+        type: string
+        description: Scene class such as unit_cell, room, building, body, vehicle, satellite
+      surface_instance:
+        type: object
+        description: Mounted surface instance metadata
+        properties:
+          instance_id:
+            type: string
+          source_ref:
+            type: string
+            description: Reference to the originating skill, paper, or canonical block
+          mount_reference:
+            type: string
+            description: Named anchor or destination surface in the scene
+          mount_surface:
+            type: string
+            description: Concrete mount surface such as wall, ceiling, body, or vehicle
+          mount_pos:
+            type: array
+            items:
+              type: number
+            minItems: 3
+            maxItems: 3
+            description: 'Mount position in scene coordinates [x, y, z]'
+          mount_orientation_deg:
+            type: array
+            items:
+              type: number
+            minItems: 3
+            maxItems: 3
+            description: 'Mount orientation in degrees [rx, ry, rz]'
+          rows:
+            type: integer
+            minimum: 1
+          cols:
+            type: integer
+            minimum: 1
+      surface_instance_ref:
+        type: string
+        description: Mounted surface instance reference
+      control_profile:
+        type: object
+        properties:
+          mode:
+            type: string
+            description: Control mode such as passive, static_tuned, scheduled, adaptive, networked
+          controller_ref:
+            type: string
+            description: Reference to the control module, agent, or policy
+      deployment_constraints:
+        type: object
+        properties:
+          max_power_w:
+            type: number
+            minimum: 0
+          max_mass_g:
+            type: number
+            minimum: 0
+          max_latency_ms:
+            type: number
+            minimum: 0
+      twin_format:
+        type: string
+        description: Target twin format, e.g. metaclaw_twin_v1, usd, json_scene
+      twin_fidelity:
+        type: string
+        description: Coarse fidelity class such as unit_cell, room_scale, hardware_in_loop
+      sync_mode:
+        type: string
+        description: Synchronization style such as static_snapshot, manual_update, streaming
+  multiphysics:
+    type: object
+    description: Optional versioned multiphysics problem graph. Legacy canonical records remain valid when this block is absent.
+    required:
+      - schema_version
+      - problem_id
+      - template
+      - geometry
+      - coordinate_system
+      - mesh
+      - physics_nodes
+      - coupling_edges
+      - materials
+      - requested_fields
+      - quantities_of_interest
+      - solver_fidelity
+      - units
+    additionalProperties: true
+    allOf:
+      - if:
+          required:
+            - physics_nodes
+          properties:
+            physics_nodes:
+              minItems: 2
+        then:
+          properties:
+            coupling_edges:
+              minItems: 1
+    properties:
+      schema_name:
+        const: metaclaw.multiphysics_problem
+      schema_version:
+        const: '1.0'
+      problem_id:
+        type: string
+        pattern: '^[A-Za-z][A-Za-z0-9_.:-]*$'
+      template:
+        type: object
+        required:
+          - id
+          - version
+        additionalProperties: false
+        properties:
+          id:
+            enum:
+              - rf_nearfield_probe
+              - rf_farfield_probe
+              - rf_heat_thermal_expansion
+              - joule_heat_thermal_expansion
+          version:
+            type: string
+      parameters:
+        type: object
+        additionalProperties: true
+      geometry:
+        type: object
+        minProperties: 1
+        additionalProperties: true
+      coordinate_system:
+        type: object
+        minProperties: 1
+        additionalProperties: true
+      mesh:
+        type: object
+        minProperties: 1
+        additionalProperties: true
+      physics_nodes:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required:
+            - id
+            - kind
+            - required_module
+          additionalProperties: true
+          properties:
+            id:
+              type: string
+            kind:
+              type: string
+            required_module:
+              type: string
+            dependent_variables:
+              type: array
+              items:
+                type: string
+            material_fields:
+              type: array
+              items:
+                type: string
+      coupling_edges:
+        type: array
+        items:
+          type: object
+          required:
+            - id
+            - kind
+            - source
+            - target
+          additionalProperties: true
+          properties:
+            id:
+              type: string
+            kind:
+              type: string
+            source:
+              type: string
+            target:
+              type: string
+            direction:
+              enum:
+                - directed
+                - bidirectional
+            transferred_quantities:
+              type: array
+              items:
+                type: string
+      materials:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required:
+            - id
+          additionalProperties: true
+          properties:
+            id:
+              type: string
+      material_assignments:
+        type: array
+        items:
+          type: object
+          additionalProperties: true
+      boundary_conditions:
+        type: array
+        items:
+          type: object
+          additionalProperties: true
+      initial_conditions:
+        type: array
+        items:
+          type: object
+          additionalProperties: true
+      excitations:
+        type: array
+        items:
+          type: object
+          additionalProperties: true
+      frequency_time:
+        type: object
+        additionalProperties: true
+      requested_fields:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required:
+            - name
+            - unit
+          additionalProperties: true
+          properties:
+            name:
+              type: string
+            unit:
+              type: string
+            comsol_expression:
+              type: string
+            comsol_interface_tag:
+              type: string
+              pattern: '^[A-Za-z][A-Za-z0-9_]*$'
+      quantities_of_interest:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required:
+            - name
+            - unit
+          additionalProperties: true
+          properties:
+            name:
+              type: string
+            unit:
+              type: string
+      solver_fidelity:
+        type: object
+        minProperties: 1
+        additionalProperties: true
+      units:
+        type: object
+        minProperties: 1
+        additionalProperties: true
+      provenance:
+        type: object
+        additionalProperties: true
+      uncertainty:
+        type: object
+        additionalProperties: true
+      execution:
+        type: object
+        additionalProperties: true
+  provenance:
+    type: object
+    description: Extraction, simulation, fabrication, and review provenance.
+    properties:
+      paper_source:
+        type: string
+        description: Paper title, DOI, PDF path, or other source reference
+      extraction_model:
+        type: string
+        description: Model used to extract or refine the record
+      extraction_date:
+        type: string
+        description: Date string for extraction or refinement
+      extraction_timestamp:
+        type: string
+        format: date-time
+      source_pages:
+        type: array
+        items:
+          type: integer
+          minimum: 1
+        description: Relevant source pages in the paper or report
+      simulation_tool:
+        type: string
+        description: Primary simulation or analysis tool used for this record
+      solver_settings:
+        type: object
+        description: Optional solver setting dump
+        additionalProperties: true
+      fabricated:
+        type: boolean
+        default: false
+      measured:
+        type: boolean
+        default: false
+      measurement_files:
+        type: array
+        items:
+          type: string
+        description: Measurement artifact file references
+      sim_to_real_delta:
+        description: Observed delta between simulated and measured behavior
+        oneOf:
+          - type: string
+          - type: object
+            additionalProperties: true
+      known_failure_modes:
+        type: array
+        items:
+          type: string
+      reviewer_notes:
+        type: string

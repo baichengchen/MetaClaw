@@ -1,0 +1,108 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: automs_77ghz
+profile_schema_version: '1.0.0'
+label: AutoMS 77 GHz
+engine: hfss
+status: planned
+paper_title: 'AutoMS: Automatic Metasurface Design via LLM-driven Inverse Design'
+description: LLM-driven automated inverse design for reflective metasurfaces at 77 GHz. Closest external paper to MetaClaw's core paper-to-geometry-to-solve pipeline. Rogers RT/duroid 5880 resonator unit cell with iterative geometry generation.
+paper_file: automs_mobicom2024.pdf
+hfss_pattern: patch_array
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: reflection_top
+  automs_77ghz_params:
+    cell_period_mm: 2.0
+    target_frequency_ghz: 77.0
+    design_iterations: 50
+    pattern_family: auto_generated
+  mock_response:
+    q_factor: 48
+    loss: 0.011
+defaults:
+  cell_width: 2.0
+  cell_height: 2.0
+  substrate_er: 2.2
+  substrate_loss_tangent: 0.0009
+  substrate_thickness: 0.787
+  frequency_ghz: 77.0
+  substrate_material: Rogers RT/duroid 5880
+  metal_material: copper
+metaclaw_hooks:
+  inverse_design_loop: paper_to_geometry_to_solve()
+  llm_geometry_gen: llm_agent_geometry()
+  simulation_feedback: hfss_solve_and_score()
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 2.0
+    height_mm: 2.0
+  layers:
+    - name: ground
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+    - name: substrate
+      role: dielectric
+      material: Rogers RT/duroid 5880
+      thickness_mm: 0.787
+      eps_r: 2.2
+      loss_tangent: 0.0009
+    - name: resonator
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+  pattern: patch
+  pattern_params:
+    pattern_family: auto_generated
+    design_iterations: 50
+    target_frequency_ghz: 77.0
+  boundaries:
+    xy: periodic
+    z_min: pec
+    z_top: open
+  ports:
+    - type: floquet
+      location: top
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 77.0
+    span_ghz: 10.0
+    sweep_points: 101
+    sweep_type: Interpolating
+  outputs:
+    - S11
+    - phase_S11
+  design_flags:
+    transmissive: false
+    ground_plane: true
+    is_unit_cell: true
+  application_context:
+    task_type: imaging
+    objective: LLM-driven automated metasurface inverse design at 77 GHz
+  model_stack:
+    family: llm
+    training_mode: test_time_adaptation
+    deployment_target: edge_server
+    synthetic_data: true
+  control_loop:
+    closed_loop: true
+    controller_type: llm_agent
+    control_target: geometry
+    update_policy: adaptive
+  provenance:
+    paper_source: AutoMS_MobiCom2024
+    simulation_tool: HFSS
+    known_failure_modes:
+      - hallucinated geometry dimensions
+      - convergence to local optima
+simulation:
+  force_two_port: false
+  report_terms:
+    - S11
+    - phase_S11
+implemented: false
+ui_enabled: false

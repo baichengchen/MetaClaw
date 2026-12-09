@@ -1,0 +1,56 @@
+// Compiled Rust board authoring and original production saved-work consumer.
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
+import path from 'node:path';
+import {loads} from '../../../src/utils/yaml-codec.mjs';
+const require=createRequire(new URL('../../../package.json',import.meta.url));
+const puppeteer=require('puppeteer'),esbuild=require('esbuild');
+const [buildArg,outArg]=process.argv.slice(2);
+if(!buildArg||!outArg)throw Error('Usage: node rfic-browser.mjs BUILD NEW_EVIDENCE_DIRECTORY');
+const build=path.resolve(buildArg),out=path.resolve(outArg);await mkdir(out,{recursive:false});
+const profile=path.join(out,'browser-profile');if(path.dirname(profile)!==out)throw Error('Unsafe fixture path');
+const bundle=path.join(out,'original-physical-reader.mjs');
+await esbuild.build({stdin:{contents:"export {parsePhysicalWork,serializePhysicalWork} from './demos/metaRayBan_antenna/site/components/rfic/physical-studio.tsx';",resolveDir:process.cwd(),sourcefile:'original-physical-reader.ts'},bundle:true,platform:'node',format:'esm',outfile:bundle,loader:{'.css':'empty'},plugins:[{name:'canonical-yaml',setup(build){build.onLoad({filter:/\.yaml$/},async args=>({contents:JSON.stringify(loads(await readFile(args.path,'utf8'))),loader:'json'}));}}],logLevel:'silent'});
+const {parsePhysicalWork,serializePhysicalWork}=await import(pathToFileURL(bundle).href);
+const original=serializePhysicalWork({trace_width_mm:2.75,patch_width_mm:47.25,patch_length_mm:34.5},{selected_id:'ANT1',hidden_ids:['packages']},14);
+await writeFile(path.join(out,'original-workspace.yaml'),original);
+const started=new Date().toISOString(),checks=[],requests=[],errors=[];const check=message=>{checks.push(message);console.log(message);};
+const server=createServer(async(req,res)=>{try{const url=new URL(req.url,'http://127.0.0.1');if(url.pathname.startsWith('/api/')){requests.push(url.pathname);res.statusCode=503;res.end('No runtime');return;}const file=path.resolve(build,url.pathname==='/'?'index.html':url.pathname.slice(1));if(!file.startsWith(build+path.sep))throw Error('Outside fixture');res.setHeader('Content-Type',file.endsWith('.wasm')?'application/wasm':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html');res.end(await readFile(file));}catch(e){res.statusCode=404;res.end(String(e));}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=`http://127.0.0.1:${server.address().port}`;
+let browser,failure=null;
+try{
+  browser=await puppeteer.launch({headless:true,userDataDir:profile,defaultViewport:{width:1440,height:1040}});const page=await browser.newPage();page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(String(e)));
+  const loaded=async(p=page)=>p.waitForSelector('[data-rust-mounted="true"][data-rfic-loaded="true"][data-lens-loaded="true"]');
+  const saved=async(p=page)=>p.waitForFunction(()=>document.querySelector('[data-rust-mounted]')?.getAttribute('data-rfic-saving')==='false');
+  const click=async(action,p=page)=>{await p.bringToFront();const s=`[data-action="${action}"]`;await p.$eval(s,e=>{for(let a=e.parentElement;a;a=a.parentElement)if(a.tagName==='DETAILS')a.open=true;});await p.click(s);await saved(p);};
+  const fill=async(id,text,p=page)=>p.$eval(`#${id}`,(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},text);
+  const property=async(key,text)=>{await fill(`rfic-${key}`,text);await saved();};
+  const session=async()=>JSON.parse(await page.evaluate(()=>new Promise((resolve,reject)=>{const o=indexedDB.open('metaclaw-rust-studio',1);o.onerror=()=>reject(o.error);o.onsuccess=()=>{const d=o.result,t=d.transaction('workspaces'),r=t.objectStore('workspaces').get('rfic-physical');r.onsuccess=()=>resolve(r.result??'null');r.onerror=()=>reject(r.error);t.oncomplete=()=>d.close();};})));
+  const notice=()=>page.$eval('[role=status]',e=>e.textContent);
+  await page.goto(origin,{waitUntil:'networkidle0'});await loaded();await click('page-rfic');await click('rfic-save');
+  assert.match(await notice(),/saved to IndexedDB/);assert.equal(await page.$$eval('.rfic-copper svg,.rfic-electrical svg,.rfic-stack svg',e=>e.length),3);
+  await property('trace_width_mm','0');await click('rfic-right');await click('page-lens');await click('page-rfic');await page.reload({waitUntil:'networkidle0'});await loaded();assert.equal(await page.$eval('#rfic-trace_width_mm',e=>e.value),'0');
+  await click('rfic-apply');assert.match(await notice(),/Trace width/);assert.equal((await session()).workspace.revision,1);await property('trace_width_mm','4.25');await property('patch_width_mm','48');await property('patch_length_mm','36.5');await click('rfic-validate');assert.equal((await session()).workspace.revision,1);await click('rfic-apply');assert.equal((await session()).workspace.revision,2);
+  check('Real board parameters retain invalid drafts through camera/workspace/reload; whole regeneration refuses atomically; Validate preserves revision and Apply commits all three views together');
+  await page.click('.rfic-copper [data-object="ANT1"]');await saved();assert.equal((await session()).workspace.view_state.selected_id,'ANT1');assert.equal(await page.$eval('.rfic-electrical [data-object="ANT1"]',e=>e.getAttribute('aria-pressed')),'true');
+  await page.$eval('.rfic-electrical [data-object="TX1"]',e=>e.focus());await page.keyboard.press('Enter');await saved();assert.equal((await session()).workspace.view_state.selected_id,'TX1');await page.$eval('.rfic-electrical [data-object="ANT1"]',e=>e.focus());await page.keyboard.press('Space');await saved();assert.equal((await session()).workspace.view_state.selected_id,'ANT1');
+  const before=(await session()).workspace.resolved_design;await page.click('[data-action="rfic-toggle"][data-object="top_copper"]');await saved();assert.equal(await page.$('.rfic-copper [data-object="ANT1"]'),null);await page.click('[data-action="rfic-toggle"][data-object="ANT1"]');await saved();assert.ok(await page.$('.rfic-copper [data-object="ANT1"]'));
+  const projection=await page.$eval('.rfic-stack',e=>e.innerHTML);await click('rfic-left');await click('rfic-raise');assert.notEqual(await page.$eval('.rfic-stack',e=>e.innerHTML),projection);assert.deepEqual((await session()).workspace.resolved_design,before);await click('rfic-fit');
+  await page.screenshot({path:path.join(out,'rfic-copper-electrical.png'),fullPage:false});await page.$eval('.rfic-stack',e=>e.scrollIntoView());await page.screenshot({path:path.join(out,'rfic-layer-stack.png'),fullPage:false});
+  check('Copper picking selects the same physical object and linked electrical owner; layer/object visibility agrees across geometry views; camera changes leave exact physical revision untouched');
+  await click('rfic-export');const exported=await page.$eval('#lens-download',async e=>(await fetch(e.href)).text());const parsed=parsePhysicalWork(exported);assert.deepEqual(JSON.parse(JSON.stringify(parsed.resolved_design)),(await session()).workspace.resolved_design);assert.deepEqual(parsed.view_state,(await session()).workspace.view_state);await writeFile(path.join(out,'rust-physical-workspace.json'),exported+'\n');
+  await fill('rfic-document',original);await click('rfic-open');assert.match(await notice(),/admitted/);assert.equal((await session()).workspace.revision,14);assert.equal((await session()).workspace.parameters.patch_width_mm,47.25);assert.deepEqual((await session()).workspace.resolved_design,JSON.parse(JSON.stringify(parsePhysicalWork(original).resolved_design)));
+  const intact=(await session()).workspace;const tampered=structuredClone(intact);tampered.resolved_design.ports[0].reference_object_id='TX1';await fill('rfic-document',JSON.stringify(tampered));await click('rfic-open');assert.match(await notice(),/differs from regenerated/);assert.deepEqual((await session()).workspace,intact);
+  await page.reload({waitUntil:'networkidle0'});await loaded();assert.deepEqual((await session()).workspace,intact);
+  check('Original production parsePhysicalWork accepts exact Rust export; Rust opens original serializer output; wrong ground-reference replacement refuses and prior canonical work survives reload');
+  await page.evaluate(()=>{window.originalRficPut=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(){throw new DOMException('Controlled RFIC quota fixture','QuotaExceededError');};});await click('rfic-save');assert.match(await notice(),/not saved.*QuotaExceededError/);assert.deepEqual((await session()).workspace,intact);await page.evaluate(()=>{IDBObjectStore.prototype.put=window.originalRficPut;delete window.originalRficPut;});await click('rfic-save');assert.match(await notice(),/saved to IndexedDB/);
+  const other=await browser.newPage();await other.goto(origin,{waitUntil:'networkidle0'});await loaded(other);await page.bringToFront();await property('trace_width_mm','4');await click('rfic-apply');await click('rfic-save',other);assert.match(await other.$eval('[role=status]',e=>e.textContent),/Another tab changed/);assert.equal((await session()).workspace.parameters.trace_width_mm,4);await other.close();
+  check('RFIC IndexedDB quota failure retains durable bytes and never says saved; a stale second tab cannot overwrite newer physical input');
+  assert.deepEqual(requests,[]);assert.deepEqual(errors,[]);check('Zero runtime/native requests and no browser/WASM errors; no mobile checks or solver claims');
+}catch(error){failure=String(error.stack??error);}
+finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
+if(!failure)await rm(profile,{recursive:true,force:true});
+const receipt={schema:'metaclaw.rust-rfic-desktop-test/1',started_utc:started,finished_utc:new Date().toISOString(),passed:!failure,checks,failure,build,viewport:{width:1440,height:1040},requests,native_dispatches:0,browser_closed:true,server_closed:true,browser_profile_removed:!failure,scope:'Original generic board/package authoring and physical-work/v1 compatibility; no array4x4/IHP migration claim, analytical dipole evaluation, native solve or installed adoption'};await writeFile(path.join(out,'RESULT.json'),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt,null,2));if(failure)process.exitCode=1;

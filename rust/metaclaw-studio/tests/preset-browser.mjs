@@ -1,0 +1,68 @@
+// Real compiled Rust desktop authoring; original production TypeScript readers.
+// No native endpoint, mock result or solver dispatch is supplied by this harness.
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
+import path from 'node:path';
+import {loads} from '../../../src/utils/yaml-codec.mjs';
+const require=createRequire(new URL('../../../package.json',import.meta.url));
+const puppeteer=require('puppeteer'),esbuild=require('esbuild');
+const [buildArg,outArg]=process.argv.slice(2);if(!buildArg||!outArg)throw Error('preset-browser.mjs BUILD NEW_EVIDENCE');
+const build=path.resolve(buildArg),out=path.resolve(outArg);await mkdir(out,{recursive:false});
+const originalFile=path.join(out,'original-readers.mjs');
+await esbuild.build({stdin:{contents:`export {parseAntennaScene,surfaceDraftScene,studioDraftScene} from './demos/metaRayBan_antenna/site/lib/antenna-scene';export {createSurface3dDraft} from './demos/metaRayBan_antenna/site/lib/surface3d-antenna';export {parseFieldObserver} from './demos/metaRayBan_antenna/site/lib/antenna-field-feedback';`,resolveDir:process.cwd(),sourcefile:'preset-original.ts'},bundle:true,platform:'node',format:'esm',outfile:originalFile,plugins:[{name:'original-yaml',setup(b){b.onLoad({filter:/\.yaml$/},async a=>({contents:JSON.stringify(loads(await readFile(a.path,'utf8'))),loader:'json'}));}}],logLevel:'silent'});
+const original=await import(pathToFileURL(originalFile).href);
+const key='metaclaw.rust-studio.antenna-presets.v1',oldKey='metaclaw.rust-studio.desktop.v1';
+const start=new Date().toISOString(),checks=[],requests=[],errors=[];const check=x=>{checks.push(x);console.log(x);};
+const server=createServer(async(req,res)=>{try{const u=new URL(req.url,'http://127.0.0.1');if(u.pathname.startsWith('/api/')){requests.push(u.pathname);res.statusCode=503;res.end('No native route admitted for this authoring test');return;}const file=path.resolve(build,u.pathname==='/'?'index.html':u.pathname.slice(1));assert.ok(file.startsWith(build+path.sep));res.setHeader('Content-Type',file.endsWith('.wasm')?'application/wasm':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html');res.end(await readFile(file));}catch(e){res.statusCode=404;res.end(String(e));}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=`http://127.0.0.1:${server.address().port}`,profile=path.join(out,'browser-profile');let browser,failure=null;
+try{
+ browser=await puppeteer.launch({headless:true,userDataDir:profile,defaultViewport:{width:1440,height:1040}});const page=await browser.newPage();page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(String(e)));
+ const loaded=p=>p.waitForSelector('[data-rust-mounted="true"][data-array-loaded="true"][data-lens-loaded="true"][data-rfic-loaded="true"]');
+ const clickSelector=async(selector,p=page)=>{await p.bringToFront();await p.$eval(selector,e=>{for(let a=e.parentElement;a;a=a.parentElement)if(a.tagName==='DETAILS')a.open=true;});await p.click(selector);};
+ const click=(action,p=page)=>clickSelector(`[data-action="${action}"]`,p);
+ const preset=id=>clickSelector(`[data-action="preset-select"][data-preset="${id}"]`);
+ const session=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+ const work=async()=>{const s=await session();return s.slots[s.selected].workspace;};
+ const notice=()=>page.$eval('[role=status]',e=>e.textContent);
+ const fill=async(selector,v)=>page.$eval(selector,(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},v);
+ const download=()=>page.$eval('#lens-download',async e=>(await fetch(e.href)).text());
+ await page.goto(origin,{waitUntil:'networkidle0'});await loaded(page);await click('save');
+ const custom=await page.evaluate(k=>localStorage.getItem(k),oldKey);
+ const unrelated={'metahz.antenna.metamaterial-antenna.compact.draft.v2-copy':'custom collision','metahz.antenna.workspace-selection.v1':'unrelated pane','metaclaw.antenna-studio.v1':'original visitor authoring; preserve','metahz.antenna.harp-discovery.v1':'historical owner; do not autoimport'};
+ await page.evaluate(entries=>{for(const [k,v] of Object.entries(entries))localStorage.setItem(k,v);},unrelated);
+ await preset('metamaterial-antenna');const mm=await work();const canonical=original.surfaceDraftScene(original.createSurface3dDraft());assert.deepEqual(mm.scene,JSON.parse(JSON.stringify(canonical)));original.parseAntennaScene(mm.scene);
+ assert.equal(await page.$$eval('[data-action=discovery-start]',es=>es.length),1);assert.equal(await page.$eval('[data-action=discovery-start]',e=>e.disabled),true);assert.match(await page.$eval('[data-action=discovery-start]',e=>e.textContent),/Start discovery/);
+ assert.equal(mm.job,null);assert.equal(mm.scene.frequencies_hz.length,121);
+ await click('preset-request');const request=loads(await download());assert.deepEqual(request.scene,mm.scene);await writeFile(path.join(out,'metamaterial-original-input.yaml'),await download());
+ check('Metamaterial exact original physical input transfers and exports; one unavailable discovery owner, no bundled result or dispatch');
+ await clickSelector('[data-action=select][data-section=materials][data-object=pla]');await fill('[data-property="/epsilon_r"]','2e');await click('apply-properties');assert.match(await notice(),/finite|number/i);
+ await preset('metarayban');const rb=await work();assert.equal(rb.scene.id,'studio-design');assert.equal(rb.scene.provenance.preset,'metarayban');assert.equal(rb.scene.conductors.length,1581);original.parseAntennaScene(rb.scene);
+ assert.equal(await page.$$eval('[data-action=evaluate]',es=>es.length),1);assert.match(await page.$eval('[data-action=evaluate]',e=>e.textContent),/HARP/);
+ await clickSelector('[data-action=select][data-section=materials][data-object="'+rb.scene.materials[0].id+'"]');await fill('[data-property="/epsilon_r"]','3.3');await click('apply-properties');assert.equal((await work()).scene.materials[0].epsilon_r,3.3);
+ await click('results');await preset('metamaterial-antenna');assert.equal((await work()).pane,'results');await click('model');assert.equal(await page.$eval('[data-property="/epsilon_r"]',e=>e.value),'2e');
+ await page.reload({waitUntil:'networkidle0'});await loaded(page);assert.equal(await page.$eval('[data-property="/epsilon_r"]',e=>e.value),'2e');await click('cancel-properties');
+ check('Independent named drafts and committed edits survive preset/pane/reload; invalid numeric text retained without applying');
+ for(const support of ['solid','0.5','1.5','2','1']){await fill('[data-preset-field=support]',support);await click('preset-support');const w=await work();const d={...original.createSurface3dDraft(),revision:w.scene.revision,support:support==='solid'?{kind:'solid'}:{kind:'hollow',wall_thickness_mm:Number(support)}};assert.deepEqual(w.scene,JSON.parse(JSON.stringify(original.surfaceDraftScene(d))));}
+ const beforeObserver=await work();await click('preset-observer');const observed=await work();assert.deepEqual(observed.scene,beforeObserver.scene);const observer=original.parseFieldObserver(observed.settings.field_observer,observed.scene);assert.equal(observer.points.length,49);assert.deepEqual(observer.frequencies_hz,[1e9,4e9,7e9]);assert.equal(observer.points[0].position_m[2],.008);
+ await click('preset-request');await writeFile(path.join(out,'metamaterial-observer-input.yaml'),await download());
+ const design=observed.scene.conductors.find(c=>c.role==='design');await clickSelector(`[data-action=select][data-section=conductors][data-object="${design.id}"]`);await click('preset-copper');assert.deepEqual((await work()).scene.initial_conductor_ids,[design.id]);await click('preset-copper');assert.deepEqual((await work()).scene.initial_conductor_ids,[]);
+ check('All five PLA partitions exactly match original generator; candidate copper toggles atomically; explicit 49-point E/H request leaves all RF physics unchanged');
+ const rbBefore=JSON.stringify((await session()).slots.metarayban);const oldGeneration=(await session()).slots['metamaterial-antenna'].generation;await click('preset-reset');const clean=await session();assert.equal(clean.slots['metamaterial-antenna'].generation,oldGeneration+1);assert.equal(JSON.stringify(clean.slots.metarayban),rbBefore);assert.deepEqual(clean.slots['metamaterial-antenna'].workspace.scene,mm.scene);assert.equal(clean.slots['metamaterial-antenna'].workspace.job,null);assert.equal(Object.keys(clean.slots['metamaterial-antenna'].drafts).length,0);
+ await click('preset-reset');assert.deepEqual(await session(),clean);
+ assert.equal(await page.evaluate(k=>localStorage.getItem(k),oldKey),custom);assert.deepEqual(await page.evaluate(es=>Object.fromEntries(Object.keys(es).map(k=>[k,localStorage.getItem(k)])),unrelated),unrelated);
+ await click('preset-observer');await click('preset-request');await writeFile(path.join(out,'metamaterial-fresh-observer-input.yaml'),await download());
+ await preset('metarayban');await click('preset-reset');await click('preset-observer');const rbObserved=await work();assert.equal(rbObserved.settings.field_observer.points[0].position_m[2],.004268);original.parseFieldObserver(rbObserved.settings.field_observer,rbObserved.scene);await click('preset-request');await writeFile(path.join(out,'metarayban-observer-input.yaml'),await download());
+ check('Explicit reset clears only the selected named demo, is idempotent and preserves other slot, custom storage and similarly named unrelated keys');
+ await click('model');await page.screenshot({path:path.join(out,'metarayban-model.png'),fullPage:true});
+ const stale=await browser.newPage();await stale.goto(origin,{waitUntil:'networkidle0'});await loaded(stale);await preset('metamaterial-antenna');const latest=await session();await click('preset-reset',stale);assert.match(await stale.$eval('[role=status]',e=>e.textContent),/Another tab/);assert.deepEqual(await session(),latest);await stale.close();
+ const saved=await session();await page.evaluate(k=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key===k)throw new DOMException('fixture quota','QuotaExceededError');return set.call(this,key,value);};},key);
+ await fill('[data-preset-field=support]','2');await click('preset-support');assert.match(await notice(),/full or denied/);assert.deepEqual(await session(),saved);
+ await page.reload({waitUntil:'networkidle0'});await loaded(page);await click('preset-request');assert.deepEqual(loads(await download()).scene,saved.slots['metamaterial-antenna'].workspace.scene);
+ check('Sequential stale-tab writes and quota failures refuse without replacing saved data; reload reopens last successful save');
+ assert.deepEqual(requests,[]);assert.deepEqual(errors,[]);assert.doesNotMatch(await page.$eval('body',e=>e.innerText),/genetic search|start genetic|legacy search/i);
+ check('Compiled 1440px desktop only, zero API requests, zero native jobs and no legacy search controls');
+}catch(e){failure=String(e?.stack??e);console.error(failure);}finally{if(browser)await browser.close();await new Promise(r=>server.close(r));const receipt={schema:'metaclaw.rust-antenna-presets-browser/1',started_at:start,completed_at:new Date().toISOString(),checks,requests,page_errors:errors,passed:!failure,failure,native_solves:0,public_deployment:false,mobile_checks:false};await writeFile(path.join(out,'RESULT.json'),JSON.stringify(receipt,null,2));if(!failure)await rm(profile,{recursive:true,force:true});}
+if(failure)process.exitCode=1;

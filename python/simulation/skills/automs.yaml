@@ -1,0 +1,79 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: automs
+profile_schema_version: '1.0.0'
+label: AUTOMS
+engine: hfss
+status: placeholder
+paper_title: 'AutoMS: Automated Metasurface Design for Sub-6 GHz and mmWave'
+description: Split-ring reflective unit cell at 60 GHz (57-65 GHz) on paper+PVC substrate with aluminum foil patterns.
+paper_file: automs.pdf
+hfss_pattern: split_ring_resonator
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: reflection_top
+  mock_response:
+    q_factor: 52
+    loss: 0.013
+  geometry_note: The profile has no sourced split-ring dimensions, so its geometry cannot be lowered deterministically.
+defaults:
+  cell_width: 2.5
+  cell_height: 2.5
+  substrate_er: 2.57
+  substrate_thickness: 0.4
+  frequency_ghz: 60.0
+  substrate_material: PLA
+  substrate_material_note: Paper uses 0.1mm paper + 0.3mm PVC sheet. PLA used as HFSS proxy with similar er.
+  metal_material: aluminum
+  metal_material_note: Paper uses aluminum hot-stamping foil.
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 2.5
+    height_mm: 2.5
+  layers:
+    - name: ground
+      role: metal
+      material: aluminum
+      thickness_mm: 0.01
+    - name: paper_layer
+      role: dielectric
+      material: paper
+      thickness_mm: 0.1
+      eps_r: 2.57
+    - name: pvc_layer
+      role: dielectric
+      material: PVC
+      thickness_mm: 0.3
+      eps_r: 2.57
+  pattern: split_ring
+  pattern_params: {}
+  boundaries:
+    xy: periodic
+    z_min: pec
+    z_top: open
+  ports:
+    - type: floquet
+      location: top
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 60.0
+    start_ghz: 57.0
+    stop_ghz: 65.0
+    sweep_points: 81
+    sweep_type: Interpolating
+  outputs:
+    - S11
+  design_flags:
+    transmissive: false
+    ground_plane: true
+    is_unit_cell: true
+simulation:
+  force_two_port: false
+  report_terms:
+    - S11
+implemented: false
+ui_enabled: false
+author_verified: false

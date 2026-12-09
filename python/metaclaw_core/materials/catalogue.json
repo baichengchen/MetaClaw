@@ -1,0 +1,393 @@
+{
+ "schema": "metaclaw.material-catalogue/1",
+ "note": "One material table for every MetaClaw consumer. Values are frequency-independent constants; each source says where the number comes from. Add a material here, never in a consumer. A consumer that must keep a retained historical number names one of the record's variants; a variant carries its own numbers and the provenance that says which consumer keeps it and why.",
+ "materials": [
+  {
+   "id": "vacuum",
+   "label": "Vacuum",
+   "category": "vacuum",
+   "epsilon_r": 1.0,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "loss_tangent",
+    "tan_delta": 0.0
+   },
+   "aliases": [
+    "free space"
+   ],
+   "source": "HFSS 2025 R2 help (HFSS.pdf p967 View/Edit Material); AEDT 2025 R2 system library (syslib/Materials.amat lines 11-23)."
+  },
+  {
+   "id": "air",
+   "label": "Air",
+   "category": "dielectric",
+   "epsilon_r": 1.0006,
+   "mu_r": 1.0000004,
+   "loss": {
+    "kind": "loss_tangent",
+    "tan_delta": 0.0
+   },
+   "aliases": [],
+   "source": "HFSS 2025 R2 help (HFSS.pdf p901 Select Definition); AEDT 2025 R2 system library (syslib/Materials.amat lines 369-407).",
+   "variants": {
+    "simulation_common_seed_dry_air_20c": {
+     "epsilon_r": 1.00059,
+     "mu_r": 1.0,
+     "loss": {
+      "kind": "loss_tangent",
+      "tan_delta": 0.0
+     },
+     "provenance": "python/simulation/materials/common_seed.py record air_dry_20c (Engineering ToolBox dry air at 20 C and 1 atm; mu_r 1; conductivity 0 S/m, the same lossless medium as tan_delta 0). Retained historical value; consumed by the simulation material library seed."
+    }
+   }
+  },
+  {
+   "id": "fr4_epoxy",
+   "label": "FR4_epoxy",
+   "category": "dielectric",
+   "epsilon_r": 4.4,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "loss_tangent",
+    "tan_delta": 0.02
+   },
+   "aliases": [
+    "FR4",
+    "FR-4",
+    "FR4 epoxy"
+   ],
+   "source": "HFSS 2025 R2 help (HFSS.pdf p902 Select Definition); AEDT 2025 R2 system library (syslib/Materials.amat lines 465-483).",
+   "variants": {
+    "site_metamaterial_antenna_scene": {
+     "epsilon_r": 4.3,
+     "mu_r": 1.0,
+     "loss": {
+      "kind": "loss_tangent",
+      "tan_delta": 0.02
+     },
+     "provenance": "demos/metaRayBan_antenna/site/lib/antenna-scene.ts surfaceDraftScene material fr4 (assumed FR4 board of the Metamaterial antenna preset). Retained historical value; locked by demos/metaRayBan_antenna/site/lib/harp-discovery-fixtures.ts and tests/surface3d-preset-editor.test.ts."
+    }
+   }
+  },
+  {
+   "id": "ro4003",
+   "label": "Rogers RO4003 (tm)",
+   "category": "dielectric",
+   "epsilon_r": 3.55,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "loss_tangent",
+    "tan_delta": 0.0027
+   },
+   "aliases": [
+    "RO4003C",
+    "Rogers 4003",
+    "Rogers RO4003",
+    "Rogers RO4003C"
+   ],
+   "source": "AEDT 2025 R2 system library (syslib/Materials.amat lines 1690-1702)."
+  },
+  {
+   "id": "ro4350",
+   "label": "Rogers RO4350 (tm)",
+   "category": "dielectric",
+   "epsilon_r": 3.66,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "loss_tangent",
+    "tan_delta": 0.004
+   },
+   "aliases": [
+    "RO4350B",
+    "Rogers 4350",
+    "Rogers RO4350",
+    "Rogers RO4350B"
+   ],
+   "source": "AEDT 2025 R2 system library (syslib/Materials.amat lines 1755-1767); permittivity also shown in the HFSS Probe Feed Patch Antenna getting-started guide p18.",
+   "variants": {
+    "filterlib_ro4350b": {
+     "epsilon_r": 3.66,
+     "mu_r": 1.0,
+     "loss": {
+      "kind": "loss_tangent",
+      "tan_delta": 0.0037
+     },
+     "provenance": "python/simulation/filterlib/designer/substrates.py substrate ro4350b (Rogers RO4350B data sheet: design Dk 3.66, tan delta 0.0037 at 10 GHz). Retained historical value; locked by python/simulation/filterlib/designer/tests/test_substrates.py."
+    }
+   }
+  },
+  {
+   "id": "rt5880",
+   "label": "Rogers RT/duroid 5880 (tm)",
+   "category": "dielectric",
+   "epsilon_r": 2.2,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "loss_tangent",
+    "tan_delta": 0.0009
+   },
+   "aliases": [
+    "RT/duroid 5880",
+    "Rogers 5880",
+    "RT5880",
+    "Duroid 5880"
+   ],
+   "source": "AEDT 2025 R2 system library (syslib/Materials.amat lines 923-935); permittivity also shown in the HFSS Probe Feed Patch Antenna getting-started guide p18."
+  },
+  {
+   "id": "teflon",
+   "label": "Teflon (tm)",
+   "category": "dielectric",
+   "epsilon_r": 2.1,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "loss_tangent",
+    "tan_delta": 0.001
+   },
+   "aliases": [
+    "PTFE"
+   ],
+   "source": "AEDT 2025 R2 system library (syslib/Materials.amat lines 547-565)."
+  },
+  {
+   "id": "alumina_92",
+   "label": "alumina_92pct",
+   "category": "dielectric",
+   "epsilon_r": 9.2,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "loss_tangent",
+    "tan_delta": 0.008
+   },
+   "aliases": [
+    "alumina 92%",
+    "Al2O3 92%"
+   ],
+   "source": "HFSS 2025 R2 help (HFSS.pdf p892, p895, p901); AEDT 2025 R2 system library (syslib/Materials.amat lines 699-717)."
+  },
+  {
+   "id": "alumina_96",
+   "label": "alumina_96pct",
+   "category": "dielectric",
+   "epsilon_r": 9.4,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "loss_tangent",
+    "tan_delta": 0.006
+   },
+   "aliases": [
+    "alumina 96%",
+    "Al2O3 96%",
+    "alumina"
+   ],
+   "source": "HFSS 2025 R2 help (HFSS.pdf p892, p895 permittivity); AEDT 2025 R2 system library (syslib/Materials.amat lines 718-736) loss tangent."
+  },
+  {
+   "id": "silicon",
+   "label": "silicon (lossless library entry)",
+   "category": "dielectric",
+   "epsilon_r": 11.9,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "loss_tangent",
+    "tan_delta": 0.0
+   },
+   "aliases": [
+    "Si"
+   ],
+   "source": "AEDT 2025 R2 system library (syslib/Materials.amat lines 649-666); the library entry is lossless — add conductivity for doped substrates."
+  },
+  {
+   "id": "pla",
+   "label": "PLA (3D-print, generic estimate)",
+   "category": "dielectric",
+   "epsilon_r": 2.7,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "loss_tangent",
+    "tan_delta": 0.01
+   },
+   "aliases": [
+    "polylactic acid"
+   ],
+   "source": "Not in the AEDT library. Generic printed-PLA estimate at GHz; measure the filament before relying on it.",
+   "variants": {
+    "filterlib_pla_2_45ghz": {
+     "epsilon_r": 2.7,
+     "mu_r": 1.0,
+     "loss": {
+      "kind": "loss_tangent",
+      "tan_delta": 0.009
+     },
+     "provenance": "python/simulation/filterlib/designer/substrates.py substrate pla (eps_r 2.70, tan delta 0.009 at 2.45 GHz from MetaClaw filterlib retained evidence). Retained historical value; locked by python/simulation/filterlib/designer/tests/test_substrates.py."
+    },
+    "site_metamaterial_antenna_scene": {
+     "epsilon_r": 2.65,
+     "mu_r": 1.0,
+     "loss": {
+      "kind": "loss_tangent",
+      "tan_delta": 0.02
+     },
+     "provenance": "demos/metaRayBan_antenna/site/lib/antenna-scene.ts surfaceDraftScene material pla (assumed printed-PLA support of the Metamaterial antenna preset). Retained historical value; locked by demos/metaRayBan_antenna/site/lib/harp-discovery-fixtures.ts and tests/surface3d-preset-editor.test.ts."
+    }
+   }
+  },
+  {
+   "id": "head_tissue",
+   "label": "Head tissue equivalent (2.45 GHz)",
+   "category": "dielectric",
+   "epsilon_r": 39.2,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "conductivity",
+    "sigma_s_m": 1.8
+   },
+   "aliases": [
+    "head tissue-equivalent liquid 2450 MHz",
+    "SAR head phantom liquid"
+   ],
+   "source": "IEEE Std 1528 / IEC 62209-1 head tissue-equivalent liquid target at 2450 MHz: relative permittivity 39.2, conductivity 1.80 S/m. PROVISIONAL (HARP-054, entered 2026-12-06): the two numbers were written from recollection of the standard, not copied from its table; confirm them against the source table before the HARP-054 GPU protocol is frozen. A homogeneous tissue equivalent with constant conductivity, meaningful near 2.45 GHz only (no dispersion)."
+  },
+  {
+   "id": "finger_tissue",
+   "label": "Hand and finger tissue equivalent (2.45 GHz)",
+   "category": "dielectric",
+   "epsilon_r": 25.7,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "conductivity",
+    "sigma_s_m": 1.32
+   },
+   "aliases": [
+    "hand phantom material 2450 MHz",
+    "finger phantom"
+   ],
+   "source": "CTIA Test Plan for Wireless Device Over-the-Air Performance, hand-phantom material target at 2450 MHz: relative permittivity 25.7, conductivity 1.32 S/m. PROVISIONAL (HARP-054, entered 2026-12-06): the two numbers were written from recollection of the standard, not copied from its table; confirm them against the source table before the HARP-054 GPU protocol is frozen. A homogeneous tissue equivalent with constant conductivity, meaningful near 2.45 GHz only (no dispersion)."
+  },
+  {
+   "id": "sweat_film",
+   "label": "Sweat / saline moisture film (2.45 GHz)",
+   "category": "dielectric",
+   "epsilon_r": 76.0,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "conductivity",
+    "sigma_s_m": 2.5
+   },
+   "aliases": [
+    "sweat",
+    "perspiration",
+    "saline moisture film",
+    "moisture film"
+   ],
+   "source": "Human perspiration as a saline water film at 2.45 GHz: relative permittivity 76.0, effective conductivity 2.50 S/m (moderate sweat). PROVISIONAL engineering estimate (HARP-054, entered 2026-12-06), not copied from a measured sweat table. Estimated for HARP-054 from the Debye relaxation of water (dipolar loss about 1.25 S/m at 25 C and 0.95 S/m at 35 C at 2.45 GHz) plus the ionic conductivity of dilute NaCl (about 0.013 S/m per mmol/L). Water near skin temperature has a relative permittivity of about 74 to 77 at 2.45 GHz; sweat carries about 10 to 100 mmol/L NaCl, so its effective conductivity (dipolar plus ionic) is about 1.1 to 2.5 S/m, and more once evaporation concentrates the salt. 2.50 S/m is the upper end for fresh sweat. A homogeneous film with constant conductivity, meaningful near 2.45 GHz only (no dispersion, no temperature dependence). Confirm against a measured source before the numbers are relied on.",
+   "variants": {
+    "light": {
+     "epsilon_r": 76.0,
+     "mu_r": 1.0,
+     "loss": {
+      "kind": "conductivity",
+      "sigma_s_m": 1.5
+     },
+     "provenance": "Level option of sweat_film for demos/metaRayBan_antenna/site/lib/antenna-body-loading.ts (HARP-054 sweat level light): effective conductivity 1.50 S/m, dilute fresh sweat of about 20 to 40 mmol/L NaCl. Estimated for HARP-054 from the Debye relaxation of water (dipolar loss about 1.25 S/m at 25 C and 0.95 S/m at 35 C at 2.45 GHz) plus the ionic conductivity of dilute NaCl (about 0.013 S/m per mmol/L). PROVISIONAL estimate, not a measurement."
+    },
+    "heavy": {
+     "epsilon_r": 76.0,
+     "mu_r": 1.0,
+     "loss": {
+      "kind": "conductivity",
+      "sigma_s_m": 4.0
+     },
+     "provenance": "Level option of sweat_film for demos/metaRayBan_antenna/site/lib/antenna-body-loading.ts (HARP-054 sweat level heavy): effective conductivity 4.00 S/m, salty sweat concentrated by evaporation to roughly 200 to 250 mmol/L NaCl. Estimated for HARP-054 from the Debye relaxation of water (dipolar loss about 1.25 S/m at 25 C and 0.95 S/m at 35 C at 2.45 GHz) plus the ionic conductivity of dilute NaCl (about 0.013 S/m per mmol/L). The permittivity is kept at 76.0 although strong brine lowers it by a few units. PROVISIONAL estimate, not a measurement."
+    }
+   }
+  },
+  {
+   "id": "copper",
+   "label": "copper",
+   "category": "conductor",
+   "epsilon_r": 1.0,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "conductivity",
+    "sigma_s_m": 58000000.0
+   },
+   "aliases": [
+    "Cu"
+   ],
+   "source": "AEDT 2025 R2 system library (syslib/Materials.amat lines 408-426: 58000000 S/m; library relative permeability 0.999991 is entered as 1 because the scene's finite-metal contract requires mu_r = 1).",
+   "variants": {
+    "simulation_common_seed_annealed_20c": {
+     "epsilon_r": 1.0,
+     "mu_r": 0.999991,
+     "loss": {
+      "kind": "conductivity",
+      "sigma_s_m": 58000000.0
+     },
+     "provenance": "python/simulation/materials/common_seed.py record copper_annealed_20c (Engineering ToolBox annealed copper near 20 C; keeps the library relative permeability 0.999991 that the canonical record enters as 1). Retained historical value; consumed by the simulation material library seed."
+    }
+   }
+  },
+  {
+   "id": "aluminum",
+   "label": "aluminum",
+   "category": "conductor",
+   "epsilon_r": 1.0,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "conductivity",
+    "sigma_s_m": 38000000.0
+   },
+   "aliases": [
+    "aluminium",
+    "Al"
+   ],
+   "source": "HFSS 2025 R2 help (HFSS.pdf p892, p895); AEDT 2025 R2 system library (syslib/Materials.amat lines 302-321: 38000000 S/m; library mu_r 1.000021 entered as 1 for the finite-metal contract)."
+  },
+  {
+   "id": "gold",
+   "label": "gold",
+   "category": "conductor",
+   "epsilon_r": 1.0,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "conductivity",
+    "sigma_s_m": 41000000.0
+   },
+   "aliases": [
+    "Au"
+   ],
+   "source": "AEDT 2025 R2 system library (syslib/Materials.amat lines 427-445: 41000000 S/m; library mu_r 0.99996 entered as 1 for the finite-metal contract)."
+  },
+  {
+   "id": "silver",
+   "label": "silver",
+   "category": "conductor",
+   "epsilon_r": 1.0,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "conductivity",
+    "sigma_s_m": 61000000.0
+   },
+   "aliases": [
+    "Ag"
+   ],
+   "source": "AEDT 2025 R2 system library (syslib/Materials.amat lines 446-464: 61000000 S/m; library mu_r 0.99998 entered as 1 for the finite-metal contract)."
+  },
+  {
+   "id": "pec",
+   "label": "Perfect electric conductor",
+   "category": "conductor",
+   "epsilon_r": 1.0,
+   "mu_r": 1.0,
+   "loss": {
+    "kind": "perfect_conductor"
+   },
+   "aliases": [
+    "perfect conductor",
+    "ideal conductor"
+   ],
+   "source": "Ideal boundary, not a measured material: zero tangential electric field on the surface."
+  }
+ ]
+}

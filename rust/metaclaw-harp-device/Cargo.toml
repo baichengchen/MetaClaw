@@ -1,0 +1,124 @@
+[package]
+name = "metaclaw-harp-device"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = []
+setup-kernels = []
+
+[[example]]
+name = "scene_setup_ptx"
+path = "src/scene_setup_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[[example]]
+name = "floquet_ptx"
+path = "src/floquet_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[[example]]
+name = "floquet32_ptx"
+path = "src/floquet32_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[[example]]
+name = "floquet_accum_ptx"
+path = "src/floquet_accum_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[[example]]
+name = "floquet32_folded_ptx"
+path = "src/floquet32_folded_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[[example]]
+name = "floquet_fast_ptx"
+path = "src/floquet_fast_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[[example]]
+name = "floquet_indexed_ptx"
+path = "src/floquet_indexed_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[[example]]
+name = "floquet_spectral_indexed_ptx"
+path = "src/floquet_spectral_indexed_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[[example]]
+name = "floquet_uniform_loss_ptx"
+path = "src/floquet_uniform_loss_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[[example]]
+name = "floquet_correct_div_ptx"
+path = "src/floquet_correct_div_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[[example]]
+name = "floquet_blocked_dft_ptx"
+path = "src/floquet_blocked_dft_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[[example]]
+name = "aperture_tile_ptx"
+path = "src/aperture_tile_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[[example]]
+name = "unit_cell_ptx"
+path = "src/unit_cell_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[dependencies]
+metaclaw-harp.workspace = true
+
+[target.'cfg(not(target_arch = "nvptx64"))'.dev-dependencies]
+metaclaw-harp = { workspace = true, features = ["std"] }
+
+[lints]
+workspace = true
+
+[[example]]
+name = "observation64_ptx"
+path = "src/observation64_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[[example]]
+name = "closed_cavity_ptx"
+path = "src/closed_cavity_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[[example]]
+name = "packed_two_port_ptx"
+path = "src/packed_two_port_ptx.rs"
+crate-type = ["cdylib"]
+test = false
+
+[[example]]
+name = "tiled_two_port_ptx"
+path = "src/tiled_two_port_ptx.rs"
+crate-type = ["cdylib"]
+test = false

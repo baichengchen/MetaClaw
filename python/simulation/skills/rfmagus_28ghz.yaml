@@ -1,0 +1,122 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: rfmagus_28ghz
+profile_schema_version: '1.0.0'
+label: RFMagus 28 GHz
+engine: hfss
+status: planned
+paper_title: 'RFMagus: AI-Driven RIS Phase Design for mmWave Coverage'
+description: '2-bit reconfigurable reflective RIS at 28 GHz for mmWave dead-zone elimination. Rogers RT/duroid 5880 patch unit cell with AI-driven phase profile optimization. MetaClaw automates phase calculation, beam pattern cuts, and coverage heatmaps.'
+paper_file: rfmagus_mobicom2024.pdf
+hfss_pattern: patch_array
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: reflection_top
+  rfmagus_params:
+    cell_period_mm: 5.0
+    patch_length_mm: 3.5
+    patch_width_mm: 3.5
+    phase_bits: 2
+  mock_response:
+    q_factor: 55
+    loss: 0.009
+defaults:
+  cell_width: 5.0
+  cell_height: 5.0
+  substrate_er: 2.2
+  substrate_loss_tangent: 0.0009
+  substrate_thickness: 0.787
+  frequency_ghz: 28.0
+  substrate_material: Rogers RT/duroid 5880
+  metal_material: copper
+metaclaw_hooks:
+  phase_design: ris_phase_profile()
+  visualization: beam_pattern_cut()
+  verification: compute_coverage_map()
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 5.0
+    height_mm: 5.0
+  layers:
+    - name: ground
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+    - name: substrate
+      role: dielectric
+      material: Rogers RT/duroid 5880
+      thickness_mm: 0.787
+      eps_r: 2.2
+      loss_tangent: 0.0009
+    - name: patch
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+  pattern: patch
+  pattern_params:
+    patch_length_mm: 3.5
+    patch_width_mm: 3.5
+    phase_bits: 2
+  boundaries:
+    xy: periodic
+    z_min: pec
+    z_top: open
+  ports:
+    - type: floquet
+      location: top
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 28.0
+    span_ghz: 4.0
+    sweep_points: 101
+    sweep_type: Interpolating
+  outputs:
+    - S11
+    - phase_S11
+  design_flags:
+    transmissive: false
+    ground_plane: true
+    is_unit_cell: true
+    reconfigurable: true
+  application_context:
+    task_type: coverage
+    objective: AI-driven mmWave RIS phase configuration for dead-zone elimination
+  modality:
+    primary: mmwave
+    secondary:
+      - '5G'
+  model_stack:
+    family: surrogate
+    training_mode: offline
+    deployment_target: edge_server
+    synthetic_data: true
+  control_loop:
+    closed_loop: true
+    controller_type: optimization
+    control_target: RIS phase profile
+    update_policy: periodic
+  fabrication:
+    process: pcb
+    fabricated: true
+  measurement:
+    artifact_types:
+      - vna_trace
+      - radar_cube
+    measured: true
+  deployment:
+    environment_type: indoor_room
+    mounting_surface: wall
+  provenance:
+    paper_source: RFMagus_MobiCom2024
+    simulation_tool: HFSS
+    fabricated: true
+simulation:
+  force_two_port: false
+  report_terms:
+    - S11
+    - phase_S11
+implemented: false
+ui_enabled: false

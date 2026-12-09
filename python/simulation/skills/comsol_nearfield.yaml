@@ -1,0 +1,112 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: comsol_nearfield
+label: COMSOL RF near-field probe
+engine: comsol
+description: Run a reviewed RF-domain MPH template and export complex electric and magnetic phasors at every vertex of its configured component mesh.
+defaults:
+  allow_launch: false
+  export_fields: true
+  multiphysics_problem:
+    schema_name: metaclaw.multiphysics_problem
+    schema_version: '1.0'
+    problem_id: nearfield_rf_probe
+    template:
+      id: rf_nearfield_probe
+      version: '1.0'
+    parameters:
+      frequency:
+        value: 2450000000.0
+        unit: Hz
+      input_power:
+        value: 1.0
+        unit: W
+    geometry:
+      dimension: 3
+      objects:
+        - id: radiator
+          kind: reviewed_template_selection
+          role: source
+        - id: nearfield_domain
+          kind: reviewed_template_mesh_scope
+          role: intended_nearfield_sampling_region
+    coordinate_system:
+      kind: cartesian
+      length_unit: m
+    mesh:
+      strategy: physics_controlled
+      fidelity: physics_controlled_fine
+    physics_nodes:
+      - id: rf
+        kind: electromagnetic_waves_frequency_domain
+        required_module: rf
+        dependent_variables:
+          - electric_field
+          - magnetic_field
+        material_fields:
+          - relative_permittivity
+          - relative_permeability
+          - electrical_conductivity
+          - loss_tangent
+        boundary_condition_kinds:
+          - port
+          - lumped_port
+          - perfect_electric_conductor
+          - impedance
+          - scattering
+    coupling_edges: []
+    materials:
+      - id: template_materials
+        properties:
+          source: reviewed_mph_template
+    material_assignments: []
+    boundary_conditions: []
+    initial_conditions: []
+    excitations: []
+    frequency_time: {}
+    requested_fields:
+      - name: electric_field
+        unit: V/m
+        comsol_interface_tag: emw
+      - name: magnetic_field
+        unit: A/m
+        comsol_interface_tag: emw
+    quantities_of_interest:
+      - name: maximum_electric_field
+        unit: V/m
+      - name: maximum_magnetic_field
+        unit: A/m
+    solver_fidelity:
+      study_kind: frequency_domain
+      numerical_method: finite_element
+      coupling_strategy: single_physics
+      relative_tolerance: 0.001
+      maximum_nonlinear_iterations: 25
+      mesh_fidelity: physics_controlled_fine
+    units:
+      system: SI
+      absolute_temperature: K
+      angle: rad
+    provenance:
+      profile: comsol_nearfield
+      binding: reviewed_mph_template_required
+      sampling_scope: all_vertices_of_configured_component_mesh
+      scientific_semantics: not_independently_certified
+    uncertainty: {}
+immutable_defaults:
+  - export_fields
+  - multiphysics_problem
+implemented: true
+ui_enabled: true
+maturity: evidence_foundation
+verification_scope: hash_bound_template_batch_completion_and_parsed_mesh_vertex_complex_field_evidence_only
+observable_contract:
+  field_layout: complex_real_imag_v2
+  spatial_sampling: all_vertices_of_configured_component_mesh
+  vector_reduction: maximum_over_mesh_vertices_of_sqrt_sum_component_real_squared_plus_imag_squared
+  selection_limited_export: false
+  continuous_domain_maximum_claimed: false
+  mesh_convergence_verified: false
+  coordinate_unit_binding_verified: false
+  field_unit_binding_verified: false
+  scientific_semantics_verified: false
+notes: Requires template_path=<absolute reviewed MPH>. The template must contain the reviewed RF source and parameters named frequency and input_power. Export defaults require component_tag=comp1, mesh_tag=mesh1, dataset_tag=dset1, and RF interface tag emw; pass reviewed tag overrides at the run boundary and set comsol_interface_tag on both requested vector fields when the RF interface differs. The exporter evaluates every configured component-mesh vertex, not a named domain selection. Derived E/H values are maxima over finite, complete sampled complex-vector phasors, not continuous-domain extrema or a convergence/accuracy proof. Coordinate and field unit labels come from the reviewed problem contract and are not independently attested by the current exporter, so the template binding must certify SI meters, V/m, and A/m. The runner reports evidence-only until the MPH/profile binding is independently certified.

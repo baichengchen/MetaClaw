@@ -1,0 +1,22 @@
+[package]
+name = "metaclaw-hfss"
+version = "0.1.0"
+edition = "2021"
+rust-version.workspace = true
+publish = false
+description = "Private typed HFSS client: closed command roster, worker protocol and operation ledger"
+
+[dependencies]
+metaclaw-contracts.workspace = true
+metaclaw-runtime.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml_ng.workspace = true
+tonic.workspace = true
+tonic-prost.workspace = true
+prost.workspace = true
+tokio.workspace = true
+roxmltree = "=0.21.1"
+
+[lints]
+workspace = true

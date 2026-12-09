@@ -1,0 +1,505 @@
+schema_version = "1.0"
+mapping_version = "1.1.0"
+
+[solver]
+id = "hfss"
+name = "Ansys HFSS"
+vendor = "Ansys"
+product = "HFSS in Ansys Electronics Desktop"
+aliases = ["Ansys HFSS", "AEDT HFSS", "hfss_pyaedt"]
+domains = ["electromagnetics"]
+methods = ["finite_element"]
+native_formats = ["aedt", "aedtresults", "PyAEDT Python", "Touchstone", "CSV"]
+product_versions = ["2024 R2"]
+api_versions = ["PyAEDT stable"]
+version_policy = "latest_compatible"
+docs_url = "https://aedt.docs.pyansys.com/version/stable/API/_autosummary/ansys.aedt.core.hfss.Hfss.html"
+
+[[terms]]
+canonical = "workflow.project"
+native = "Project"
+scope = "project"
+
+[[terms]]
+canonical = "workflow.model"
+native = "Design"
+scope = "design"
+
+[[terms]]
+canonical = "workflow.setup"
+native = "Analysis Setup"
+aliases = ["Setup"]
+scope = "analysis"
+
+[[terms]]
+canonical = "study.solution_type.modal_network"
+native = "Driven Modal"
+aliases = ["Modal"]
+scope = "solution_type"
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/_autosummary/ansys.aedt.core.hfss.Hfss.html"
+
+[[terms]]
+canonical = "study.solution_type.terminal_network"
+native = "Driven Terminal"
+aliases = ["Terminal"]
+scope = "solution_type"
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/_autosummary/ansys.aedt.core.hfss.Hfss.html"
+
+[[terms]]
+canonical = "formulation.eigenmode"
+native = "Eigenmode"
+scope = "solution_type"
+
+[[terms]]
+canonical = "numerical_method.finite_element"
+native = "Finite Element Method"
+aliases = ["FEM"]
+
+[[terms]]
+canonical = "geometry.primitive.box"
+native = "Box"
+aliases = ["create_box"]
+native_path = "hfss.modeler.create_box"
+
+[[terms]]
+canonical = "geometry.primitive.sphere"
+native = "Sphere"
+aliases = ["create_sphere"]
+native_path = "hfss.modeler.create_sphere"
+
+[[terms]]
+canonical = "geometry.primitive.cylinder"
+native = "Cylinder"
+aliases = ["create_cylinder"]
+native_path = "hfss.modeler.create_cylinder"
+
+[[terms]]
+canonical = "geometry.primitive.plane"
+native = "Rectangle"
+aliases = ["create_rectangle", "sheet"]
+native_path = "hfss.modeler.create_rectangle"
+equivalence = "narrower"
+notes = "An HFSS rectangle is one concrete planar-sheet representation."
+
+[[terms]]
+canonical = "geometry.import"
+native = "Import 3D CAD"
+aliases = ["import_3d_cad", "import_cad"]
+native_path = "hfss.modeler.import_3d_cad"
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permittivity"
+native = "permittivity"
+aliases = ["relative permittivity"]
+native_path = "hfss.materials[*].permittivity"
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permeability"
+native = "permeability"
+aliases = ["relative permeability"]
+native_path = "hfss.materials[*].permeability"
+
+[[terms]]
+canonical = "material.electromagnetic.electric_conductivity"
+native = "conductivity"
+native_path = "hfss.materials[*].conductivity"
+
+[[terms]]
+canonical = "material.electromagnetic.loss_tangent"
+native = "dielectric_loss_tangent"
+aliases = ["dielectric loss tangent"]
+native_path = "hfss.materials[*].dielectric_loss_tangent"
+
+[[terms]]
+canonical = "study.frequency.solve"
+native = "Frequency"
+aliases = ["Solution Frequency"]
+scope = "analysis_setup"
+native_path = "setup.props.Frequency"
+
+[[terms]]
+canonical = "excitation.frequency"
+native = "Frequency"
+scope = "excitation"
+notes = "The same native word as setup Frequency has a different owner and meaning; scope is required for reverse lookup."
+
+[[terms]]
+canonical = "study.frequency.start"
+native = "RangeStart"
+aliases = ["Start Frequency"]
+scope = "frequency_sweep"
+
+[[terms]]
+canonical = "study.frequency.stop"
+native = "RangeEnd"
+aliases = ["Stop Frequency"]
+scope = "frequency_sweep"
+
+[[terms]]
+canonical = "study.frequency.points"
+native = "RangeCount"
+aliases = ["Sweep Points"]
+scope = "frequency_sweep"
+
+[[terms]]
+canonical = "study.frequency.step"
+native = "RangeStep"
+aliases = ["Sweep Step"]
+scope = "frequency_sweep"
+
+[[terms]]
+canonical = "study.sweep_type.discrete"
+native = "Discrete"
+scope = "frequency_sweep"
+
+[[terms]]
+canonical = "study.sweep_type.interpolating"
+native = "Interpolating"
+scope = "frequency_sweep"
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/SetupTemplatesHFSS.html"
+
+[[terms]]
+canonical = "study.sweep_type.fast"
+native = "Fast"
+scope = "frequency_sweep"
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/SetupTemplatesHFSS.html"
+
+[[terms]]
+canonical = "interface.port.wave"
+native = "Wave Port"
+aliases = ["wave_port"]
+native_path = "hfss.wave_port"
+
+[[terms]]
+canonical = "interface.port.lumped"
+native = "Lumped Port"
+aliases = ["lumped_port"]
+native_path = "hfss.lumped_port"
+
+[[terms]]
+canonical = "interface.port.floquet"
+native = "Floquet Port"
+aliases = ["create_floquet_port"]
+native_path = "hfss.create_floquet_port"
+
+[[terms]]
+canonical = "excitation.port_mode"
+native = "Edit Sources"
+aliases = ["source magnitude and phase"]
+scope = "sources"
+equivalence = "broader"
+notes = "Edit Sources controls one or more activated port modes and may also include incident sources."
+
+[[terms]]
+canonical = "excitation.plane_wave"
+native = "Incident Wave"
+aliases = ["Plane Wave", "plane_wave"]
+native_path = "hfss.plane_wave"
+
+[[terms]]
+canonical = "boundary.open"
+native = "Radiation"
+aliases = ["Radiation Boundary"]
+equivalence = "narrower"
+notes = "Radiation is HFSS's first-order absorbing exterior boundary, not every possible open-domain treatment."
+
+[[terms]]
+canonical = "domain.absorbing_layer"
+native = "PML"
+aliases = ["Perfectly Matched Layer"]
+
+[[terms]]
+canonical = "boundary.perfect_electric_conductor"
+native = "Perfect E"
+aliases = ["PEC"]
+
+[[terms]]
+canonical = "boundary.perfect_magnetic_conductor"
+native = "Perfect H"
+aliases = ["PMC"]
+
+[[terms]]
+canonical = "boundary.periodic"
+native = "Lattice Pair"
+aliases = ["Primary/Secondary", "Master/Slave"]
+equivalence = "narrower"
+notes = "HFSS periodicity is represented by a paired boundary with lattice/phase semantics."
+
+[[terms]]
+canonical = "boundary.impedance"
+native = "Impedance"
+aliases = ["Impedance Boundary"]
+
+[[terms]]
+canonical = "mesh.global_max_element_length"
+native = "MaxLength"
+aliases = ["Maximum Length"]
+native_path = "hfss.mesh.assign_length_mesh.MaxLength"
+
+[[terms]]
+canonical = "mesh.adaptive.minimum_passes"
+native = "MinimumPasses"
+aliases = ["Minimum Number of Passes"]
+native_path = "setup.props.MinimumPasses"
+
+[[terms]]
+canonical = "mesh.adaptive.maximum_passes"
+native = "MaximumPasses"
+aliases = ["Maximum Number of Passes"]
+native_path = "setup.props.MaximumPasses"
+
+[[terms]]
+canonical = "mesh.adaptive.convergence_threshold"
+native = "MaxDeltaS"
+aliases = ["Maximum Delta S"]
+scope = "driven_setup"
+native_path = "setup.props.MaxDeltaS"
+notes = "For driven port problems this threshold is change in the S matrix; other HFSS solution types use different convergence quantities."
+
+[[terms]]
+canonical = "result.s_parameters"
+native = "S Parameters"
+aliases = ["S Parameter", "S matrix", "S(1,1)"]
+
+[[terms]]
+canonical = "result.far_field"
+native = "Far Fields"
+aliases = ["Radiation Pattern", "Infinite Sphere"]
+
+[[terms]]
+canonical = "result.near_field"
+native = "Near Fields"
+aliases = ["Field Overlay"]
+
+[[terms]]
+canonical = "result.realized_gain"
+native = "RealizedGainTotal"
+aliases = ["db(RealizedGainTotal)"]
+
+[[terms]]
+canonical = "result.electric_field"
+native = "Mag_E"
+aliases = ["E Field"]
+
+[[terms]]
+canonical = "execution.solve"
+native = "Analyze"
+aliases = ["Analyze All", "analyze", "analyze_setup"]
+native_path = "hfss.analyze"
+
+[[terms]]
+canonical = "execution.export_results"
+native = "Export Results"
+aliases = ["export_results", "export_report_to_file"]
+native_path = "hfss.export_results"
+
+# Reviewed documentation groups (2026-10-14). Read-only; no config paths.
+
+[[terms]]
+canonical = "boundary"
+native = "Boundary objects"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "PyAEDT groups HFSS boundary definitions here; a boundary still needs its actual type and assignment. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/Boundaries.html"
+
+[[terms]]
+canonical = "excitation"
+native = "design_excitations"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The HFSS API exposes the design excitation collection; each member retains its distinct source or port type. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/_autosummary/ansys.aedt.core.hfss.Hfss.html"
+
+[[terms]]
+canonical = "execution"
+native = "submit_job"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "This API schedules a configured solve on a cluster; access, licenses, resources and successful execution are independent requirements. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/_autosummary/ansys.aedt.core.hfss.Hfss.html"
+
+[[terms]]
+canonical = "geometry"
+native = "modeler"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The HFSS modeler owns geometry objects and operations; it does not imply material, mesh or analysis admission. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/_autosummary/ansys.aedt.core.hfss.Hfss.html"
+
+[[terms]]
+canonical = "geometry.primitive"
+native = "Primitives3D"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The documented 3D primitive container supplies basic modeler objects; parameter and dimensional conventions remain solver-specific. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/Primitive_Objects.html"
+
+[[terms]]
+canonical = "interface"
+native = "BoundaryObject"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "conditional"
+preferred = false
+notes = "Only boundary objects representing a coupling or port interface belong here; the class also represents unrelated boundary conditions. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/Boundaries.html"
+
+[[terms]]
+canonical = "interface.port"
+native = "ports"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The HFSS port collection groups the actual port definitions; modal, terminal, lumped and Floquet semantics remain distinct. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/_autosummary/ansys.aedt.core.hfss.Hfss.html"
+
+[[terms]]
+canonical = "material"
+native = "Materials"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The AEDT material database and editing API group material definitions; database presence does not validate a physical property set. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/MaterialManagement.html"
+
+[[terms]]
+canonical = "material.electromagnetic"
+native = "MatProperties"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "conditional"
+preferred = false
+notes = "This property-name catalog includes electromagnetic and other physical properties; only its electromagnetic subset belongs to this category. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/MaterialManagement.html"
+
+[[terms]]
+canonical = "mesh"
+native = "Mesh"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The PyAEDT mesh API groups HFSS mesh operations; it does not establish mesh quality or convergence. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/Mesh.html"
+
+[[terms]]
+canonical = "mesh.adaptive"
+native = "PercentRefinement"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "This HFSS setup control specifies refinement amount within an adaptive process; it is not an error threshold or a convergence result. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/SetupTemplatesHFSS.html"
+
+[[terms]]
+canonical = "physics"
+native = "Hfss"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "This application class represents electromagnetic HFSS analyses only; other physical domains are outside this mapping. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/_autosummary/ansys.aedt.core.hfss.Hfss.html"
+
+[[terms]]
+canonical = "propagation"
+native = "HFSSSBR"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "This SBR+ setup template contains ray density, bounce and diffraction-related settings; it does not represent all full-wave HFSS propagation models. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/SetupTemplatesHFSS.html"
+
+[[terms]]
+canonical = "result"
+native = "post"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The postprocessor exposes result evaluation and reporting; an available report object is not proof of a valid solved result. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/_autosummary/ansys.aedt.core.hfss.Hfss.html"
+
+[[terms]]
+canonical = "study"
+native = "setups"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "HFSS analysis setup objects group solve settings; sweeps, source definitions and outputs still need their own configuration. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/_autosummary/ansys.aedt.core.hfss.Hfss.html"
+
+[[terms]]
+canonical = "study.frequency"
+native = "MultipleAdaptiveFreqsSetup"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "This HFSS setup structure lists adaptive frequencies and criteria, not necessarily the output sweep or excitation spectrum. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/SetupTemplatesHFSS.html"
+
+[[terms]]
+canonical = "study.solution_type"
+native = "solution_type"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "HFSS selects a driven, eigenmode, transient or other supported analysis category through this property; each choice retains its own equations and ports. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/_autosummary/ansys.aedt.core.hfss.Hfss.html"
+
+[[terms]]
+canonical = "study.sweep_type"
+native = "SweepHFSS"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "This class owns HFSS sweep definitions; the actual discrete, interpolating or fast type must still be specified. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/Setup.html"
+
+[[terms]]
+canonical = "workflow"
+native = "desktop_class"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "conditional"
+preferred = false
+notes = "The desktop session owner coordinates application and project operations; this reference does not imply a completed simulation workflow. Documentation-only category mapping; not an executable translation."
+source_url = "https://aedt.docs.pyansys.com/version/stable/API/_autosummary/ansys.aedt.core.hfss.Hfss.html"

@@ -1,0 +1,93 @@
+schema_version = "1.0"
+mapping_version = "1.0.0"
+
+[solver]
+id = "witwin"
+name = "MetaClaw WiTwin Adapter"
+vendor = "MetaClaw / WiTwin"
+product = "WiTwin integration"
+aliases = ["WiTwin", "witwin.core"]
+domains = ["electromagnetics", "unit-cell modeling"]
+methods = ["analytical_transmission_line_fallback"]
+native_formats = ["Python", "MetaClaw scene metadata JSON", "CSV"]
+product_versions = ["witwin >=0.0.1"]
+api_versions = ["witwin.core >=0.0.1", "MetaClaw adapter schema 1"]
+version_policy = "repository_pinned"
+docs_url = "https://github.com/baichengchen/MetaClaw/blob/main/python/simulation/modules/witwin_integration.py"
+
+[[terms]]
+canonical = "workflow.model"
+native = "SceneBase"
+native_path = "witwin.core.SceneBase"
+
+[[terms]]
+canonical = "geometry.primitive.box"
+native = "Box"
+native_path = "witwin.core.Box"
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permittivity"
+native = "eps_r"
+native_path = "witwin.core.Material.eps_r"
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permeability"
+native = "mu_r"
+native_path = "witwin.core.Material.mu_r"
+
+[[terms]]
+canonical = "material.electromagnetic.electric_conductivity"
+native = "sigma_e"
+native_path = "witwin.core.Material.sigma_e"
+
+[[terms]]
+canonical = "study.frequency.solve"
+native = "frequency_ghz"
+scope = "adapter_model"
+
+[[terms]]
+canonical = "formulation.frequency_domain"
+native = "analytical grounded-slab solve"
+native_path = "_analytical_reflectarray_s11"
+equivalence = "narrower"
+notes = "The current MetaClaw adapter evaluates a grounded dielectric slab analytically; it does not yet invoke a general WiTwin Maxwell solver."
+
+[[terms]]
+canonical = "boundary.periodic"
+native = "floquet_periodic"
+scope = "scene_metadata"
+direction = "to_canonical"
+equivalence = "lossy"
+notes = "This is currently metadata only; the adapter does not enforce the periodic boundary in a numerical solver."
+
+[[terms]]
+canonical = "interface.port.floquet"
+native = "floquet_two_port"
+scope = "scene_metadata"
+direction = "to_canonical"
+equivalence = "lossy"
+notes = "This is currently metadata only; the analytical fallback returns a grounded-slab S11 estimate rather than a general two-port Floquet solve."
+
+[[terms]]
+canonical = "result.s_parameters"
+native = "S11"
+aliases = ["s11_mag_db", "s11_phase_deg"]
+equivalence = "narrower"
+notes = "The current adapter exports only reflection coefficient S11, not a full S-parameter matrix."
+
+[[terms]]
+canonical = "execution.build_model"
+native = "model_unit_cell_witwin"
+native_path = "modules.witwin_integration.model_unit_cell_witwin"
+
+[[terms]]
+canonical = "execution.solve"
+native = "run_simulation_witwin"
+native_path = "modules.witwin_integration.run_simulation_witwin"
+notes = "This invokes the adapter's analytical fallback in the current repository version."
+
+[[terms]]
+canonical = "execution.export_results"
+native = "generate_report_witwin"
+native_path = "modules.witwin_integration.generate_report_witwin"
+

@@ -1,0 +1,43 @@
+[package]
+name = "metaclaw-kicad-altium"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Altium Designer project writer (.PrjPcb, ASCII .SchDoc, PCB ASCII .PcbDoc) and the conversion from plain KiCad board / schematic data."
+
+# Without features this crate is the writer and the conversion from its plain KiCad input structures
+# (src/kicad_board.rs, src/kicad_sch.rs). The feature `kicad-model` adds the adapter (src/adapter/) that fills those
+# structures from the KiCad document crates (metaclaw-kicad, -project, -sch, -pcb) and the one export function the
+# WebAssembly crate calls (`adapter::export_altium_project`).
+[features]
+default = []
+kicad-model = [
+    "dep:metaclaw-kicad",
+    "dep:metaclaw-kicad-project",
+    "dep:metaclaw-kicad-sch",
+    "dep:metaclaw-kicad-pcb",
+]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+metaclaw-kicad = { workspace = true, optional = true }
+metaclaw-kicad-project = { workspace = true, optional = true }
+metaclaw-kicad-sch = { workspace = true, optional = true }
+metaclaw-kicad-pcb = { workspace = true, optional = true }
+
+[dev-dependencies]
+# Examples and tests read and write folders through the project crate's std-fs helpers.
+metaclaw-kicad-project = { workspace = true, features = ["std-fs"] }
+
+[[example]]
+name = "kicad_project_to_altium"
+required-features = ["kicad-model"]
+
+[[test]]
+name = "adapter"
+required-features = ["kicad-model"]
+
+[lints]
+workspace = true

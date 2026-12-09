@@ -1,0 +1,117 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: rflens
+profile_schema_version: '1.0.0'
+label: RFlens
+engine: hfss
+status: placeholder
+paper_title: 'RFlens: Metasurface-Enabled Beamforming for IoT Communication and Sensing'
+description: Reconfigurable transmissive metasurface with dual-patch (C-slot passive + O-slot active) unit cells on F4B substrate at 5 GHz WiFi.
+paper_file: rflens.pdf
+hfss_pattern: patch_array
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: floquet_two_port
+  rflens_params:
+    cell_period_mm: 24.0
+    patch_length_mm: 14.0
+    patch_width_mm: 9.8
+    slot_size_mm: 4.0
+    via_diameter_mm: 0.8
+    substrate_upper_er: 2.65
+    substrate_upper_tand: 0.002
+    substrate_upper_thickness_mm: 3.0
+    substrate_middle_material: FR4
+    substrate_middle_er: 4.2
+    substrate_middle_tand: 0.015
+    substrate_middle_thickness_mm: 0.1
+    num_metallic_layers: 4
+    total_thickness_mm: 6.2
+    pin_diode: SMP1340-040LF
+  mock_response:
+    q_factor: 50
+    loss: 0.015
+  geometry_note: 'Paper uses dual-patch design: upper passive patch with C-slot, lower active patch with O-slot + 2 PIN diodes, connected by center via. 4 metallic layers on 2 F4B substrates with FR4 spacer. Current patch_array pattern is a placeholder.'
+defaults:
+  cell_width: 24.0
+  cell_height: 24.0
+  substrate_er: 2.65
+  substrate_loss_tangent: 0.002
+  substrate_thickness: 3.0
+  frequency_ghz: 5.54
+  substrate_material: F4B
+  substrate_material_note: Paper uses F4B (er=2.65, tand=0.002) for main substrates and FR4 (er=4.2, tand=0.015) for intermediate spacer.
+  metal_material: copper
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 24.0
+    height_mm: 24.0
+  layers:
+    - name: ground
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+    - name: lower_substrate
+      role: dielectric
+      material: F4B
+      thickness_mm: 3.0
+      eps_r: 2.65
+      loss_tangent: 0.002
+    - name: spacer
+      role: dielectric
+      material: FR4
+      thickness_mm: 0.1
+      eps_r: 4.2
+      loss_tangent: 0.015
+    - name: upper_substrate
+      role: dielectric
+      material: F4B
+      thickness_mm: 3.0
+      eps_r: 2.65
+      loss_tangent: 0.002
+    - name: patch
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+  pattern: patch
+  pattern_params:
+    patch_length_mm: 14.0
+    patch_width_mm: 9.8
+    slot_size_mm: 4.0
+    via_diameter_mm: 0.8
+    pin_diode: SMP1340-040LF
+  boundaries:
+    xy: periodic
+    z_min: pec
+    z_top: open
+  ports:
+    - type: floquet
+      location: both
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 5.54
+    span_ghz: 0.74
+    sweep_points: 75
+    sweep_type: Interpolating
+  outputs:
+    - S11
+    - S12
+    - S21
+    - S22
+  design_flags:
+    transmissive: true
+    ground_plane: true
+    is_unit_cell: true
+    reconfigurable: true
+simulation:
+  force_two_port: true
+  report_terms:
+    - S11
+    - S12
+    - S21
+    - S22
+implemented: false
+ui_enabled: false

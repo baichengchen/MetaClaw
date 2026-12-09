@@ -1,0 +1,393 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://metaclaw.local/schemas/material-library-v0.json
+title: MetaClaw Material Library v0
+description: Canonical storage format for simulation-grade materials. Visual material data is intentionally separate from EM, thermal, mechanical, acoustic, optical, and biological properties.
+type: object
+required:
+  - schema_version
+  - materials
+properties:
+  schema_version:
+    const: metaclaw.material-library/0.1
+  generated_at:
+    type: string
+    format: date-time
+  sources:
+    type: array
+    items:
+      $ref: '#/$defs/source'
+  materials:
+    type: array
+    items:
+      $ref: '#/$defs/material'
+$defs:
+  source:
+    type: object
+    required:
+      - id
+      - kind
+      - name
+    properties:
+      id:
+        type: string
+      kind:
+        enum:
+          - vendor_library
+          - standards_table
+          - paper
+          - user_defined
+          - measurement
+          - computed
+          - unknown
+      name:
+        type: string
+      vendor:
+        type:
+          - string
+          - 'null'
+      tool:
+        type:
+          - string
+          - 'null'
+      tool_version:
+        type:
+          - string
+          - 'null'
+      path:
+        type:
+          - string
+          - 'null'
+      url:
+        type:
+          - string
+          - 'null'
+      license_note:
+        type:
+          - string
+          - 'null'
+      imported_by:
+        type:
+          - string
+          - 'null'
+      imported_at:
+        type:
+          - string
+          - 'null'
+        format: date-time
+    additionalProperties: true
+  range:
+    type: object
+    properties:
+      min:
+        type:
+          - number
+          - 'null'
+      max:
+        type:
+          - number
+          - 'null'
+      unit:
+        type: string
+    required:
+      - unit
+  quantity:
+    type: object
+    required:
+      - value
+      - unit
+    properties:
+      value:
+        oneOf:
+          - type: number
+          - type: array
+            items:
+              type: number
+          - type: array
+            items:
+              type: array
+              items:
+                type: number
+          - type: string
+      unit:
+        type: string
+      basis:
+        enum:
+          - constant
+          - frequency
+          - temperature
+          - wavelength
+          - time
+          - expression
+          - tabular
+          - unknown
+      valid_ranges:
+        type: array
+        items:
+          $ref: '#/$defs/range'
+      uncertainty:
+        type:
+          - object
+          - 'null'
+        properties:
+          type:
+            enum:
+              - absolute
+              - relative
+              - stddev
+              - range
+              - unknown
+          value:
+            type:
+              - number
+              - array
+              - 'null'
+          unit:
+            type:
+              - string
+              - 'null'
+      source_id:
+        type:
+          - string
+          - 'null'
+      notes:
+        type:
+          - string
+          - 'null'
+    additionalProperties: false
+  material:
+    type: object
+    required:
+      - id
+      - name
+      - class
+      - provenance
+    properties:
+      id:
+        type: string
+        description: Stable slug, e.g. glass_soda_lime, human_body_muscle_60ghz, rogers_ro4003c.
+      name:
+        type: string
+      aliases:
+        type: array
+        items:
+          type: string
+      class:
+        enum:
+          - air
+          - vacuum
+          - metal
+          - dielectric
+          - semiconductor
+          - fluid
+          - biological_tissue
+          - soil
+          - food
+          - composite
+          - layered
+          - metamaterial
+          - perfect_boundary
+          - unknown
+      composition:
+        type:
+          - object
+          - 'null'
+        properties:
+          components:
+            type: array
+            items:
+              type: object
+              required:
+                - material_id
+                - fraction
+              properties:
+                material_id:
+                  type: string
+                fraction:
+                  type: number
+                fraction_basis:
+                  enum:
+                    - volume
+                    - mass
+                    - mole
+                    - area
+                    - unknown
+          layer_stack:
+            type: array
+            items:
+              type: object
+              required:
+                - material_id
+                - thickness
+              properties:
+                material_id:
+                  type: string
+                thickness:
+                  $ref: '#/$defs/quantity'
+        additionalProperties: true
+      visual:
+        type:
+          - object
+          - 'null'
+        properties:
+          color_srgb:
+            type: array
+            items:
+              type: number
+            minItems: 3
+            maxItems: 4
+          opacity:
+            type: number
+          roughness:
+            type: number
+          metallic:
+            type: number
+        additionalProperties: true
+      em:
+        type:
+          - object
+          - 'null'
+        properties:
+          epsilon_r:
+            $ref: '#/$defs/quantity'
+          mu_r:
+            $ref: '#/$defs/quantity'
+          conductivity:
+            $ref: '#/$defs/quantity'
+          loss_tangent:
+            $ref: '#/$defs/quantity'
+          roughness:
+            $ref: '#/$defs/quantity'
+          anisotropy:
+            enum:
+              - isotropic
+              - diagonal_tensor
+              - full_tensor
+              - unknown
+          dispersion_model:
+            enum:
+              - constant
+              - debye
+              - drude
+              - lorentz
+              - cole_cole
+              - tabular
+              - vendor_expression
+              - unknown
+        additionalProperties: true
+      optical:
+        type:
+          - object
+          - 'null'
+        properties:
+          refractive_index_n:
+            $ref: '#/$defs/quantity'
+          extinction_coeff_k:
+            $ref: '#/$defs/quantity'
+          permittivity_complex:
+            $ref: '#/$defs/quantity'
+        additionalProperties: true
+      thermal:
+        type:
+          - object
+          - 'null'
+        properties:
+          density:
+            $ref: '#/$defs/quantity'
+          specific_heat:
+            $ref: '#/$defs/quantity'
+          thermal_conductivity:
+            $ref: '#/$defs/quantity'
+          thermal_expansion:
+            $ref: '#/$defs/quantity'
+        additionalProperties: true
+      mechanical:
+        type:
+          - object
+          - 'null'
+        properties:
+          density:
+            $ref: '#/$defs/quantity'
+          youngs_modulus:
+            $ref: '#/$defs/quantity'
+          poisson_ratio:
+            $ref: '#/$defs/quantity'
+          yield_strength:
+            $ref: '#/$defs/quantity'
+        additionalProperties: true
+      acoustic:
+        type:
+          - object
+          - 'null'
+        properties:
+          density:
+            $ref: '#/$defs/quantity'
+          sound_speed:
+            $ref: '#/$defs/quantity'
+          attenuation:
+            $ref: '#/$defs/quantity'
+          bulk_modulus:
+            $ref: '#/$defs/quantity'
+        additionalProperties: true
+      biological:
+        type:
+          - object
+          - 'null'
+        properties:
+          tissue_type:
+            type:
+              - string
+              - 'null'
+          water_fraction:
+            $ref: '#/$defs/quantity'
+          sar_limits_note:
+            type:
+              - string
+              - 'null'
+        additionalProperties: true
+      provenance:
+        type: object
+        required:
+          - source_ids
+        properties:
+          source_ids:
+            type: array
+            items:
+              type: string
+          confidence:
+            enum:
+              - measured
+              - vendor
+              - standard
+              - paper_reported
+              - estimated
+              - unknown
+          license_restrictions:
+            type:
+              - string
+              - 'null'
+          notes:
+            type:
+              - string
+              - 'null'
+        additionalProperties: true
+      backend_mappings:
+        type: object
+        description: Optional exact backend material names or serialization hints.
+        additionalProperties:
+          type: object
+          properties:
+            native_name:
+              type:
+                - string
+                - 'null'
+            native_source:
+              type:
+                - string
+                - 'null'
+            last_verified:
+              type:
+                - string
+                - 'null'
+              format: date-time
+          additionalProperties: true
+    additionalProperties: false

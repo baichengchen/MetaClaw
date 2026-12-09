@@ -1,0 +1,13 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: remcom_wireless_insite
+label: Remcom Wireless InSite existing project
+engine: remcom_wireless_insite
+description: Execute an existing Wireless InSite project XML through an isolated wibatch process.
+defaults:
+  allow_launch: false
+  expected_outputs: []
+implemented: true
+ui_enabled: true
+maturity: evidence_foundation
+verification_scope: process_and_filesystem_evidence_only
+notes: Requires project_xml=<absolute existing project XML>, an optional project_root (defaults to the XML parent), at least one explicit expected_outputs relative path, a major/minor input-installation version match, a configured license reference, and literal allow_launch=true before native execution. The complete project tree is copied into a bounded read-only hash snapshot so relative assets remain available. Output files are retained as evidence but are not presented as license, solver, or scientific-result verification.

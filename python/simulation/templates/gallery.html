@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/static/yaml-data.js" nonce="{{ csp_nonce }}"></script>
+<link rel="stylesheet" href="/static/metahz-theme.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script nonce="{{ csp_nonce }}" src="/static/control-auth.js"></script>
+<title>Learning Studio · Skills</title>
+<style nonce="{{ csp_nonce }}">
+:root{--bg:#f5f7f5;--panel:#fff;--accent:#00897b;--accent2:#00695c;--text:#2d2d2d;--dim:#888;--border:#d5ddd5;--chat-bg:#f0f5f0;--tag-rf:#e0f2f1;--tag-opt:#fff9c4;--tag-ac:#fce4ec;--tag-fab:#e8f5e9;--tag-meas:#e3f2fd}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.topbar{height:42px;background:linear-gradient(90deg,#00897b,#00695c);display:flex;align-items:center;padding:0 16px;gap:12px}
+.topbar h1{font-size:15px;color:#fff;font-weight:700}
+.topbar a{color:#fff;text-decoration:none;font-size:13px;opacity:0.85;padding:4px 12px;border:1px solid rgba(255,255,255,0.3);border-radius:4px}
+.topbar a:hover{opacity:1;background:rgba(255,255,255,0.1)}
+.topbar .spacer{flex:1}
+.topbar .count-badge{font-size:12px;color:#fff;opacity:0.75;background:rgba(255,255,255,0.15);padding:2px 10px;border-radius:10px}
+.main{max-width:1400px;margin:0 auto;padding:16px}
+.filter-bar{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filter-bar label{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:0.4px;white-space:nowrap}
+.filter-bar input[type="text"]{flex:1;min-width:180px;padding:6px 10px;border:1px solid var(--border);border-radius:4px;font-size:13px;background:var(--chat-bg);color:var(--text)}
+.filter-bar input[type="text"]:focus,.filter-bar select:focus{outline:none;border-color:var(--accent)}
+.filter-bar select{padding:6px 10px;border:1px solid var(--border);border-radius:4px;font-size:13px;background:var(--chat-bg);color:var(--text);cursor:pointer}
+.filter-check{display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;white-space:nowrap}
+.filter-check input{accent-color:var(--accent);cursor:pointer}
+.filter-sep{width:1px;height:24px;background:var(--border)}
+.clear-btn{background:none;border:1px solid var(--border);padding:5px 12px;border-radius:4px;font-size:12px;color:var(--dim);cursor:pointer}
+.clear-btn:hover{border-color:var(--accent);color:var(--accent)}
+.stats-bar{font-size:12px;color:var(--dim);margin-bottom:10px;padding:0 2px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.skill-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color 0.15s,box-shadow 0.15s;display:flex;flex-direction:column;gap:8px}
+.skill-card:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(0,137,123,0.15)}
+.skill-card .card-name{font-size:14px;font-weight:600;color:var(--accent2);line-height:1.3}
+.skill-card .card-desc{font-size:12px;color:var(--dim);line-height:1.5;flex:1}
+.skill-card .card-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:500;line-height:1.6}
+.tag.domain-rf{background:var(--tag-rf);color:#00695c}
+.tag.domain-optics{background:var(--tag-opt);color:#6d4c00}
+.tag.domain-acoustics{background:var(--tag-ac);color:#8b0032}
+.tag.domain-other{background:#f3f3f3;color:#555}
+.tag.fab{background:var(--tag-fab);color:#1b5e20}
+.tag.meas{background:var(--tag-meas);color:#0d47a1}
+.tag.freq{background:#f9f0ff;color:#4a148c}
+.tag.task{background:#fff3e0;color:#bf360c}
+.tag.custom{background:#f5f5f5;color:#555}
+.empty-state{text-align:center;padding:60px 20px;color:var(--dim)}
+.empty-state h3{margin-bottom:8px;color:var(--text)}
+.spinner{display:inline-block;width:18px;height:18px;border:2px solid #ddd;border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--panel);border-radius:10px;max-width:780px;width:90vw;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 8px 40px rgba(0,0,0,0.25)}
+.modal-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-header h2{font-size:15px;color:var(--accent2)}
+.modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--dim);line-height:1;padding:0 4px}
+.modal-close:hover{color:var(--text)}
+.modal-body{flex:1;overflow-y:auto;padding:16px 18px}
+.modal-body pre{background:#f8f9f8;border:1px solid var(--border);border-radius:6px;padding:14px;font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+</style>
+<link rel="stylesheet" href="/static/metahz-runtime-theme.css">
+</head>
+<body class="mh-runtime mh-page-gallery">
+<link rel="stylesheet" href="../static/metaclaw-nav.css">
+<div id="mcnav-root"></div>
+<script nonce="{{ csp_nonce }}" src="../static/metaclaw-nav.js"></script>
+<div class="topbar">
+  <h1>Learning Studio · Skills</h1>
+  <div class="spacer"></div>
+  <div class="count-badge" id="countBadge">Loading...</div>
+</div>
+
+<div class="main">
+  <div class="filter-bar">
+    <label>Search</label>
+    <input type="text" id="searchInput" placeholder="Filter by name or description..."/>
+    <div class="filter-sep"></div>
+    <label>Domain</label>
+    <select id="domainFilter">
+      <option value="">All domains</option>
+      <option value="rf">RF</option>
+      <option value="optics">Optics</option>
+      <option value="acoustics">Acoustics</option>
+    </select>
+    <label>Task</label>
+    <select id="taskFilter">
+      <option value="">All tasks</option>
+    </select>
+    <label>Modality</label>
+    <select id="modalityFilter">
+      <option value="">All modalities</option>
+    </select>
+    <div class="filter-sep"></div>
+    <label class="filter-check"><input type="checkbox" id="fabFilter"/> Fabricated</label>
+    <label class="filter-check"><input type="checkbox" id="measFilter"/> Measured</label>
+    <div class="filter-sep"></div>
+    <button class="clear-btn" id="clearBtn">Clear filters</button>
+  </div>
+
+  <div class="stats-bar" id="statsBar">
+    <span class="spinner"></span> Loading skills...
+  </div>
+
+  <div class="card-grid" id="cardGrid"></div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Skill Detail</h2>
+      <button class="modal-close" id="modalClose">&times;</button>
+    </div>
+    <div class="modal-body">
+      <pre id="modalJson"></pre>
+    </div>
+  </div>
+</div>
+
+<script nonce="{{ csp_nonce }}">
+let ALL_SKILLS = [];
+const PAGE_REQUEST_TIMEOUT_MS = 5000;
+
+async function requestJsonWithTimeout(url) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), PAGE_REQUEST_TIMEOUT_MS);
+  try {
+    const response = await fetch(url, {signal: controller.signal});
+    const data = globalThis.MetaClawYaml.parse(await response.text());
+    if (!response.ok || data.success === false) {
+      throw new Error(data.error || `HTTP ${response.status}`);
+    }
+    return data;
+  } catch (error) {
+    if (error && error.name === 'AbortError') {
+      throw new Error('MetaClaw did not respond within 5 seconds.');
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function loadSkills() {
+  try {
+    const data = await requestJsonWithTimeout('/api/skills');
+    ALL_SKILLS = Array.isArray(data.skills) ? data.skills : [];
+    populateFilters(ALL_SKILLS);
+    renderCards(ALL_SKILLS);
+    document.getElementById('countBadge').textContent = `${ALL_SKILLS.length} skills`;
+  } catch (error) {
+    document.getElementById('statsBar').textContent = 'Error loading skills: ' + error.message;
+    document.getElementById('countBadge').textContent = 'Unavailable';
+    document.getElementById('cardGrid').textContent = 'Skill catalog unavailable. Reopen this page from the authenticated MetaClaw Web UI.';
+  }
+}
+
+function populateFilters(skills) {
+  const tasks = [...new Set(skills.map(skill => skill.task_type).filter(Boolean))].sort();
+  const modalities = [...new Set(skills.map(skill => skill.modality).filter(Boolean))].sort();
+
+  const taskSelect = document.getElementById('taskFilter');
+  tasks.forEach(task => {
+    const option = document.createElement('option');
+    option.value = task;
+    option.textContent = task;
+    taskSelect.appendChild(option);
+  });
+
+  const modalitySelect = document.getElementById('modalityFilter');
+  modalities.forEach(modality => {
+    const option = document.createElement('option');
+    option.value = modality;
+    option.textContent = modality;
+    modalitySelect.appendChild(option);
+  });
+}
+
+function domainTagClass(domain) {
+  if (!domain) return 'domain-other';
+  const normalized = domain.toLowerCase();
+  if (normalized.includes('rf') || normalized.includes('micro') || normalized.includes('wave')) return 'domain-rf';
+  if (normalized.includes('opt') || normalized.includes('photo') || normalized.includes('terah')) return 'domain-optics';
+  if (normalized.includes('acou') || normalized.includes('sonic')) return 'domain-acoustics';
+  return 'domain-other';
+}
+
+function freqLabel(ghz) {
+  if (ghz == null) return null;
+  if (ghz >= 1000) return `${(ghz / 1000).toFixed(1)} THz`;
+  if (ghz >= 1) return `${ghz} GHz`;
+  return `${(ghz * 1000).toFixed(0)} MHz`;
+}
+
+function textElement(tagName, className, text) {
+  const element = document.createElement(tagName);
+  if (className) element.className = className;
+  element.textContent = String(text ?? '');
+  return element;
+}
+
+function renderCards(skills) {
+  const grid = document.getElementById('cardGrid');
+  const statsBar = document.getElementById('statsBar');
+
+  statsBar.textContent = `Showing ${skills.length} of ${ALL_SKILLS.length} skills`;
+
+  if (!skills.length) {
+    grid.innerHTML = '<div class="empty-state"><h3>No skills match</h3><p>Try adjusting your filters.</p></div>';
+    return;
+  }
+
+  grid.innerHTML = '';
+  skills.forEach(skill => {
+    const card = document.createElement('div');
+    card.className = 'skill-card';
+    const metadata = document.createElement('div');
+    metadata.className = 'card-meta';
+    const appendTag = (className, label) => metadata.appendChild(textElement('span', `tag ${className}`, label));
+    if (skill.physics_domain) appendTag(domainTagClass(skill.physics_domain), skill.physics_domain);
+    if (skill.task_type) appendTag('task', skill.task_type);
+    const frequencyText = freqLabel(skill.freq_ghz);
+    if (frequencyText) appendTag('freq', frequencyText);
+    if (skill.fabricated) appendTag('fab', 'Fabricated');
+    if (skill.measured) appendTag('meas', 'Measured');
+    (skill.tags || []).forEach(tag => appendTag('custom', tag));
+
+    const displayName = skill.name || skill.label || skill.filename || 'Unnamed skill';
+    card.append(
+      textElement('div', 'card-name', displayName),
+      textElement('div', 'card-desc', skill.description || 'No description'),
+      metadata,
+    );
+    card.addEventListener('click', () => openModal(skill));
+    grid.appendChild(card);
+  });
+}
+
+function openModal(skill) {
+  document.getElementById('modalTitle').textContent = skill.name || skill.label || skill.filename || 'Skill detail';
+  document.getElementById('modalJson').textContent = globalThis.MetaClawYaml.serialize(skill, null, 2);
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', event => {
+  if (event.target === document.getElementById('modalOverlay')) closeModal();
+});
+
+function getFilters() {
+  return {
+    search: document.getElementById('searchInput').value.toLowerCase(),
+    domain: document.getElementById('domainFilter').value.toLowerCase(),
+    task: document.getElementById('taskFilter').value,
+    modality: document.getElementById('modalityFilter').value,
+    fabricated: document.getElementById('fabFilter').checked,
+    measured: document.getElementById('measFilter').checked,
+  };
+}
+
+function applyFilters() {
+  const filters = getFilters();
+  const filtered = ALL_SKILLS.filter(skill => {
+    const name = (skill.name || skill.label || '').toLowerCase();
+    const description = (skill.description || '').toLowerCase();
+    const filename = (skill.filename || '').toLowerCase();
+    if (filters.search && !(name.includes(filters.search) || description.includes(filters.search) || filename.includes(filters.search))) return false;
+    if (filters.domain && !(skill.physics_domain || '').toLowerCase().includes(filters.domain)) return false;
+    if (filters.task && skill.task_type !== filters.task) return false;
+    if (filters.modality && skill.modality !== filters.modality) return false;
+    if (filters.fabricated && !skill.fabricated) return false;
+    if (filters.measured && !skill.measured) return false;
+    return true;
+  });
+  renderCards(filtered);
+}
+
+['searchInput','domainFilter','taskFilter','modalityFilter','fabFilter','measFilter'].forEach(id => {
+  document.getElementById(id).addEventListener('input', applyFilters);
+  document.getElementById(id).addEventListener('change', applyFilters);
+});
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('domainFilter').value = '';
+  document.getElementById('taskFilter').value = '';
+  document.getElementById('modalityFilter').value = '';
+  document.getElementById('fabFilter').checked = false;
+  document.getElementById('measFilter').checked = false;
+  applyFilters();
+});
+
+loadSkills();
+</script>
+<footer class="mh-copyright"><span>©2026 MetaHz.ai. All rights reserved.</span><a href="https://metahz.ai/license">Copyright &amp; license</a></footer>
+</body>
+</html>

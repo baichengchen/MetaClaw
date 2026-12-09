@@ -1,0 +1,66 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: capacitive_touch_sensor
+label: Capacitive Touch Sensor
+engine: llm_hfss
+status: production
+description: LLM-to-HFSS PyAEDT prompt generator for a 3D-printed capacitive touch sensor button.
+prompt_module: capacitive_touch_sensor_prompt
+defaults:
+  substrate_length_mm: 40.0
+  substrate_width_mm: 25.0
+  substrate_thickness_mm: 2.0
+  pad_length_mm: 14.0
+  pad_width_mm: 8.0
+  pad_thickness_mm: 0.4
+  gap_mm: 1.0
+  vacuum_padding_mm: 20.0
+  pla_epsilon_r: 2.7
+  conductive_pla_conductivity_s_per_m: 100.0
+  sweep_start_mhz: 10.0
+  sweep_stop_mhz: 100.0
+canonical:
+  physics_domain: rf
+  application_context:
+    task_type: capacitive_touch
+    fabrication: '3d_printed_button'
+  unit_cell:
+    width_mm: 40.0
+    height_mm: 25.0
+  layers:
+    - name: substrate
+      role: dielectric
+      material: Standard_PLA
+      thickness_mm: 2.0
+      eps_r: 2.7
+    - name: electrodes
+      role: conductor
+      material: Conductive_PLA
+      thickness_mm: 0.4
+      conductivity_s_per_m: 100.0
+  pattern: adjacent_electrode_pair
+  pattern_params:
+    pad_length_mm: 14.0
+    pad_width_mm: 8.0
+    gap_mm: 1.0
+  boundaries:
+    outer: radiation
+    vacuum_padding_mm: 20.0
+  ports:
+    - type: lumped
+      location: sheet_between_electrodes
+      quantity: terminal_admittance
+  frequency:
+    start_mhz: 10.0
+    stop_mhz: 100.0
+  outputs:
+    - Y11
+    - capacitance_from_imag_y11
+simulation:
+  kind: llm_prompt
+  target: hfss_pyaedt
+  report_terms:
+    - Y11
+    - capacitance
+implemented: true
+ui_enabled: true
+author_verified: true

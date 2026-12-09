@@ -1,0 +1,22 @@
+[package]
+name = "metaclaw-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[[bin]]
+name = "metaclaw-native"
+path = "src/main.rs"
+
+[dependencies]
+metaclaw-contracts.workspace = true
+metaclaw-runtime.workspace = true
+metaclaw-cuda.workspace = true
+metaclaw-hfss.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
+

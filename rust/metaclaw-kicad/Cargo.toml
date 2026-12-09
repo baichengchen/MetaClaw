@@ -1,0 +1,12 @@
+[package]
+name = "metaclaw-kicad"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Lossless KiCad document core: the s-expression tree, undoable edit commands and the edit session shared by the schematic, board and export crates."
+
+[dependencies]
+
+[lints]
+workspace = true

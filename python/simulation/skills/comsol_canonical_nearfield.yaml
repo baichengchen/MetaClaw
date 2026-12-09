@@ -1,0 +1,63 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: comsol_canonical_nearfield
+label: COMSOL canonical near-field source
+engine: comsol
+execution_interface: canonical_control_plane
+canonical_compiler:
+  schema_version: metaclaw.canonical-skill-compiler/1.0
+  compiler_id: comsol_canonical_nearfield_v1
+  solver: comsol
+  projection_profile: comsol_620_canonical_source_v1
+  output_domain: near_field
+  compiler_manifest_sha256: c8a25e9aebede5224c9b9c4395f19ced8716cce63429960c0f34a662ad0bb649
+  parameters:
+    cell_height:
+      type: number
+      default: 8.0
+      minimum: 0.001
+      maximum: 1000000.0
+      canonical_unit: mm
+    cell_width:
+      type: number
+      default: 10.0
+      minimum: 0.001
+      maximum: 1000000.0
+      canonical_unit: mm
+    frequency_ghz:
+      type: number
+      default: 5.8
+      minimum: 0.001
+      maximum: 1000000.0
+      canonical_unit: GHz
+    substrate_er:
+      type: number
+      default: 2.2
+      minimum: 1.0
+      maximum: 100000.0
+      canonical_unit: '1'
+    substrate_thickness:
+      type: number
+      default: 4.0
+      minimum: 0.001
+      maximum: 1000000.0
+      canonical_unit: mm
+description: Compile a parameterized vacuum/dielectric scattering case with a versioned exterior-face selection and emit COMSOL 6.2 Java source for an explicit complex E/H Cartesian grid.
+defaults:
+  frequency_ghz: 5.8
+  cell_width: 10.0
+  cell_height: 8.0
+  substrate_thickness: 4.0
+  substrate_er: 2.2
+implemented: true
+ui_enabled: false
+maturity: production_preflight
+verification_scope: trusted_canonical_compiler_exact_projector_comsol_6_2_compile_only_source_and_selection_readback_contract_no_desktop_launch_or_scientific_validation
+output_contract:
+  kind: near_field
+  requested_quantities:
+    - electric_field
+    - magnetic_field
+  coordinate_system: project_cartesian
+  spatial_sampling: explicit_uniform_cartesian_grid
+  scientific_result_parser_available: false
+notes: Use through the canonical control-plane DAG. Named parameters, geometry, scalar dielectric material, plane wave, exterior radiation selection, mesh, study, and monitor are deterministic. Java source creation is not MPH creation or a solver run.

@@ -1,0 +1,213 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: polar_srr_flowform
+profile_schema_version: '1.0.0'
+label: Polar-SRR FlowForm 60 GHz handoff
+engine: hfss
+status: planned
+author_verified: true
+source_type: hash_bound_existing_aedt_handoff
+description: Hash-bound, non-executable handoff for the statically generated 60 GHz FlowForm Polar-SRR project; it does not reuse the incomplete AutoMS runtime profiles.
+hfss_pattern: split_ring_resonator
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: reflection_top
+  geometry_note: The bound project contains an outer aluminum cylinder minus a concentric inner cylinder and a radial gap, followed by a 45 degree rotation. Native AEDT geometry readback is absent.
+defaults:
+  unit_cell_mm: 2.5
+  center_frequency_ghz: 60.0
+  ring_width_mm: 0.4
+  ring_outer_radius_mm: 0.9
+  ring_gap_mm: 0.3
+  ring_alpha_deg: 45.0
+  bottom_pet_mm: 0.075
+  aluminum_mm: 0.02
+  paper_bottom_mm: 0.1
+  paper_core_mm: 0.28
+  paper_top_mm: 0.1
+  top_pet_mm: 0.075
+  pet_relative_permittivity: 3.2
+  pet_loss_tangent: 0.007
+  paper_relative_permittivity: 3.78
+  paper_loss_tangent: 0.01
+  aluminum_conductivity_s_per_m: 38000000.0
+  sweep_start_ghz: 42.0
+  sweep_stop_ghz: 77.0
+  sweep_step_ghz: 0.5
+immutable_defaults:
+  - unit_cell_mm
+  - center_frequency_ghz
+  - ring_width_mm
+  - ring_outer_radius_mm
+  - ring_gap_mm
+  - ring_alpha_deg
+  - bottom_pet_mm
+  - aluminum_mm
+  - paper_bottom_mm
+  - paper_core_mm
+  - paper_top_mm
+  - top_pet_mm
+  - pet_relative_permittivity
+  - pet_loss_tangent
+  - paper_relative_permittivity
+  - paper_loss_tangent
+  - aluminum_conductivity_s_per_m
+  - sweep_start_ghz
+  - sweep_stop_ghz
+  - sweep_step_ghz
+artifact_bindings:
+  - role: canonical_aedt_project
+    path: python/results/hfss_projects/PolarSRR_flowform_w04_r09_g03_a45_42_77GHz_metaclaw_core.aedt
+    sha256: '358e2628194140ec34ad14f0361f5028d698331cd3fc80015dfd021f26d86af6'
+    byte_count: 342536
+    evidence_scope: Static AEDT serialization and recipe postconditions only; native openability, execution, convergence, and results are unverified.
+  - role: static_edit_evidence
+    path: python/metaclaw_core/aedt_edit/evidence/polar_srr_core_regression.json
+    sha256: '071ba4ada292767a0b04589142c0666e6bbba99c231b846278165de4b74ef3ce'
+    byte_count: 5140
+    evidence_scope: Hash-bound copy-on-write editor evidence with explicit aedt_launched=false and solve_performed=false claims.
+canonical:
+  schema_version: metaclaw.polar-srr-flowform-handoff/1.0
+  design_name: PolarSRR_FlowForm_60GHz
+  unit_cell:
+    width_mm: 2.5
+    height_mm: 2.5
+    basis: free_space_half_wavelength_at_60_ghz
+  pattern:
+    family: split_ring_resonator
+    w_mm: 0.4
+    r_outer_mm: 0.9
+    r_inner_mm: 0.5
+    g_mm: 0.3
+    alpha_deg: 45.0
+    boolean_sequence:
+      - subtract_inner_cylinder
+      - subtract_radial_gap
+      - rotate_about_z
+  stack_bottom_to_top:
+    - name: PET_bottom
+      role: dielectric
+      material: PET
+      thickness_mm: 0.075
+      relative_permittivity: 3.2
+      loss_tangent: 0.007
+    - name: Al_GND
+      role: ground
+      material: aluminum
+      thickness_mm: 0.02
+      conductivity_s_per_m: 38000000.0
+    - name: paper_bottom
+      role: dielectric
+      material: paper
+      thickness_mm: 0.1
+      relative_permittivity: 3.78
+      loss_tangent: 0.01
+    - name: paper_core
+      role: dielectric
+      material: paper
+      thickness_mm: 0.28
+      relative_permittivity: 3.78
+      loss_tangent: 0.01
+    - name: paper_top
+      role: dielectric
+      material: paper
+      thickness_mm: 0.1
+      relative_permittivity: 3.78
+      loss_tangent: 0.01
+    - name: patterned_Al
+      role: pattern
+      material: aluminum
+      thickness_mm: 0.02
+      conductivity_s_per_m: 38000000.0
+    - name: PET_top
+      role: dielectric
+      material: PET
+      thickness_mm: 0.075
+      relative_permittivity: 3.2
+      loss_tangent: 0.007
+  stack_total_mm: 0.67
+  ports:
+    floquet_port_count: 2
+    modes_per_port: 2
+    mode_order:
+      - TE
+      - TM
+    reported_reflection_port: FloquetPort1
+  setup:
+    name: PolarSRR_Setup
+    frequency_ghz: 60.0
+    max_delta_s: 0.005
+    minimum_passes: 2
+    minimum_converged_passes: 2
+    maximum_passes: 12
+    percent_refinement: 30
+  sweep:
+    name: PolarSweep
+    type: Discrete
+    range_type: LinearStep
+    start_ghz: 42.0
+    stop_ghz: 77.0
+    step_ghz: 0.5
+    point_count: 71
+execution_contract:
+  schema: metaclaw.hfss-existing-project-handoff/1.0
+  default_action: inspect_or_stage_only
+  execution_authorized: false
+  allow_launch: false
+  license_query_authorized: false
+  native_results_state: absent
+  required_before_native_attempt:
+    - explicit_user_execution_authorization
+    - exact_v242_runtime_identity
+    - fresh_dual_feature_license_gate
+    - hash_bound_staged_project
+    - native_project_open_and_semantic_readback
+    - owned_process_and_transport_evidence
+output_contract:
+  schema: metaclaw.polarized-s11-report-contract/1.0
+  kind: polarized_s11
+  result_state: native_results_absent
+  solution: 'PolarSRR_Setup : PolarSweep'
+  frequency:
+    start_ghz: 42.0
+    stop_ghz: 77.0
+    step_ghz: 0.5
+    point_count: 71
+  reports:
+    - name: S11_TE_Magnitude
+      polarization: TE
+      mode: 1
+      quantity: magnitude_linear
+      expression: mag(S(FloquetPort1:1,FloquetPort1:1))
+    - name: S11_TE_Phase
+      polarization: TE
+      mode: 1
+      quantity: phase_deg
+      expression: ang_deg(S(FloquetPort1:1,FloquetPort1:1))
+    - name: S11_TM_Magnitude
+      polarization: TM
+      mode: 2
+      quantity: magnitude_linear
+      expression: mag(S(FloquetPort1:2,FloquetPort1:2))
+    - name: S11_TM_Phase
+      polarization: TM
+      mode: 2
+      quantity: phase_deg
+      expression: ang_deg(S(FloquetPort1:2,FloquetPort1:2))
+  cross_polarized_terms_in_contract: false
+  native_result_files: []
+observable_contract:
+  static_project_bound: true
+  static_edit_evidence_bound: true
+  static_structure_verified: true
+  native_aedt_open_verified: false
+  execution_authorized: false
+  solver_execution_performed: false
+  convergence_verified: false
+  native_results_state: absent
+  scientific_validation_performed: false
+implemented: false
+ui_enabled: false
+verification_scope: hash_bound_static_existing_project_handoff_only_no_aedt_launch_no_license_query_no_native_open_no_solver_execution_no_convergence_and_native_results_absent
+notes: This profile is distinct from automs and automs_77ghz. It records an exact static Polar-SRR project/report handoff while remaining hidden and non-executable. The four configured reports are co-polarized TE/TM reflection magnitude and phase; cross-polarized conversion terms are not part of this retained project contract.

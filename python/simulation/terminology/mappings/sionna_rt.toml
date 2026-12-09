@@ -1,0 +1,168 @@
+schema_version = "1.0"
+mapping_version = "1.1.0"
+
+[solver]
+id = "sionna_rt"
+name = "NVIDIA Sionna RT"
+vendor = "NVIDIA"
+product = "Sionna RT"
+aliases = ["Sionna", "Sionna Ray Tracing"]
+domains = ["radio propagation"]
+methods = ["ray_tracing", "path_solver"]
+native_formats = ["Python", "Mitsuba XML"]
+product_versions = ["2.0.1"]
+api_versions = ["Python API 2.0.1"]
+version_policy = "documented_versions_only"
+docs_url = "https://nvlabs.github.io/sionna/rt/api/paths_solvers.html"
+
+[[terms]]
+canonical = "workflow.model"
+native = "Scene"
+native_path = "sionna.rt.Scene"
+source_url = "https://nvlabs.github.io/sionna/rt/api/scene.html"
+
+[[terms]]
+canonical = "numerical_method.ray_tracing.path_solver"
+native = "PathSolver"
+native_path = "sionna.rt.PathSolver"
+source_url = "https://nvlabs.github.io/sionna/rt/api/paths_solvers.html"
+
+[[terms]]
+canonical = "geometry.import"
+native = "load_scene"
+aliases = ["Mitsuba scene", "SceneObject"]
+native_path = "sionna.rt.load_scene"
+equivalence = "broader"
+notes = "load_scene loads a complete Mitsuba scene, while SceneObject names an object inside that scene."
+source_url = "https://nvlabs.github.io/sionna/rt/api/scene.html"
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permittivity"
+native = "relative_permittivity"
+native_path = "RadioMaterial.relative_permittivity"
+
+[[terms]]
+canonical = "material.electromagnetic.electric_conductivity"
+native = "conductivity"
+native_path = "RadioMaterial.conductivity"
+
+[[terms]]
+canonical = "device.transmitter"
+native = "Transmitter"
+aliases = ["TX"]
+native_path = "sionna.rt.Transmitter"
+
+[[terms]]
+canonical = "device.receiver"
+native = "Receiver"
+aliases = ["RX"]
+native_path = "sionna.rt.Receiver"
+
+[[terms]]
+canonical = "excitation.frequency"
+native = "frequency"
+scope = "scene"
+native_path = "Scene.frequency"
+
+[[terms]]
+canonical = "propagation.maximum_reflections"
+native = "max_depth"
+scope = "specular_reflection"
+native_path = "PathSolver.max_depth"
+direction = "from_canonical"
+equivalence = "lossy"
+requires = ["specular_reflection=true"]
+notes = "Sionna max_depth is a shared interaction-depth limit, not a reflection-only count."
+source_url = "https://nvlabs.github.io/sionna/rt/api/paths_solvers.html"
+
+[[terms]]
+canonical = "propagation.maximum_diffractions"
+native = "max_depth"
+scope = "diffraction"
+native_path = "PathSolver.max_depth"
+direction = "from_canonical"
+equivalence = "lossy"
+requires = ["diffraction=true"]
+notes = "Sionna max_depth is a shared interaction-depth limit, not a diffraction-only count."
+source_url = "https://nvlabs.github.io/sionna/rt/api/paths_solvers.html"
+
+[[terms]]
+canonical = "propagation.maximum_transmissions"
+native = "max_depth"
+scope = "refraction"
+native_path = "PathSolver.max_depth"
+direction = "from_canonical"
+equivalence = "lossy"
+requires = ["refraction=true"]
+notes = "Sionna max_depth is a shared interaction-depth limit, not a transmission-only count."
+source_url = "https://nvlabs.github.io/sionna/rt/api/paths_solvers.html"
+
+[[terms]]
+canonical = "result.channel_impulse_response"
+native = "cir"
+aliases = ["Channel Impulse Response"]
+native_path = "Paths.cir"
+source_url = "https://nvlabs.github.io/sionna/rt/api/paths.html"
+
+[[terms]]
+canonical = "result.path_loss"
+native = "path_gain"
+aliases = ["Path Gain"]
+equivalence = "approximate"
+notes = "Path gain and path loss have inverse/sign conventions; values and units must be transformed explicitly."
+
+[[terms]]
+canonical = "result.received_power"
+native = "rss"
+aliases = ["Received Signal Strength"]
+native_path = "RadioMap.rss"
+source_url = "https://nvlabs.github.io/sionna/rt/api/radio_map_solvers.html"
+
+[[terms]]
+canonical = "result.radio_map"
+native = "RadioMap"
+native_path = "sionna.rt.RadioMapSolver"
+source_url = "https://nvlabs.github.io/sionna/rt/api/radio_map_solvers.html"
+
+[[terms]]
+canonical = "execution.solve"
+native = "PathSolver.__call__"
+aliases = ["compute paths"]
+native_path = "PathSolver.__call__"
+
+[[terms]]
+canonical = "execution.solve"
+native = "RadioMapSolver.__call__"
+aliases = ["compute radio map"]
+native_path = "RadioMapSolver.__call__"
+preferred = false
+
+[[terms]]
+canonical = "execution.gpu_acceleration"
+native = "CUDA Dr.Jit backend"
+aliases = ["drjit.cuda"]
+equivalence = "narrower"
+
+# Reviewed documentation groups (2026-10-14). Read-only; no config paths.
+
+[[terms]]
+canonical = "device"
+native = "RadioDevice"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "Sionna RT 2.2 documents the radio-device base class for transmitters and receivers; it does not resolve arbitrary device internals. Documentation-only category mapping; not an executable translation."
+source_url = "https://nvlabs.github.io/sionna/rt/api/radio_devices.html"
+
+[[terms]]
+canonical = "propagation"
+native = "Paths"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "Sionna RT 2.2 Paths stores computed radio propagation paths and interactions; it is a ray-model result container, not arbitrary full-wave propagation. Documentation-only category mapping; not an executable translation."
+source_url = "https://nvlabs.github.io/sionna/rt/api/paths.html"

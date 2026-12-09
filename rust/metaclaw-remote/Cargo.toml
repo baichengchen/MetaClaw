@@ -1,0 +1,21 @@
+[package]
+name = "metaclaw-remote"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+ssh2 = { workspace = true }
+base64 = { workspace = true }
+zeroize = { workspace = true }
+serde_yaml_ng = { workspace = true }
+getrandom.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Security_Cryptography", "Win32_Foundation"] }
+
+[lints]
+workspace = true

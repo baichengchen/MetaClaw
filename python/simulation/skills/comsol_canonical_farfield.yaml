@@ -1,0 +1,61 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: comsol_canonical_farfield
+label: COMSOL canonical far-field contract
+engine: comsol
+execution_interface: canonical_control_plane
+canonical_compiler:
+  schema_version: metaclaw.canonical-skill-compiler/1.0
+  compiler_id: comsol_canonical_farfield_v1
+  solver: comsol
+  projection_profile: comsol_620_canonical_source_v1
+  output_domain: far_field
+  compiler_manifest_sha256: f3b5664be90e2d1ce93a05a0aa2c6e6cc5ec409b7dfac64cf64083eba622873d
+  parameters:
+    cell_height:
+      type: number
+      default: 8.0
+      minimum: 0.001
+      maximum: 1000000.0
+      canonical_unit: mm
+    cell_width:
+      type: number
+      default: 10.0
+      minimum: 0.001
+      maximum: 1000000.0
+      canonical_unit: mm
+    frequency_ghz:
+      type: number
+      default: 5.8
+      minimum: 0.001
+      maximum: 1000000.0
+      canonical_unit: GHz
+    substrate_er:
+      type: number
+      default: 2.2
+      minimum: 1.0
+      maximum: 100000.0
+      canonical_unit: '1'
+    substrate_thickness:
+      type: number
+      default: 4.0
+      minimum: 0.001
+      maximum: 1000000.0
+      canonical_unit: mm
+description: Construct the solver-neutral COMSOL far-field request while retaining an explicit blocker until the version-pinned PML/integration-boundary and angular export contract is proven.
+defaults:
+  frequency_ghz: 5.8
+  cell_width: 10.0
+  cell_height: 8.0
+  substrate_thickness: 4.0
+  substrate_er: 2.2
+implemented: true
+ui_enabled: false
+maturity: canonical_ir_blocked
+verification_scope: trusted_canonical_construction_only_project_generation_intentionally_blocked_by_unproven_comsol_6_2_far_field_domain_contract
+output_contract:
+  kind: far_field
+  quantity: electric_field_complex
+  coordinate_system: project_theta_phi
+  spatial_sampling: explicit_linear_theta_phi_grid
+  scientific_result_parser_available: false
+notes: The canonical IR is complete and hash-bound, but capability assessment must reject project generation until the COMSOL 6.2 PML/far-field integration boundary and angular exporter are independently retained and verified. No near-field fallback is allowed.

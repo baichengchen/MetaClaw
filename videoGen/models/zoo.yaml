@@ -1,0 +1,53 @@
+encoding: yaml-v2
+payload:
+  archive_layout: K:\LLM_Backup\<Model Maker>\<Model Name>\
+  archive_root: K:\LLM_Backup
+  local_cache_root: D:\ComfyUI\models
+  models:
+    - archive_dir: K:\LLM_Backup\Comfy-Org\Wan_2.2_ComfyUI_Repackaged
+      file_identity_source: https://huggingface.co/api/models/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/revision/c4f60d30c55a624e35427060fdd217579a6c1d77?blobs=true (lfs.sha256 and size)
+      files:
+        - bytes: 9999658848
+          comfy_folder: diffusion_models
+          path: split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors
+          sha256: '456f901338bd9eadbded3828b819109a9b68e8a525ca5cf8d0049a69fcfeca1e'
+        - bytes: 6735906897
+          comfy_folder: text_encoders
+          path: split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors
+          sha256: c3355d30191f1f066b26d93fba017ae9809dce6c627dda5f6a66eaa651204f68
+        - bytes: 1409400960
+          comfy_folder: vae
+          path: split_files/vae/wan2.2_vae.safetensors
+          sha256: e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156
+      gated: false
+      id: wan2.2-ti2v-5b
+      license: apache-2.0
+      license_notes: 'Comfy-Org repackage of Wan-AI Wan 2.2 weights. Upstream Wan 2.2 is Apache-2.0: no revenue cap, no territorial exclusion, no output-training ban, express patent grant. Verified on the Hugging Face model card 2026-09-05.'
+      machines:
+        DESKTOP-96SKVE7:
+          at: '2026-09-05T23:05:04.562233Z'
+          local_cache: D:\ComfyUI\models
+          status: downloaded
+        xyzPro6000:
+          archive_status: unchanged_unverified_cache_only
+          at: '2026-09-07T01:06:36.005339Z'
+          local_cache: /home/baicheng/.local/share/metaclaw-videogen/ComfyUI/models
+          physical_archive_dir: null
+          status: cache_ready
+      maker: Comfy-Org
+      repo: Comfy-Org/Wan_2.2_ComfyUI_Repackaged
+      revision_last_modified: '2026-08-17T06:09:43Z'
+      revision_sha: c4f60d30c55a624e35427060fdd217579a6c1d77
+      role: draft tier text/image-to-video, 720p 24 fps, ~5 s
+      status: downloaded
+      total_bytes: 18144966705
+      upstream: Wan-AI/Wan2.2-TI2V-5B
+      used_by:
+        - workflows/image-to-video-5b.api.yaml
+  notes:
+    - archive_root is the canonical volume of record. Full acquisition stages files locally, verifies them, then archives at the pinned revision with catalog events. cache-only deployments leave that archive unchanged/unverified.
+    - local_cache_root is ComfyUI's own models directory on local NVMe. Files are mirrored there for load speed; the mirror is disposable.
+    - status is per-machine and is updated by scripts/download_models.py; do not edit it by hand.
+  schema: metaclaw.videogen.model_zoo/0.1
+  updated: '2026-09-05'
+storage_schema: metaclaw.videogen.storage/2

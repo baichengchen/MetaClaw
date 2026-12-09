@@ -1,0 +1,526 @@
+schema_version = "1.0"
+mapping_version = "1.1.0"
+
+[solver]
+id = "comsol"
+name = "COMSOL Multiphysics"
+vendor = "COMSOL"
+product = "COMSOL Multiphysics RF Module"
+aliases = ["COMSOL", "COMSOL RF", "emw"]
+domains = ["electromagnetics", "multiphysics"]
+methods = ["finite_element"]
+native_formats = ["mph", "Java", "MATLAB", "CSV"]
+product_versions = ["6.3", "6.4"]
+api_versions = ["Java API 6.3", "Java API 6.4"]
+version_policy = "documented_versions_only"
+docs_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.rf/html_RFModuleManual.html"
+
+[[terms]]
+canonical = "workflow.project"
+native = "Model"
+scope = "model_file"
+equivalence = "broader"
+notes = "COMSOL uses Model as its top-level persisted container rather than a separate project object."
+
+[[terms]]
+canonical = "workflow.model"
+native = "Component"
+aliases = ["Component 1"]
+scope = "model_builder"
+
+[[terms]]
+canonical = "workflow.study"
+native = "Study"
+scope = "model_builder"
+
+[[terms]]
+canonical = "workflow.setup"
+native = "Solver Configuration"
+scope = "solver"
+
+[[terms]]
+canonical = "physics.electromagnetics"
+native = "Electromagnetic Waves"
+aliases = ["emw"]
+scope = "physics_interface"
+
+[[terms]]
+canonical = "formulation.frequency_domain"
+native = "Electromagnetic Waves, Frequency Domain"
+aliases = ["Frequency Domain"]
+scope = "physics_interface"
+
+[[terms]]
+canonical = "formulation.eigenmode"
+native = "Eigenfrequency"
+aliases = ["Mode Analysis", "Boundary Mode Analysis"]
+scope = "study_step"
+equivalence = "broader"
+notes = "COMSOL exposes several distinct eigenvalue/mode study types; preserve the selected native study."
+
+[[terms]]
+canonical = "numerical_method.finite_element"
+native = "Finite Element Method"
+aliases = ["FEM"]
+
+[[terms]]
+canonical = "geometry.primitive.box"
+native = "Block"
+
+[[terms]]
+canonical = "geometry.primitive.sphere"
+native = "Sphere"
+
+[[terms]]
+canonical = "geometry.primitive.cylinder"
+native = "Cylinder"
+
+[[terms]]
+canonical = "geometry.primitive.plane"
+native = "Rectangle"
+scope = "work_plane"
+equivalence = "narrower"
+
+[[terms]]
+canonical = "geometry.import"
+native = "Import"
+aliases = ["CAD Import"]
+scope = "geometry"
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permittivity"
+native = "Relative permittivity"
+aliases = ["epsilonr"]
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permeability"
+native = "Relative permeability"
+aliases = ["mur"]
+
+[[terms]]
+canonical = "material.electromagnetic.electric_conductivity"
+native = "Electric conductivity"
+aliases = ["sigma"]
+
+[[terms]]
+canonical = "material.electromagnetic.loss_tangent"
+native = "Loss tangent"
+aliases = ["tan delta"]
+
+[[terms]]
+canonical = "study.frequency.solve"
+native = "Frequency"
+aliases = ["freq", "plist"]
+scope = "frequency_domain_study"
+
+[[terms]]
+canonical = "study.sweep_type.interpolating"
+native = "Adaptive Frequency Sweep"
+scope = "study"
+equivalence = "narrower"
+notes = "COMSOL adaptive frequency sweep is a solver-specific rational/interpolating sweep workflow."
+
+[[terms]]
+canonical = "interface.port.wave"
+native = "Port"
+aliases = ["Numeric Port", "TEM Port", "Rectangular Port", "Coaxial Port", "Circular Port"]
+scope = "emw_boundary"
+equivalence = "broader"
+notes = "COMSOL Port has several native mode/type choices; preserve the Port type setting."
+
+[[terms]]
+canonical = "interface.port.lumped"
+native = "Lumped Port"
+scope = "emw_boundary"
+
+[[terms]]
+canonical = "interface.port.floquet"
+native = "Periodic Port"
+scope = "emw_boundary"
+equivalence = "approximate"
+notes = "A COMSOL periodic Port plus Floquet periodic conditions fills the Floquet-port role; it is not one standalone feature."
+
+[[terms]]
+canonical = "excitation.port_mode"
+native = "Wave excitation at this port"
+aliases = ["Wave Excitation"]
+scope = "port_setting"
+
+[[terms]]
+canonical = "excitation.plane_wave"
+native = "Background Field"
+scope = "scattered_field_formulation"
+equivalence = "narrower"
+notes = "A plane wave is one expression usable as an EM background field."
+
+[[terms]]
+canonical = "boundary.open"
+native = "Scattering Boundary Condition"
+equivalence = "narrower"
+notes = "Scattering Boundary Condition is one COMSOL open-boundary approximation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.rf/rf_ug_radio_frequency.07.014.html"
+
+[[terms]]
+canonical = "boundary.open"
+native = "Matched Boundary Condition"
+equivalence = "narrower"
+preferred = false
+notes = "Matched Boundary Condition is a distinct COMSOL open-boundary approximation, not an alias for Scattering Boundary Condition."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.rf/rf_ug_radio_frequency.07.014.html"
+
+[[terms]]
+canonical = "domain.absorbing_layer"
+native = "Perfectly Matched Layer"
+aliases = ["PML"]
+scope = "definitions_domain"
+
+[[terms]]
+canonical = "boundary.perfect_electric_conductor"
+native = "Perfect Electric Conductor"
+aliases = ["PEC"]
+
+[[terms]]
+canonical = "boundary.perfect_magnetic_conductor"
+native = "Perfect Magnetic Conductor"
+aliases = ["PMC"]
+
+[[terms]]
+canonical = "boundary.periodic"
+native = "Periodic Condition"
+aliases = ["Floquet periodicity"]
+equivalence = "broader"
+notes = "Periodic Condition also supports continuity, antiperiodicity, and cyclic symmetry; preserve its Type."
+
+[[terms]]
+canonical = "boundary.impedance"
+native = "Impedance Boundary Condition"
+
+[[terms]]
+canonical = "mesh.global_max_element_length"
+native = "Maximum element size"
+aliases = ["hmax"]
+scope = "mesh_size"
+
+[[terms]]
+canonical = "mesh.adaptive.maximum_passes"
+native = "Maximum number of refinements"
+scope = "adaptive_mesh"
+equivalence = "approximate"
+notes = "COMSOL refinement iterations are analogous to, but not identical with, HFSS adaptive passes."
+
+[[terms]]
+canonical = "result.s_parameters"
+native = "S-parameter"
+aliases = ["S-parameters", "emw.S11"]
+
+[[terms]]
+canonical = "result.far_field"
+native = "Far-Field Calculation"
+aliases = ["Far Field"]
+
+[[terms]]
+canonical = "result.near_field"
+native = "Field Evaluation"
+scope = "near_field_dataset"
+equivalence = "broader"
+
+[[terms]]
+canonical = "result.realized_gain"
+native = "Realized Gain"
+
+[[terms]]
+canonical = "result.electric_field"
+native = "Electric field"
+aliases = ["emw.E"]
+
+[[terms]]
+canonical = "execution.build_model"
+native = "Build All"
+aliases = ["Build Selected"]
+
+[[terms]]
+canonical = "execution.solve"
+native = "Compute"
+aliases = ["Run"]
+
+[[terms]]
+canonical = "execution.export_results"
+native = "Export"
+scope = "results"
+
+# Reviewed documentation groups (2026-10-14). Read-only; no config paths.
+
+[[terms]]
+canonical = "boundary"
+native = "Boundary Conditions"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "Conditions apply on entities one dimension below the physics domain; interior continuity and shell edges require their own context. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_modeling.19.069.html"
+
+[[terms]]
+canonical = "circuit"
+native = "Electrical Circuit"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The Electrical Circuit interface can couple terminal current and voltage to a network; availability and valid study types depend on the interface. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.acdc/acdc_ug_electric_fields.07.020.html"
+
+[[terms]]
+canonical = "circuit.filter"
+native = "RF_Module/Filters/lumped_element_filter"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "This RF application models low-pass and band-pass lumped elements on a physical structure; it is an example, not a universal filter-synthesis command. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.models.rf.lumped_element_filter/lumped_element_filter.html"
+
+[[terms]]
+canonical = "circuit.termination"
+native = "Terminated (power)"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "This Terminal option connects an impedance in a frequency-domain study and uses specified incident power; it is not a generic source/load conversion. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.acdc/acdc_ug_electric_fields.07.020.html"
+
+[[terms]]
+canonical = "device"
+native = "Device Model"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "Physics Builder uses device models to declare variables, equations and typed ports for lumped systems; this is not necessarily a 3D device geometry. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/physics_builder_manual_tools.43.150.html"
+
+[[terms]]
+canonical = "domain"
+native = "Domain"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The RF interface groups volume or model-dimensional equation nodes under Domain; selected geometric entities still determine where they apply. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.rf/rf_ug_radio_frequency.07.057.html"
+
+[[terms]]
+canonical = "execution"
+native = "Solver and Job Configurations"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "This study-tree option exposes solver and job sequencing; showing it neither runs nor qualifies a model. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_customizing.20.12.html"
+
+[[terms]]
+canonical = "formulation"
+native = "Equation View"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "conditional"
+preferred = false
+notes = "This view exposes equation contributions for the selected physics and study; its name alone does not specify or validate a formulation. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_modeling.19.067.html"
+
+[[terms]]
+canonical = "geometry"
+native = "Geometry"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The Component Geometry branch defines its geometric construction sequence, separately from materials, mesh and physics. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_environment.18.43.html"
+
+[[terms]]
+canonical = "geometry.primitive"
+native = "Geometric Primitives"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The geometry primitive catalog contains basic shapes for specified space dimensions; unsupported dimensional variants must not be inferred. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_geometry.23.033.html"
+
+[[terms]]
+canonical = "interface"
+native = "Port Connections"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "Physics Builder port connections join device variables; this is a lumped-system interface rather than a generic RF boundary condition. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/physics_builder_manual_tools.43.163.html"
+
+[[terms]]
+canonical = "interface.port"
+native = "Port Model"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "Physics Builder declares device port types and flow/nonflow variables here; these are not automatically RF modal ports. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/physics_builder_manual_tools.43.154.html"
+
+[[terms]]
+canonical = "material"
+native = "Materials"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The Materials branch assigns constitutive properties to selected entities; missing required values remain an error. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_materials.25.12.html"
+
+[[terms]]
+canonical = "material.electromagnetic"
+native = "Material Contents"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "conditional"
+preferred = false
+notes = "The table includes properties required by the selected physics; restrict this mapping to electromagnetic rows and preserve their units and models. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_materials.25.12.html"
+
+[[terms]]
+canonical = "mesh"
+native = "Mesh"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The Component Mesh branch defines the spatial discretization sequence; study-specific mesh selection remains separate. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_environment.18.43.html"
+
+[[terms]]
+canonical = "mesh.adaptive"
+native = "Adaptation and Error Estimates"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "This study section controls error estimation and mesh adaptation; the selected mode and stopping criteria must still be read. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_solver.36.011.html"
+
+[[terms]]
+canonical = "numerical_method"
+native = "Discretization"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "This settings section selects element order and shape functions; it covers discretization choices rather than the entire solver algorithm. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_equationbased.32.020.html"
+
+[[terms]]
+canonical = "physics"
+native = "Select Physics"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The Model Wizard selects physics interfaces and couplings here; module availability and supported dimensions remain separate constraints. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_environment.18.43.html"
+
+[[terms]]
+canonical = "result"
+native = "Datasets"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "Results datasets provide sources for plots and reports and may include mesh or transformed data; a dataset is not automatically a solved field. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_results.37.040.html"
+
+[[terms]]
+canonical = "sensor"
+native = "Probes"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "Study probes monitor selected quantities during solving; their location, expression and evaluation selection remain part of the observation contract. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_solver.36.011.html"
+
+[[terms]]
+canonical = "study"
+native = "Study Settings"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The study-step settings group controls for an analysis; its fields depend on the chosen study and physics. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_solver.36.011.html"
+
+[[terms]]
+canonical = "study.frequency"
+native = "Frequencies"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The frequency-domain study specifies its solve-frequency list here; source and monitor-frequency conventions remain distinct. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_solver.36.027.html"
+
+[[terms]]
+canonical = "study.solution_type"
+native = "General Studies"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "conditional"
+preferred = false
+notes = "This Model Wizard category contains applicable fundamental study types; it is not a direct substitute for HFSS modal/terminal solution types. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_environment.18.43.html"
+
+[[terms]]
+canonical = "study.sweep_type"
+native = "Auxiliary sweep"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "conditional"
+preferred = false
+notes = "An auxiliary sweep controls parameter variation within a study; its continuation and parameter semantics are not equivalent to an HFSS frequency sweep. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_solver.36.011.html"
+
+[[terms]]
+canonical = "workflow"
+native = "Model Builder"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The model tree organizes construction, analysis and results; node presence alone does not show that the workflow has executed. Documentation-only category mapping; not an executable translation."
+source_url = "https://doc.comsol.com/6.3/doc/com.comsol.help.comsol/comsol_ref_environment.18.05.html"

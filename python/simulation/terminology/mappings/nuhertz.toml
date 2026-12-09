@@ -1,0 +1,165 @@
+schema_version = "1.0"
+mapping_version = "1.1.0"
+
+# Vocabulary profile ONLY. Per research/solver_terminology_and_discovery_roadmap.md,
+# a TOML vocabulary must never be displayed as proof of executable support.
+# FilterSolutions 2024 R2 has NO headless API on this platform (no
+# FilterSolutionsAPI.dll, no COM server, no CLI; the pyaedt filtersolutions API
+# hard-gates at AEDT 2025 R1+). The executable integration surface is
+# python/simulation/modules/nuhertz_integration.py, which fails closed.
+
+[solver]
+id = "nuhertz_filtersolutions"
+name = "Nuhertz FilterSolutions"
+vendor = "Ansys"
+product = "Ansys Nuhertz FilterSolutions"
+aliases = ["FilterSolutions", "Nuhertz", "filter_solutions"]
+domains = ["circuit_design"]
+methods = ["filter_network_synthesis"]
+native_formats = [
+    ".ftr project (plain ASCII key=value)",
+    "SPICE .CKT netlist (GUI export only)",
+    "Touchstone network parameters (GUI export only)",
+    "AEDT IronPython export script (GUI export only)",
+]
+product_versions = ["2024.2", "2024 R2"]
+api_versions = []
+version_policy = "documented_versions_only"
+docs_url = "https://www.ansys.com/products/electronics/ansys-nuhertz-filtersolutions"
+
+[[terms]]
+canonical = "workflow.project"
+native = "Filter Project"
+aliases = ["ftr project", "ftr file"]
+native_path = "ftr"
+notes = "Plain ASCII key=value project file; format verified against shipped Examples on 2024 R2."
+
+[[terms]]
+canonical = "circuit.filter.filter_class"
+native = "Filter Class"
+aliases = ["FilterClass"]
+native_path = "ftr.FilterClass"
+equivalence = "approximate"
+notes = "The .ftr FilterClass key stores an undocumented numeric enum; human-readable selectivity names (Lowpass, Highpass, Bandpass, Bandstop, Diplexer) live in the GUI."
+
+[[terms]]
+canonical = "circuit.filter.response_type"
+native = "Filter Type"
+aliases = ["FilterType"]
+native_path = "ftr.FilterType"
+equivalence = "approximate"
+notes = "The .ftr FilterType key stores an undocumented numeric enum; human-readable approximation names (Butterworth, Chebyshev, Elliptic, Bessel, Gaussian, Legendre) live in the GUI."
+
+[[terms]]
+canonical = "circuit.filter.order"
+native = "Order"
+native_path = "ftr.Order"
+notes = "Verified as a plain integer key in shipped .ftr examples."
+
+[[terms]]
+canonical = "circuit.filter.passband_ripple"
+native = "Ripple"
+aliases = ["Pass Band Ripple"]
+native_path = "ftr.Ripple"
+
+[[terms]]
+canonical = "circuit.filter.center_frequency"
+native = "Center Frequency"
+equivalence = "approximate"
+notes = "GUI field. In .ftr files the first frequency slot (F1val) plays the class-dependent role of cutoff or center; the numeric key-to-role mapping is not documented, so no native_path is claimed."
+
+[[terms]]
+canonical = "circuit.filter.cutoff_frequency"
+native = "Cutoff Frequency"
+equivalence = "approximate"
+notes = "GUI field. Shares the class-dependent .ftr frequency slots with the center-frequency specification; no native_path is claimed."
+
+[[terms]]
+canonical = "circuit.filter.bandwidth"
+native = "Bandwidth"
+aliases = ["Percent Bandwidth"]
+equivalence = "approximate"
+notes = "GUI field. Shipped .ftr examples store a percentage constraint (FCon, e.g. 50%) plus a second frequency (F2val); the exact key semantics are undocumented, so no native_path is claimed."
+
+[[terms]]
+canonical = "circuit.filter.stopband_frequency"
+native = "Stop Band Frequency"
+aliases = ["Stopband Frequency"]
+equivalence = "approximate"
+notes = "GUI field; the corresponding .ftr key role is undocumented."
+
+[[terms]]
+canonical = "circuit.filter.stopband_attenuation"
+native = "Stop Band Attenuation"
+aliases = ["Stopband Attenuation"]
+equivalence = "approximate"
+notes = "GUI field; the corresponding .ftr key role is undocumented."
+
+[[terms]]
+canonical = "circuit.termination.source_impedance"
+native = "Source Resistance"
+aliases = ["Source Res"]
+equivalence = "narrower"
+notes = "Resistive source termination only; complex terminations use a separate source impedance table in the GUI."
+
+[[terms]]
+canonical = "circuit.termination.load_impedance"
+native = "Load Resistance"
+aliases = ["Load Res"]
+equivalence = "narrower"
+notes = "Resistive load termination only; complex terminations use a separate load impedance table in the GUI."
+
+[[terms]]
+canonical = "result.netlist"
+native = "SPICE Netlist Export"
+aliases = ["CKT netlist"]
+equivalence = "narrower"
+notes = "GUI-button export of .CKT netlists (documented for active filters). No headless trigger exists on 2024 R2."
+
+[[terms]]
+canonical = "result.s_parameters"
+native = "Touchstone Export"
+equivalence = "broader"
+notes = "GUI-button export. Documented Touchstone exports carry Z/Y network parameters, not only S-parameters. No headless trigger exists on 2024 R2."
+
+[[terms]]
+canonical = "execution.export_results"
+native = "Export to Ansys Electronics Desktop"
+aliases = ["AEDT Export", "Direct Export"]
+equivalence = "narrower"
+notes = "GUI-only: Direct export drives a live AEDT session, or a recorded IronPython script is written for AEDT Tools > Run Script. FilterSolutions scripts AEDT outbound; nothing scripts FilterSolutions inbound on 2024 R2."
+
+# Reviewed documentation groups (2026-10-14). Read-only; no config paths.
+
+[[terms]]
+canonical = "circuit"
+native = "Circuit Displays"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "FilterSolutions 2024 R2 section 5-90 covers synthesized filter schematics, not arbitrary multiphysics or transistor circuit support. Documentation-only category mapping; not an executable translation."
+source_url = "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v242/en/PDFs/FilterSolutions.pdf"
+
+[[terms]]
+canonical = "circuit.filter"
+native = "Lumped Filters"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "FilterSolutions 2024 R2 chapter 12 concerns lumped filter synthesis; this does not cover every distributed or digital filter family. Documentation-only category mapping; not an executable translation."
+source_url = "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v242/en/PDFs/FilterSolutions.pdf"
+
+[[terms]]
+canonical = "circuit.termination"
+native = "Terminations"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "FilterSolutions 2024 R2 section 12-2 describes source and load terminations for lumped filters; existing individual resistance keys remain separate. Documentation-only category mapping; not an executable translation."
+source_url = "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v242/en/PDFs/FilterSolutions.pdf"

@@ -1,0 +1,250 @@
+schema_version = "1.0"
+mapping_version = "1.0.0"
+
+[solver]
+id = "cst"
+name = "SIMULIA CST Studio Suite"
+vendor = "Dassault Systemes"
+product = "CST Studio Suite"
+aliases = ["CST", "CST Microwave Studio", "CST MWS"]
+domains = ["electromagnetics"]
+methods = ["finite_integration", "transmission_line_matrix", "finite_element", "method_of_moments", "multilevel_fast_multipole", "sbr"]
+native_formats = ["cst", "Python macro", "VBA macro", "Touchstone", "ASCII"]
+product_versions = []
+api_versions = []
+version_policy = "latest_compatible"
+docs_url = "https://www.3ds.com/products/simulia/cst-studio-suite/electromagnetic-simulation-solvers"
+
+[[terms]]
+canonical = "workflow.project"
+native = "Project"
+scope = "project"
+
+[[terms]]
+canonical = "workflow.model"
+native = "3D Model"
+scope = "navigation_tree"
+
+[[terms]]
+canonical = "workflow.setup"
+native = "Solver Parameters"
+scope = "solver"
+
+[[terms]]
+canonical = "formulation.time_domain"
+native = "Time Domain Solver"
+aliases = ["Transient Solver"]
+
+[[terms]]
+canonical = "formulation.frequency_domain"
+native = "Frequency Domain Solver"
+
+[[terms]]
+canonical = "formulation.eigenmode"
+native = "Eigenmode Solver"
+
+[[terms]]
+canonical = "numerical_method.finite_integration"
+native = "Finite Integration Technique"
+aliases = ["FIT"]
+
+[[terms]]
+canonical = "numerical_method.transmission_line_matrix"
+native = "TLM Solver"
+aliases = ["Transmission Line Matrix"]
+
+[[terms]]
+canonical = "numerical_method.finite_element"
+native = "Tetrahedral Frequency Domain Solver"
+aliases = ["FEM"]
+equivalence = "narrower"
+notes = "This CST solver choice is a concrete FEM implementation."
+
+[[terms]]
+canonical = "numerical_method.method_of_moments"
+native = "Integral Equation Solver"
+aliases = ["MoM"]
+equivalence = "broader"
+notes = "CST's Integral Equation Solver may use acceleration techniques in addition to baseline MoM."
+
+[[terms]]
+canonical = "numerical_method.multilevel_fast_multipole"
+native = "MLFMM"
+aliases = ["Multilevel Fast Multipole Method"]
+
+[[terms]]
+canonical = "numerical_method.ray_tracing.sbr"
+native = "Asymptotic Solver"
+aliases = ["Shooting and Bouncing Rays", "SBR"]
+equivalence = "broader"
+notes = "CST's Asymptotic Solver is an SBR-family workflow with additional asymptotic options."
+
+[[terms]]
+canonical = "geometry.primitive.box"
+native = "Brick"
+
+[[terms]]
+canonical = "geometry.primitive.sphere"
+native = "Sphere"
+
+[[terms]]
+canonical = "geometry.primitive.cylinder"
+native = "Cylinder"
+
+[[terms]]
+canonical = "geometry.primitive.plane"
+native = "Sheet"
+equivalence = "narrower"
+
+[[terms]]
+canonical = "geometry.import"
+native = "Import CAD Data"
+aliases = ["Import"]
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permittivity"
+native = "Epsilon"
+aliases = ["Relative Permittivity"]
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permeability"
+native = "Mue"
+aliases = ["Relative Permeability"]
+
+[[terms]]
+canonical = "material.electromagnetic.electric_conductivity"
+native = "Electric Conductivity"
+aliases = ["Conductivity"]
+
+[[terms]]
+canonical = "material.electromagnetic.loss_tangent"
+native = "Tan Delta"
+aliases = ["Loss Tangent"]
+
+[[terms]]
+canonical = "study.frequency.start"
+native = "Frequency Range Min"
+aliases = ["Fmin"]
+scope = "solver"
+
+[[terms]]
+canonical = "study.frequency.stop"
+native = "Frequency Range Max"
+aliases = ["Fmax"]
+scope = "solver"
+
+[[terms]]
+canonical = "study.frequency.solve"
+native = "Adaptation Frequency"
+scope = "frequency_domain_solver"
+equivalence = "narrower"
+
+[[terms]]
+canonical = "interface.port.wave"
+native = "Waveguide Port"
+
+[[terms]]
+canonical = "interface.port.lumped"
+native = "Discrete Port"
+equivalence = "approximate"
+notes = "A CST discrete port is the closest circuit/lumped interface, but native port definitions retain additional topology and impedance settings."
+
+[[terms]]
+canonical = "excitation.port_mode"
+native = "Port Excitation"
+scope = "source"
+
+[[terms]]
+canonical = "excitation.plane_wave"
+native = "Plane Wave"
+
+[[terms]]
+canonical = "domain.absorbing_layer"
+native = "PML"
+aliases = ["Perfectly Matched Layer"]
+
+[[terms]]
+canonical = "boundary.open"
+native = "Open (add space)"
+aliases = ["Open"]
+equivalence = "approximate"
+notes = "The native setting couples an open boundary approximation with added domain space."
+
+[[terms]]
+canonical = "boundary.perfect_electric_conductor"
+native = "Electric"
+aliases = ["PEC", "Electric Wall"]
+scope = "boundary"
+
+[[terms]]
+canonical = "boundary.perfect_magnetic_conductor"
+native = "Magnetic"
+aliases = ["PMC", "Magnetic Wall"]
+scope = "boundary"
+
+[[terms]]
+canonical = "boundary.periodic"
+native = "Unit Cell"
+aliases = ["Periodic"]
+scope = "boundary"
+equivalence = "narrower"
+notes = "CST Unit Cell boundary settings include scan/phase details beyond generic periodicity."
+
+[[terms]]
+canonical = "boundary.impedance"
+native = "Surface Impedance"
+
+[[terms]]
+canonical = "mesh.global_max_element_length"
+native = "Maximum Mesh Step"
+aliases = ["Lines per wavelength"]
+equivalence = "broader"
+notes = "CST mesh controls may specify either an absolute step or wavelength-relative density."
+
+[[terms]]
+canonical = "sensor.field_monitor"
+native = "Field Monitor"
+
+[[terms]]
+canonical = "sensor.port_monitor"
+native = "Port Signal"
+scope = "1d_results"
+equivalence = "approximate"
+
+[[terms]]
+canonical = "sensor.frequency"
+native = "Monitor Frequency"
+
+[[terms]]
+canonical = "result.s_parameters"
+native = "S-Parameters"
+aliases = ["S-Parameters [Magnitude in dB]"]
+
+[[terms]]
+canonical = "result.near_field"
+native = "E-Field Monitor"
+aliases = ["Near Field"]
+equivalence = "narrower"
+
+[[terms]]
+canonical = "result.far_field"
+native = "Farfield Monitor"
+aliases = ["Farfield"]
+
+[[terms]]
+canonical = "result.realized_gain"
+native = "Realized Gain"
+
+[[terms]]
+canonical = "result.electric_field"
+native = "E-Field"
+
+[[terms]]
+canonical = "execution.solve"
+native = "Start Simulation"
+aliases = ["Start Solver"]
+
+[[terms]]
+canonical = "execution.export_results"
+native = "Export ASCII"
+aliases = ["Export"]

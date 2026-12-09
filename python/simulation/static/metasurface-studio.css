@@ -1,0 +1,25 @@
+:root{color-scheme:light;--studio-ink:#193b3b;--studio-muted:#59716e;--studio-line:#ceded8;--studio-accent:#176b59}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f3;color:var(--studio-ink);font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--studio-accent)}
+a:focus-visible{outline:3px solid #418fbd;outline-offset:5px}
+.metasurface-studio{max-width:1240px;padding:34px 48px 52px;margin:0 auto}
+.studio-back{display:inline-block;text-decoration:none;font-size:13px;font-weight:600}
+.studio-heading{padding:36px 0 30px;max-width:780px}
+.studio-eyebrow,.studio-step{font-size:11px;font-weight:750;letter-spacing:.13em;color:var(--studio-accent)}
+.studio-heading h1{font-size:44px;line-height:1.16;letter-spacing:-.04em;margin:9px 0 18px;font-weight:650}
+.studio-heading>p:last-child{color:var(--studio-muted);font-size:17px;line-height:1.65;margin:0}
+.studio-tools{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.studio-card{background:#fff;border:1px solid var(--studio-line);border-radius:14px;padding:28px;display:flex;flex-direction:column;align-items:flex-start}
+.studio-card h2{font-size:25px;line-height:1.25;margin:5px 0 12px;letter-spacing:-.025em;font-weight:650}
+.studio-card>p:not(.studio-step){color:var(--studio-muted);margin:0 0 26px;line-height:1.75}
+.studio-step{margin:26px 0 2px}
+.studio-open{display:flex;justify-content:space-between;align-items:center;gap:20px;align-self:stretch;margin-top:auto;border-top:1px solid var(--studio-line);padding-top:20px;text-decoration:none;font-weight:650;font-size:14px}
+.studio-open:hover,.studio-back:hover{text-decoration:underline}
+.studio-art{width:100%;height:152px;border-radius:8px;background:linear-gradient(145deg,#e8f0e9,#f5f9f3);display:grid;justify-content:center;align-content:center;gap:8px;overflow:hidden}
+.studio-art span{display:block;width:34px;height:34px;border:7px solid #2b8979;box-shadow:3px 4px 0 #b6d3c5;transform:skewY(-8deg)}
+.studio-cell{grid-template-columns:repeat(2,34px)}
+.studio-array{grid-template-columns:repeat(4,34px);background:linear-gradient(145deg,#ecedf5,#f6f7fa)}
+.studio-array span{border-color:#6975a7;box-shadow:3px 4px 0 #ced3e4;width:27px;height:27px;border-width:5px}
+.studio-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:24px;font-size:12px;color:var(--studio-muted)}
+.studio-footer p{margin:0}.studio-footer a{text-decoration:none;font-weight:600}

@@ -1,0 +1,86 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: metasight
+profile_schema_version: '1.0.0'
+label: MetaSight
+engine: hfss
+status: production
+paper_title: 'MetaSight: Localizing Blockers in 3D with Programmable mmWave Metasurfaces'
+description: '3D-printed HP 3D HR PA 12 dielectric cuboid reflective metasurface for 77 GHz automotive radar beamforming.'
+paper_file: metasight.pdf
+hfss_pattern: passive_cuboid
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: floquet_two_port
+    port1_deembed:
+      reference: cuboid_bottom
+      offset_mm: 5.0
+  mock_response:
+    q_factor: 55
+    loss: 0.012
+defaults:
+  cell_width: 0.9
+  cell_height: 0.9
+  substrate_er: 2.57
+  substrate_loss_tangent: 0.0
+  substrate_thickness: 1.0
+  frequency_ghz: 77.0
+  substrate_material: HP 3D HR PA 12
+  substrate_material_note: Paper cites HP 3D HR PA 12 but does not report numeric permittivity or dielectric loss; eps_r 2.57 and loss tangent 0.0 are explicit profile assumptions.
+  metal_material: copper
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 0.9
+    height_mm: 0.9
+  layers:
+    - name: ground
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+    - name: substrate
+      role: dielectric
+      material: HP 3D HR PA 12
+      thickness_mm: 1.0
+      eps_r: 2.57
+      loss_tangent: 0.0
+  pattern: none
+  pattern_params: {}
+  boundaries:
+    xy: periodic
+    z_min: pec
+    z_top: open
+  ports:
+    - type: floquet
+      location: top
+      deembed_mm: 5.0
+      deembed_ref: cuboid_bottom
+  frequency:
+    center_ghz: 77.0
+  outputs:
+    - S11
+    - S12
+    - S21
+    - S22
+  design_flags:
+    transmissive: false
+    ground_plane: true
+    is_unit_cell: true
+  provenance:
+    paper_source: papers/metasight.pdf
+    simulation_tool: Ansys HFSS via PyAEDT
+    reviewer_notes: Passive-cuboid profile reviewed for deterministic HFSS lowering. The paper reports neither numeric permittivity nor dielectric loss; eps_r=2.57 and loss_tangent=0.0 are explicit modeling assumptions and must be replaced for material-sensitive studies.
+    known_failure_modes:
+      - Material-sensitive predictions require measured HP 3D HR PA 12 permittivity and dielectric loss data at 77 GHz.
+simulation:
+  force_two_port: true
+  report_terms:
+    - S11
+    - S12
+    - S21
+    - S22
+implemented: true
+ui_enabled: true
+author_verified: true

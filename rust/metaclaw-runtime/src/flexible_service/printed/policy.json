@@ -1,0 +1,62 @@
+{
+  "numerical_policy_id": "ideal_laminate_direct_sheet_graded0025_l1_adaptive_compressed_spooled_v9",
+  "profile_id": "ideal_laminate_v1_2026_10_05_adaptive_v9",
+  "scope": "ideal_lossless_finite_laminate_2p4ghz_31states_reference_probes",
+  "current_projection_policy_id": "material_patch_affine_rwg_5pct_v1",
+  "numerical": {
+    "max_step_m": 0.0025,
+    "quadrature_order": 4,
+    "mesh_policy": "graded",
+    "local_refinement": 1,
+    "formulation": "contacted_direct_sheet_correction_efie_pmchwt_unit_flux_rwg_v2",
+    "solve_method": "compressed",
+    "quadrature_policy": "adaptive_near",
+    "adaptive_relative_tolerance": 0.0001,
+    "assembly_workers": 2,
+    "rigid_pair_reuse": true,
+    "rigid_pair_cache_bytes": 268435456,
+    "memory_budget_bytes": 8589934592,
+    "frequency_hz": 2400000000.0,
+    "epsilon_r": 2.2,
+    "source_block_size": 192,
+    "angular_order": 16,
+    "gmres_restart": 40,
+    "max_iterations": 600,
+    "compression_tolerance": 1e-08,
+    "compression_block_size": 96,
+    "true_residual_method": "spooled_uncompressed",
+    "operator_spool_budget_bytes": 4294967296,
+    "preconditioner_policy": "equilibrated_full_band_from_blocks_v6",
+    "relative_residual_target": 1e-06,
+    "operator_kernel_revision": "static_extraction_direct_far_64diam_v2",
+    "field_kernel_revision": "static_extraction_direct_far_64diam_v2"
+  },
+  "limits": {
+    "complex_s11_absolute_error": 0.01,
+    "impedance_relative_error": 0.01,
+    "electric_field_relative_error": 0.02,
+    "magnetic_field_relative_error": 0.02,
+    "accepted_power_relative_error": 0.01,
+    "radiated_power_relative_error": 0.01,
+    "default_power_balance_relative": 0.01,
+    "reference_power_balance_relative": 0.01,
+    "default_scaled_true_residual": 1e-06,
+    "reference_scaled_true_residual": 1e-06,
+    "current_c_patch_relative_error": 0.05,
+    "current_d_patch_relative_error": 0.05,
+    "current_m_patch_relative_error": 0.05
+  },
+  "reference_limits": {
+    "hard_pair_max_relative_error": 0.0001,
+    "sphere_scattering_relative_error": 0.05,
+    "sphere_complex_field_relative_error": 0.05,
+    "sphere_absorption_relative_error": 0.05,
+    "material_invisibility_s_absolute_error": 1e-06,
+    "whole_pose_relative_error": 1e-06
+  },
+  "reference_counts": {
+    "hard_pair_case_count": 11,
+    "sphere_case_count": 12,
+    "sphere_finest_count": 4
+  }
+}

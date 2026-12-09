@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/static/yaml-data.js" nonce="{{ csp_nonce }}"></script>
+<link rel="stylesheet" href="/static/metahz-theme.css">
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <script nonce="{{ csp_nonce }}" src="/static/control-auth.js"></script>
+  <title>MetaClaw Papers</title>
+  <link rel="stylesheet" href="/static/research-library.css">
+<link rel="stylesheet" href="/static/metahz-runtime-theme.css">
+</head>
+<body class="mh-runtime mh-page-challenges">
+  <link rel="stylesheet" href="/static/metaclaw-nav.css">
+  <div id="mcnav-root"></div>
+  <script nonce="{{ csp_nonce }}" src="/static/metaclaw-nav.js"></script>
+  <div class="topbar">
+    <h1>Papers</h1>
+    <div class="spacer"></div>
+  </div>
+  <div class="stats-bar" aria-label="Library overview">
+    <div class="stat-item"><span class="stat-num" id="statTotal">—</span><span class="stat-label">Papers</span></div>
+    <div class="stat-item"><span class="stat-num" id="statTopicCount">—</span><span class="stat-label">Categories</span></div>
+    <div class="stat-item"><span class="stat-num" id="statYearRange">—</span><span class="stat-label">Publication years</span></div>
+  </div>
+  <main class="research-layout" id="researchLibrary">
+    <button type="button" class="drawer-backdrop" id="drawerBackdrop" aria-label="Close paper navigation" hidden tabindex="-1"><span class="sr-only">Close paper navigation</span></button>
+    <aside class="research-sidebar" id="researchSidebar" aria-label="Paper categories and filters" tabindex="-1">
+      <div class="sidebar-heading">
+        <h2 id="navigationTitle">Browse papers</h2>
+        <button type="button" id="closeNavigation" class="drawer-close" aria-label="Close paper navigation">Close</button>
+      </div>
+      <nav aria-label="Paper categories">
+        <button type="button" class="all-papers" id="allPapers" aria-pressed="true">All Papers <span id="allPapersCount"></span></button>
+        <p class="filter-help">Parent categories include their subcategories.</p>
+        <div id="categoryTree"></div>
+      </nav>
+      <section class="facet-section" aria-label="Additional paper filters">
+        <h2>Filters</h2>
+        <details class="paper-details"><summary>How filters combine</summary>Options within each filter are combined with OR. Different filters are combined with AND.</details>
+        <div id="facetFilters"></div>
+      </section>
+      <button type="button" id="applyNavigation" class="drawer-apply">Show papers</button>
+    </aside>
+    <section class="research-results" id="researchResults" aria-label="Paper library">
+      <div class="library-heading">
+        <div><h2>Research library</h2><p>Explore electromagnetic design, metasurfaces and metamaterials.</p></div>
+        <button type="button" class="navigation-toggle" id="openNavigation" aria-controls="researchSidebar" aria-expanded="false">Categories &amp; filters</button>
+      </div>
+      <form class="filter-bar" id="paperSearch" role="search">
+        <label class="search-field" for="searchInput"><span>Search papers</span><input id="searchInput" type="search" maxlength="500" placeholder="Title, author, DOI, method or topic…" autocomplete="off"/></label>
+        <div class="filter-controls">
+          <fieldset class="year-range"><legend>Publication year</legend><label for="yearMin">From<input id="yearMin" type="number" inputmode="numeric" min="1" max="9999" placeholder="Any"/></label><label for="yearMax">To<input id="yearMax" type="number" inputmode="numeric" min="1" max="9999" placeholder="Any"/></label></fieldset>
+          <label class="select-field" for="sortOrder">Sort<select id="sortOrder"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></label>
+          <label class="select-field" for="pageSize">Per page<select id="pageSize"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option></select></label>
+          <button type="button" class="clear-btn" id="clearFilters">Clear all</button>
+        </div>
+      </form>
+      <div class="active-filters" id="activeFilters" aria-label="Active filters"></div>
+      <p class="result-count" id="resultCount" role="status" aria-live="polite">&nbsp;</p>
+      <div class="paper-list" id="tableWrap"><div id="paperList" aria-busy="true"><div class="empty-state">Loading the paper library…</div></div></div>
+      <nav class="pagination" id="pagination" aria-label="Paper result pages"></nav>
+      <noscript><p class="empty-state">Enable JavaScript to search and browse the paper library.</p></noscript>
+    </section>
+  </main>
+  <script nonce="{{ csp_nonce }}" src="/static/research-library-core.js"></script>
+  <script nonce="{{ csp_nonce }}" src="/static/research-library.js"></script>
+<footer class="mh-copyright"><span>©2026 MetaHz.ai. All rights reserved.</span><a href="https://metahz.ai/license">Copyright &amp; license</a></footer>
+</body>
+</html>

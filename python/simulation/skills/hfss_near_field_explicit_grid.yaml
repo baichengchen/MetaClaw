@@ -1,0 +1,65 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: hfss_near_field_explicit_grid
+label: HFSS Near Field - Explicit Cartesian Grid
+engine: hfss_simir
+status: production
+maturity: production
+author_verified: true
+description: Translate and preflight a bundled 5.8 GHz dielectric-block case that exports phase-independent full-vector |E| as ComplexMag_E on an exact 41 x 31 x 21 Cartesian grid.
+simir_fixture:
+  path: fixtures/hfss_near_field_explicit_grid.simir.json
+  path_base: python/simulation
+  schema_name: metaclaw.simir
+  schema_version: '0.1'
+  simir_id: fixture_hfss_near_field_explicit_grid
+  sha256: '9f9a0cc3ab0a675e9ea5070b5a1140379d70a01c1942a3ca7115359cc9215d0f'
+defaults:
+  simir_path: fixtures/hfss_near_field_explicit_grid.simir.json
+  allow_launch: false
+  allow_mesh_policy_warnings: false
+  mesh_policy_review_note: ''
+output_contract:
+  kind: near_field
+  format: volume
+  quantity: ComplexMag_E
+  quantity_semantics: phase_independent_full_vector_magnitude
+  coordinate_system: Global
+  grid_type: Cartesian
+  grid_start_mm:
+    - -30
+    - -25
+    - -20
+  grid_stop_mm:
+    - 30
+    - 25
+    - 20
+  grid_samples:
+    - 41
+    - 31
+    - 21
+  grid_step_mm:
+    - 1.5
+    - 1.6666666666666667
+    - 2.0
+  point_count: 26691
+  expected_output_file: study_hfss_near_field_explicit_grid_study_target_nodes_ComplexMag_E_0.fld
+execution_contract:
+  default_mode: preflight_only
+  live_launch_requires:
+    allow_launch: true
+    immutable_preflight_evidence: true
+    runtime:
+      python: '3.11.7'
+      pyaedt: '1.0.1'
+      pythonnet: '3.1.0'
+      aedt: '2024.2'
+      transport: grpc_plaintext_loopback
+    fresh_license_features:
+      - electronics_desktop
+      - elec_solve_hfss
+    input_runner_hash_binding: true
+    process_and_listener_ownership: true
+implemented: true
+ui_enabled: true
+verification_scope: schema_adapter_and_generated_runner_preflight_only_live_solver_convergence_and_result_semantics_unverified
+notes: Selecting this skill prefills the bundled SimIR path and remains preflight-only unless allow_launch=true is explicitly set. A live attempt must pass the exact runtime and transport contract plus a fresh, input/runner-bound checkout of both required license features before AEDT construction. Translation or API completion is not evidence of field correctness; convergence and the exported field semantics still require independent review.

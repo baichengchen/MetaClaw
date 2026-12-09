@@ -1,0 +1,118 @@
+schema: metaclaw.provider-model-catalog/1
+updated_at: '2026-09-10T00:54:06.045Z'
+providers:
+  openai:
+    models:
+      - id: gpt-5-mini
+        label: GPT-5 Mini
+      - id: gpt-6-astra
+        label: GPT-6 Astra
+      - id: gpt-5.6-sol
+        label: GPT-5.6 Sol
+      - id: gpt-5.6-terra
+        label: GPT-5.6 Terra
+      - id: gpt-5.6-luna
+        label: GPT-5.6 Luna
+    sources:
+      - https://developers.openai.com/api/docs/models
+      - https://developers.openai.com/api/docs/models/gpt-5-mini
+      - https://developers.openai.com/api/docs/guides/latest-model
+  claude:
+    models:
+      - id: claude-sonnet-4-6
+        label: Claude Sonnet 4.6
+      - id: claude-sonnet-5
+        label: Claude Sonnet 5
+      - id: claude-haiku-4-5-20251001
+        label: Claude Haiku 4.5
+      - id: claude-opus-5
+        label: Claude Opus 5
+      - id: claude-opus-4-6
+        label: Claude Opus 4.6
+      - id: claude-fable-5-1
+        label: Claude Fable 5.1
+    sources:
+      - https://platform.claude.com/docs/en/models/overview
+      - https://platform.claude.com/docs/en/about-claude/model-deprecations
+      - https://platform.claude.com/docs/en/models/sonnet-5/overview
+      - https://platform.claude.com/docs/en/models/fable-5-1/overview
+  groq:
+    models:
+      - id: openai/gpt-oss-120b
+        label: GPT OSS 120B
+      - id: openai/gpt-oss-20b
+        label: GPT OSS 20B
+    sources:
+      - https://console.groq.com/docs/models
+      - https://console.groq.com/docs/deprecations
+      - https://console.groq.com/docs/model/qwen/qwen3.6-27b
+      - https://console.groq.com/docs/model/qwen/qwen3.8-27b
+  gemini:
+    models:
+      - id: gemini-3.8-flash
+        label: Gemini 3.8 Flash
+      - id: gemini-3.7-flash
+        label: Gemini 3.7 Flash
+      - id: gemini-3.6-flash
+        label: Gemini 3.6 Flash
+      - id: gemini-3.5-flash
+        label: Gemini 3.5 Flash
+      - id: gemini-3.5-flash-lite
+        label: Gemini 3.5 Flash-Lite
+      - id: gemini-3.1-flash-lite
+        label: Gemini 3.1 Flash-Lite
+      - id: gemini-2.5-flash
+        label: Gemini 2.5 Flash
+      - id: gemini-2.5-flash-lite
+        label: Gemini 2.5 Flash-Lite
+      - id: gemini-2.5-pro
+        label: Gemini 2.5 Pro
+    sources:
+      - https://ai.google.dev/gemini-api/docs/models
+      - https://ai.google.dev/gemini-api/docs/deprecations
+      - https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash
+  deepseek:
+    models:
+      - id: deepseek-v4-flash
+        label: DeepSeek V4 Flash
+      - id: deepseek-v4-pro
+        label: DeepSeek V4 Pro
+    sources:
+      - https://api-docs.deepseek.com/api/list-models/
+      - https://api-docs.deepseek.com/news/news260424/
+  mistral:
+    models:
+      - id: mistral-large-latest
+        label: Mistral Large (latest)
+      - id: mistral-medium-3-5
+        label: Mistral Medium 3.5
+      - id: mistral-small-2603
+        label: Mistral Small 4
+      - id: mistral-large-2512
+        label: Mistral Large 3
+      - id: ministral-14b-2512
+        label: Ministral 3 14B
+      - id: ministral-8b-2512
+        label: Ministral 3 8B
+      - id: ministral-3b-2512
+        label: Ministral 3 3B
+    sources:
+      - https://docs.mistral.ai/models
+      - https://docs.mistral.ai/models/mistral-medium-3-5-26-04
+      - https://docs.mistral.ai/models/mistral-small-4-0-26-03
+      - https://docs.mistral.ai/models/mistral-large-3-25-12
+      - https://docs.mistral.ai/models/ministral-3-14b-25-12
+      - https://docs.mistral.ai/models/ministral-3-8b-25-12
+      - https://docs.mistral.ai/models/ministral-3-3b-25-12
+  bedrock:
+    models:
+      - id: openai.gpt-oss-120b
+        label: GPT OSS 120B
+      - id: openai.gpt-oss-20b
+        label: GPT OSS 20B
+      - id: qwen.qwen3-32b
+        label: Qwen3 32B
+    sources:
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-oss-120b.html
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-oss-20b.html
+      - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-qwen-qwen3-32b.html

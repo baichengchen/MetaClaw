@@ -1,0 +1,78 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://metaclaw.org/schemas/runtime-skill-profile-1.0.json
+title: MetaClaw runtime skill profile baseline
+description: Cross-engine fields interpreted by every runtime catalog consumer. Engine-specific fields are validated by their owning contracts.
+type: object
+required:
+  - catalog_schema_version
+  - key
+  - engine
+  - defaults
+  - implemented
+  - ui_enabled
+properties:
+  catalog_schema_version:
+    const: metaclaw.runtime-skill-profile/1.0
+  key:
+    type: string
+    pattern: '^[a-z0-9][a-z0-9_.-]{0,127}$'
+  engine:
+    type: string
+    pattern: '^[a-z][a-z0-9_]{0,63}$'
+  engines:
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items:
+      type: string
+      pattern: '^[a-z][a-z0-9_]{0,63}$'
+  defaults:
+    type: object
+  implemented:
+    type: boolean
+  ui_enabled:
+    type: boolean
+  status:
+    type: string
+    minLength: 1
+  maturity:
+    type: string
+    minLength: 1
+  artifact_bindings:
+    description: Repository-relative immutable inputs or evidence referenced by this profile. Bindings prove byte identity only; their evidence_scope must not imply execution or scientific validity.
+    type: array
+    minItems: 1
+    maxItems: 32
+    items:
+      type: object
+      required:
+        - role
+        - path
+        - sha256
+        - byte_count
+        - evidence_scope
+      additionalProperties: false
+      properties:
+        role:
+          type: string
+          pattern: '^[a-z][a-z0-9_]{0,63}$'
+        path:
+          type: string
+          minLength: 1
+          maxLength: 512
+        sha256:
+          type: string
+          pattern: '^[0-9a-f]{64}$'
+        byte_count:
+          type: integer
+          minimum: 1
+        evidence_scope:
+          type: string
+          minLength: 1
+          maxLength: 500
+anyOf:
+  - required:
+      - status
+  - required:
+      - maturity
+additionalProperties: true

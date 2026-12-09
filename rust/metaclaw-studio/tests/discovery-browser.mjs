@@ -1,0 +1,42 @@
+// Compiled desktop command review. No provider, mock solved result or native work.
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {mkdir,readFile,writeFile,rm} from 'node:fs/promises';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+import {loads} from '../../../src/utils/yaml-codec.mjs';
+const require=createRequire(new URL('../../../package.json',import.meta.url));const puppeteer=require('puppeteer');
+const [buildArg,outArg]=process.argv.slice(2);if(!buildArg||!outArg)throw Error('discovery-browser.mjs BUILD NEW_EVIDENCE');
+const build=path.resolve(buildArg),out=path.resolve(outArg);await mkdir(out,{recursive:false});
+const checks=[],requests=[],errors=[],started=new Date().toISOString();const check=s=>{checks.push(s);console.log(s);};
+const server=createServer(async(req,res)=>{try{const u=new URL(req.url,'http://127.0.0.1');if(u.pathname.startsWith('/api/')){requests.push(u.pathname);res.statusCode=503;res.end('No campaign runtime admitted');return;}const file=path.resolve(build,u.pathname==='/'?'index.html':u.pathname.slice(1));assert.ok(file.startsWith(build+path.sep));res.setHeader('Content-Type',file.endsWith('.wasm')?'application/wasm':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html');res.end(await readFile(file));}catch(e){res.statusCode=404;res.end(String(e));}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=`http://127.0.0.1:${server.address().port}`,profile=path.join(out,'browser-profile');let browser,failure=null;
+try{
+ browser=await puppeteer.launch({headless:true,userDataDir:profile,defaultViewport:{width:1440,height:1040}});const page=await browser.newPage();page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(String(e)));
+ const loaded=()=>page.waitForSelector('[data-rust-mounted="true"][data-array-loaded="true"][data-lens-loaded="true"][data-rfic-loaded="true"]');
+ const click=async s=>{await page.$eval(s,e=>{for(let p=e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});await page.click(s);};
+ const action=a=>click(`[data-action="${a}"]`);const preset=id=>click(`[data-action=preset-select][data-preset="${id}"]`);
+ const fill=(key,value)=>page.$eval(`[data-preset-field="${key}"]`,(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},value);
+ const session=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('metaclaw.rust-studio.antenna-presets.v1')));
+ const status=()=>page.$eval('[role=status]',e=>e.textContent);const download=()=>page.$eval('#lens-download',async e=>(await fetch(e.href)).text());
+ await page.goto(origin,{waitUntil:'networkidle0'});await loaded();await preset('metamaterial-antenna');
+ assert.equal(await page.$$eval('[data-action=discovery-start]',es=>es.length),1);assert.equal(await page.$eval('[data-action=discovery-start]',e=>e.disabled),true);assert.match(await page.$eval('[data-action=discovery-start]',e=>e.textContent),/Start discovery/);
+ await action('preset-discovery-export');assert.match(await status(),/model/i);assert.deepEqual(requests,[]);
+ check('One unavailable Metamaterial Start owner; missing exact model identity refuses command export and makes zero API requests');
+ await fill('ado_model','software-only-contract-fixture');await fill('ado_goal','Measured targets only <script>bad</script>');await fill('ado_designs','2e');
+ const before=structuredClone((await session()).slots['metamaterial-antenna'].workspace);await action('preset-discovery-export');assert.match(await status(),/whole number/);assert.deepEqual((await session()).slots['metamaterial-antenna'].workspace,before);
+ await preset('metarayban');assert.equal(await page.$('[data-discovery-review]'),null);assert.match(await page.$eval('[data-action=evaluate]',e=>e.textContent),/Evaluate once/);
+ await preset('metamaterial-antenna');await page.reload({waitUntil:'networkidle0'});await loaded();assert.equal(await page.$eval('[data-preset-field=ado_designs]',e=>e.value),'2e');assert.equal(await page.$eval('[data-preset-field=ado_model]',e=>e.value),'software-only-contract-fixture');
+ check('Invalid numeric draft, configured model text and goal survive preset changes and reload; MetaRayBan gets no second discovery owner');
+ await fill('ado_designs','4');await action('preset-observer');await action('preset-discovery-export');assert.match(await status(),/Structurally valid/);const text=await download(),command=loads(text);await writeFile(path.join(out,'discovery-command.yaml'),text);await writeFile(path.join(out,'discovery-command.json'),JSON.stringify(command,null,2));
+ const active=(await session()).slots['metamaterial-antenna'].workspace;assert.deepEqual(command.input.scene,active.scene);assert.deepEqual(command.input.settings,active.settings);assert.equal(command.input.scene.frequencies_hz.length,121);assert.equal(command.input.settings.field_observer.points.length,49);assert.equal(command.schema,'metaclaw.scene-discovery-command/1');assert.equal(command.budget.max_native_forwards,484);assert.equal(command.budget.verification_native_forwards,121);assert.equal(command.model.unavailable_policy,'stop');assert.match(text,/loss_tangent/);assert.doesNotMatch(text,/conductivity_anchor/);
+ check('Portable command reopens with exact complete physical scene/settings, 121 RF frequencies, 49 observer points, separate native/design allowances and no material conversion');
+ await fill('ado_target1_hz','2450000001');await action('preset-discovery-export');assert.match(await status(),/no requested RF sample/);assert.deepEqual((await session()).slots['metamaterial-antenna'].workspace,active);
+ await fill('ado_target1_hz','2450000000');await fill('ado_forwards','100');await fill('ado_verify_forwards','0');await fill('ado_verify_designs','0');await action('preset-discovery-export');assert.match(await status(),/full declared RF sweep/);
+ check('Target sampling mismatch and insufficient full-sweep forward allowance refuse without silently changing the model or frequency roster');
+ await action('preset-reset');assert.equal(await page.$eval('[data-preset-field=ado_model]',e=>e.value),'');assert.equal(await page.$eval('[data-preset-field=ado_designs]',e=>e.value),'4');assert.equal(await page.$eval('[data-action=discovery-start]',e=>e.disabled),true);
+ assert.deepEqual(requests,[]);assert.deepEqual(errors,[]);await page.screenshot({path:path.join(out,'desktop-discovery-review.png'),fullPage:false});
+ check('Explicit selected-demo reset clears only its review draft; all review workflows remain desktop-only with zero native or model requests');
+}catch(e){failure=String(e.stack||e);console.error(failure);}finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
+const receipt={schema:'metaclaw.rust-discovery-review-browser/1',started_at:started,completed_at:new Date().toISOString(),passed:failure===null,checks,requests,page_errors:errors,failure,native_jobs:0,model_calls:0,mobile_checks:false,public_deployment:false,build};await writeFile(path.join(out,'RESULT.json'),JSON.stringify(receipt,null,2));
+if(failure===null)await rm(profile,{recursive:true,force:true});else process.exitCode=1;

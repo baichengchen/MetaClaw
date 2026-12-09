@@ -1,0 +1,145 @@
+schema_version = "1.0"
+mapping_version = "1.0.0"
+
+[solver]
+id = "remcom_wireless_insite"
+name = "Remcom Wireless InSite"
+vendor = "Remcom"
+product = "Wireless InSite"
+aliases = ["Wireless InSite", "WI", "Remcom"]
+domains = ["electromagnetic propagation"]
+methods = ["ray_tracing", "sbr"]
+native_formats = ["Wireless InSite project", "mtl", "CSV"]
+product_versions = []
+api_versions = []
+version_policy = "latest_compatible"
+docs_url = "https://www.remcom.com/wireless-insite-em-propagation-software"
+
+[[terms]]
+canonical = "workflow.project"
+native = "Project"
+scope = "project"
+
+[[terms]]
+canonical = "workflow.study"
+native = "Study Area"
+scope = "propagation"
+equivalence = "narrower"
+notes = "A Study Area is the Wireless InSite container that binds geometry and propagation settings."
+
+[[terms]]
+canonical = "numerical_method.ray_tracing"
+native = "X3D Propagation Model"
+aliases = ["X3D"]
+equivalence = "narrower"
+notes = "X3D is Remcom's specific high-fidelity 3D ray model."
+
+[[terms]]
+canonical = "numerical_method.ray_tracing.sbr"
+native = "Shooting and Bouncing Rays"
+aliases = ["SBR", "Full 3D SBR"]
+
+[[terms]]
+canonical = "geometry.import"
+native = "Import Geometry"
+aliases = ["CAD Import"]
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permittivity"
+native = "Permittivity"
+aliases = ["Relative Permittivity"]
+
+[[terms]]
+canonical = "material.electromagnetic.electric_conductivity"
+native = "Conductivity"
+
+[[terms]]
+canonical = "material.electromagnetic.loss_tangent"
+native = "Dielectric Loss Tangent"
+aliases = ["Loss Tangent"]
+
+[[terms]]
+canonical = "boundary.perfect_electric_conductor"
+native = "Perfect electrical conductor (PEC)"
+aliases = ["PEC"]
+
+[[terms]]
+canonical = "device.transmitter"
+native = "Transmitter"
+aliases = ["TX"]
+
+[[terms]]
+canonical = "device.receiver"
+native = "Receiver"
+aliases = ["RX"]
+
+[[terms]]
+canonical = "excitation.frequency"
+native = "Waveform"
+scope = "transmitter"
+equivalence = "broader"
+notes = "Wireless InSite transmitter waveform can carry one or more frequencies and bandwidth settings."
+
+[[terms]]
+canonical = "propagation.maximum_reflections"
+native = "Maximum Reflections"
+aliases = ["Number of Reflections"]
+
+[[terms]]
+canonical = "propagation.maximum_diffractions"
+native = "Maximum Diffractions"
+aliases = ["Number of Diffractions"]
+
+[[terms]]
+canonical = "propagation.maximum_transmissions"
+native = "Maximum Transmissions"
+aliases = ["Number of Transmissions"]
+
+[[terms]]
+canonical = "result.received_power"
+native = "Received Power"
+
+[[terms]]
+canonical = "result.path_loss"
+native = "Path Loss"
+aliases = ["Path Gain"]
+equivalence = "approximate"
+notes = "Path loss and path gain use opposite sign conventions; preserve the native quantity and units during value conversion."
+source_url = "https://www.remcom.com/wireless-insite-em-propagation-software/outputs"
+
+[[terms]]
+canonical = "result.channel_impulse_response"
+native = "Complex Impulse Response"
+aliases = ["CIR"]
+
+[[terms]]
+canonical = "result.delay_spread"
+native = "Delay Spread"
+
+[[terms]]
+canonical = "result.electric_field"
+native = "Electric Field"
+aliases = ["E-field"]
+
+[[terms]]
+canonical = "result.s_parameters"
+native = "S-Parameters"
+aliases = ["S Parameters"]
+
+[[terms]]
+canonical = "execution.solve"
+native = "Run Study"
+aliases = ["Calculate"]
+
+[[terms]]
+canonical = "execution.cpu_cores"
+native = "CPU Threads"
+aliases = ["Multithreading"]
+
+[[terms]]
+canonical = "execution.gpu_acceleration"
+native = "GPU Acceleration"
+
+[[terms]]
+canonical = "execution.export_results"
+native = "Export Results"

@@ -1,0 +1,1602 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://metaclaw.local/schemas/simir/0.1/simir.schema.json
+title: MetaClaw Simulation Intermediate Representation
+description: Solver-aware scene, material, study, and adapter contract for conversational RF and multiphysics simulation.
+type: object
+required:
+  - schema
+  - metadata
+  - units
+  - frames
+  - materials
+  - nodes
+  - studies
+additionalProperties: false
+properties:
+  schema:
+    type: object
+    required:
+      - name
+      - version
+    additionalProperties: false
+    properties:
+      name:
+        const: metaclaw.simir
+      version:
+        const: '0.1'
+  metadata:
+    type: object
+    required:
+      - id
+      - created_at
+      - intent
+    additionalProperties: true
+    properties:
+      id:
+        type: string
+        minLength: 1
+      created_at:
+        type: string
+        description: ISO-8601 timestamp.
+      updated_at:
+        type: string
+      intent:
+        $ref: '#/$defs/IntentSpec'
+      conversation_ref:
+        type: string
+      source_refs:
+        type: array
+        items:
+          $ref: '#/$defs/SourceRef'
+        default: []
+  units:
+    type: object
+    required:
+      - length
+      - frequency
+      - time
+      - temperature
+    additionalProperties: false
+    properties:
+      length:
+        enum:
+          - m
+          - cm
+          - mm
+          - um
+          - nm
+      frequency:
+        enum:
+          - Hz
+          - kHz
+          - MHz
+          - GHz
+          - THz
+      time:
+        enum:
+          - s
+          - ms
+          - us
+          - ns
+          - ps
+      temperature:
+        enum:
+          - K
+          - C
+      angle:
+        enum:
+          - deg
+          - rad
+        default: deg
+      coordinate_system:
+        enum:
+          - right_handed_z_up
+          - right_handed_y_up
+        default: right_handed_z_up
+  parameters:
+    type: array
+    items:
+      $ref: '#/$defs/ParameterSpec'
+    default: []
+    description: Solver-neutral independent parameter definitions. References are case-insensitive and use ParameterReference objects; backend expressions remain adapter-owned.
+  frames:
+    type: array
+    minItems: 1
+    items:
+      $ref: '#/$defs/FrameSpec'
+  materials:
+    type: array
+    items:
+      $ref: '#/$defs/MaterialSpec'
+    default: []
+  nodes:
+    type: array
+    items:
+      $ref: '#/$defs/SceneNode'
+    default: []
+  relations:
+    type: array
+    items:
+      $ref: '#/$defs/CompositionRelation'
+    default: []
+  excitations:
+    type: array
+    items:
+      $ref: '#/$defs/ExcitationSpec'
+    default: []
+  sensors:
+    type: array
+    items:
+      $ref: '#/$defs/SensorSpec'
+    default: []
+  boundaries:
+    type: array
+    items:
+      $ref: '#/$defs/BoundaryCondition'
+    default: []
+  studies:
+    type: array
+    minItems: 1
+    items:
+      $ref: '#/$defs/StudySpec'
+  adapter_policy:
+    $ref: '#/$defs/AdapterPolicy'
+  multiphysics:
+    $ref: '#/$defs/MultiphysicsProblem'
+$defs:
+  ParameterReference:
+    type: object
+    required:
+      - parameter_id
+    additionalProperties: false
+    properties:
+      parameter_id:
+        type: string
+        minLength: 1
+  ScalarValue:
+    oneOf:
+      - type: number
+      - $ref: '#/$defs/ParameterReference'
+  ParameterSpec:
+    type: object
+    required:
+      - id
+      - dimension
+      - value
+      - unit
+    additionalProperties: false
+    properties:
+      id:
+        type: string
+        pattern: '^[A-Za-z][A-Za-z0-9_]{0,63}$'
+      dimension:
+        enum:
+          - dimensionless
+          - length
+          - frequency
+          - angle
+          - time
+          - conductivity
+          - density
+          - electric_field
+          - impedance
+          - power
+      value:
+        type: number
+      unit:
+        type: string
+        minLength: 1
+      minimum:
+        type: number
+      maximum:
+        type: number
+      description:
+        type: string
+      backend_names:
+        type: object
+        additionalProperties:
+          type: string
+          minLength: 1
+        default: {}
+  MultiphysicsProblem:
+    type: object
+    description: Optional versioned multiphysics physics-node/coupling-edge graph. Existing SimIR documents remain valid without it.
+    required:
+      - schema_version
+      - problem_id
+      - template
+      - geometry
+      - coordinate_system
+      - mesh
+      - physics_nodes
+      - coupling_edges
+      - materials
+      - requested_fields
+      - quantities_of_interest
+      - solver_fidelity
+      - units
+    additionalProperties: true
+    allOf:
+      - if:
+          required:
+            - physics_nodes
+          properties:
+            physics_nodes:
+              minItems: 2
+        then:
+          properties:
+            coupling_edges:
+              minItems: 1
+    properties:
+      schema_name:
+        const: metaclaw.multiphysics_problem
+      schema_version:
+        const: '1.0'
+      problem_id:
+        type: string
+        pattern: '^[A-Za-z][A-Za-z0-9_.:-]*$'
+      template:
+        type: object
+        required:
+          - id
+          - version
+        additionalProperties: false
+        properties:
+          id:
+            enum:
+              - rf_nearfield_probe
+              - rf_farfield_probe
+              - rf_heat_thermal_expansion
+              - joule_heat_thermal_expansion
+          version:
+            type: string
+      parameters:
+        type: object
+        additionalProperties: true
+        default: {}
+      geometry:
+        type: object
+        minProperties: 1
+        additionalProperties: true
+      coordinate_system:
+        type: object
+        minProperties: 1
+        additionalProperties: true
+      mesh:
+        type: object
+        minProperties: 1
+        additionalProperties: true
+      physics_nodes:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required:
+            - id
+            - kind
+            - required_module
+          additionalProperties: true
+          properties:
+            id:
+              type: string
+            kind:
+              type: string
+            required_module:
+              type: string
+            dependent_variables:
+              type: array
+              items:
+                type: string
+            material_fields:
+              type: array
+              items:
+                type: string
+            boundary_condition_kinds:
+              type: array
+              items:
+                type: string
+      coupling_edges:
+        type: array
+        items:
+          type: object
+          required:
+            - id
+            - kind
+            - source
+            - target
+          additionalProperties: true
+          properties:
+            id:
+              type: string
+            kind:
+              type: string
+            source:
+              type: string
+            target:
+              type: string
+            direction:
+              enum:
+                - directed
+                - bidirectional
+            transferred_quantities:
+              type: array
+              items:
+                type: string
+            iteration:
+              type: string
+      materials:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required:
+            - id
+          additionalProperties: true
+          properties:
+            id:
+              type: string
+      material_assignments:
+        type: array
+        items:
+          type: object
+          additionalProperties: true
+        default: []
+      boundary_conditions:
+        type: array
+        items:
+          type: object
+          additionalProperties: true
+        default: []
+      initial_conditions:
+        type: array
+        items:
+          type: object
+          additionalProperties: true
+        default: []
+      excitations:
+        type: array
+        items:
+          type: object
+          additionalProperties: true
+        default: []
+      frequency_time:
+        type: object
+        additionalProperties: true
+        default: {}
+      requested_fields:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required:
+            - name
+            - unit
+          additionalProperties: true
+          properties:
+            name:
+              type: string
+            unit:
+              type: string
+            comsol_expression:
+              type: string
+            comsol_interface_tag:
+              type: string
+              pattern: '^[A-Za-z][A-Za-z0-9_]*$'
+      quantities_of_interest:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required:
+            - name
+            - unit
+          additionalProperties: true
+          properties:
+            name:
+              type: string
+            unit:
+              type: string
+      solver_fidelity:
+        type: object
+        minProperties: 1
+        additionalProperties: true
+      units:
+        type: object
+        minProperties: 1
+        additionalProperties: true
+      provenance:
+        type: object
+        additionalProperties: true
+        default: {}
+      uncertainty:
+        type: object
+        additionalProperties: true
+        default: {}
+      execution:
+        type: object
+        additionalProperties: true
+        properties:
+          template_path:
+            type: string
+          study:
+            type: string
+          compute_mode:
+            enum:
+              - cpu
+              - gpu
+              - cudss
+          cores:
+            type: integer
+            minimum: 1
+          timeout_seconds:
+            type: number
+            exclusiveMinimum: 0
+          export_fields:
+            type: boolean
+          expected_outputs:
+            type: array
+  AdapterCapabilityReport:
+    type: object
+    required:
+      - adapter
+      - target
+      - status
+      - checked_at
+      - capabilities
+    additionalProperties: true
+    properties:
+      adapter:
+        type: string
+      target:
+        enum:
+          - hfss
+          - ansys_aedt
+          - sionna_rt
+          - remcom_wireless_insite
+          - remcom_xfdtd
+          - comsol
+          - feko
+          - cst
+          - nuhertz_filtersolutions
+          - openems
+          - meep
+          - ansys_lumerical_fdtd
+          - tmm
+          - witwin
+          - openusd
+          - custom
+      status:
+        enum:
+          - available
+          - degraded
+          - unavailable
+          - unknown
+      checked_at:
+        type: string
+      capabilities:
+        type: array
+        items:
+          type: string
+        default: []
+      limitations:
+        type: array
+        items:
+          type: string
+        default: []
+  AdapterLossReport:
+    type: object
+    required:
+      - adapter
+      - losses
+    additionalProperties: true
+    properties:
+      adapter:
+        type: string
+      losses:
+        type: array
+        items:
+          type: object
+          required:
+            - path
+            - severity
+            - message
+          additionalProperties: true
+          properties:
+            path:
+              type: string
+            severity:
+              enum:
+                - info
+                - warning
+                - error
+            message:
+              type: string
+            suggested_fix:
+              type: string
+        default: []
+  AdapterPolicy:
+    type: object
+    additionalProperties: false
+    properties:
+      preferred_targets:
+        type: array
+        items:
+          enum:
+            - hfss
+            - ansys_aedt
+            - sionna_rt
+            - remcom_wireless_insite
+            - remcom_xfdtd
+            - comsol
+            - feko
+            - cst
+            - nuhertz_filtersolutions
+            - openems
+            - meep
+            - ansys_lumerical_fdtd
+            - tmm
+            - witwin
+            - openusd
+            - custom
+        default: []
+      accuracy_mode:
+        enum:
+          - educational
+          - screening
+          - engineering
+          - publication
+        default: screening
+      max_runtime_s:
+        type: number
+        exclusiveMinimum: 0
+      max_memory_gb:
+        type: number
+        exclusiveMinimum: 0
+      require_loss_report:
+        type: boolean
+        default: true
+      allow_surrogates:
+        type: boolean
+        default: true
+  PerfectBoundarySideProperties:
+    type: object
+    required:
+      - side
+    additionalProperties: false
+    properties:
+      side:
+        enum:
+          - x_min
+          - x_max
+          - y_min
+          - y_max
+          - z_min
+          - z_max
+      application:
+        enum:
+          - boundary
+          - symmetry_plane
+        default: boundary
+        description: Use boundary for a native Perfect E/H boundary or symmetry_plane for an explicit HFSS symmetry assignment with matching electric/magnetic parity.
+  PerfectBoundaryObjectProperties:
+    type: object
+    required:
+      - assignment
+    additionalProperties: false
+    properties:
+      assignment:
+        const: object
+      source_semantics:
+        type: string
+        minLength: 1
+  PerfectBoundaryExteriorProperties:
+    type: object
+    required:
+      - selection
+      - exclude_nodes
+    additionalProperties: false
+    properties:
+      selection:
+        const: exterior_faces_except_ports
+      exclude_nodes:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          minLength: 1
+  PerfectBoundaryProperties:
+    oneOf:
+      - $ref: '#/$defs/PerfectBoundarySideProperties'
+      - $ref: '#/$defs/PerfectBoundaryObjectProperties'
+      - $ref: '#/$defs/PerfectBoundaryExteriorProperties'
+  BoundaryCondition:
+    type: object
+    required:
+      - id
+      - kind
+      - target
+    additionalProperties: true
+    allOf:
+      - if:
+          properties:
+            kind:
+              enum:
+                - pec
+                - pmc
+          required:
+            - kind
+        then:
+          required:
+            - properties
+          properties:
+            properties:
+              $ref: '#/$defs/PerfectBoundaryProperties'
+    properties:
+      id:
+        type: string
+      kind:
+        enum:
+          - radiation
+          - pml
+          - pec
+          - pmc
+          - periodic
+          - impedance
+          - thermal
+          - mechanical
+          - custom
+      target:
+        type: string
+        description: Node, face, region, or study target.
+      properties:
+        type: object
+        additionalProperties: true
+        default: {}
+  CompositionRelation:
+    type: object
+    required:
+      - id
+      - kind
+      - source
+      - target
+    additionalProperties: true
+    properties:
+      id:
+        type: string
+      kind:
+        enum:
+          - contains
+          - inside
+          - contacts
+          - occludes
+          - attached_to
+          - layered_on
+          - moving_with
+          - semantic_part_of
+          - boolean_subtract
+          - boolean_union
+          - boolean_intersect
+      source:
+        type: string
+      target:
+        type: string
+      properties:
+        type: object
+        additionalProperties: true
+        default: {}
+  ExcitationSpec:
+    type: object
+    required:
+      - id
+      - kind
+      - frame
+    additionalProperties: true
+    properties:
+      id:
+        type: string
+      kind:
+        enum:
+          - antenna_port
+          - lumped_port
+          - wave_port
+          - floquet_port
+          - plane_wave
+          - radar_chirp
+          - wifi_signal
+          - custom
+      frame:
+        type: string
+      target_node:
+        type: string
+      frequency:
+        $ref: '#/$defs/Quantity'
+      frequency_sweep:
+        $ref: '#/$defs/RangeSpec'
+      power:
+        $ref: '#/$defs/Quantity'
+      polarization:
+        enum:
+          - linear_x
+          - linear_y
+          - linear_z
+          - TE
+          - TM
+          - LHCP
+          - RHCP
+          - unknown
+      waveform:
+        type: object
+        additionalProperties: true
+        default: {}
+  FrameSpec:
+    type: object
+    required:
+      - id
+      - parent
+      - transform
+    additionalProperties: false
+    properties:
+      id:
+        type: string
+        minLength: 1
+      parent:
+        type:
+          - string
+          - 'null'
+        description: Null only for the world frame.
+      transform:
+        $ref: '#/$defs/Transform'
+  GeometrySpec:
+    type: object
+    required:
+      - kind
+    additionalProperties: true
+    properties:
+      kind:
+        enum:
+          - box
+          - sphere
+          - cylinder
+          - plane
+          - mesh
+          - cad
+          - voxel
+          - implicit
+          - asset_ref
+          - imported_asset
+          - custom
+      parameters:
+        type: object
+        additionalProperties: true
+        default: {}
+      asset_uri:
+        type: string
+      asset:
+        $ref: '#/$defs/ImportedGeometryAsset'
+      bounds:
+        $ref: '#/$defs/Vector3'
+    allOf:
+      - if:
+          properties:
+            kind:
+              const: imported_asset
+          required:
+            - kind
+        then:
+          required:
+            - asset
+  ImportedGeometryAsset:
+    type: object
+    description: Portable reference to a repository-local 3D geometry asset. Paths use normalized forward slashes and cannot be absolute or escape the asset root.
+    required:
+      - path
+      - format
+    additionalProperties: false
+    properties:
+      path:
+        type: string
+        minLength: 1
+        maxLength: 1024
+      format:
+        enum:
+          - step
+          - iges
+          - sat
+          - parasolid
+          - stl
+          - obj
+          - gltf
+          - glb
+      import_options:
+        type: object
+        additionalProperties: false
+        properties:
+          length_unit:
+            enum:
+              - m
+              - cm
+              - mm
+              - um
+              - nm
+              - in
+          heal:
+            type: boolean
+          stitch:
+            type: boolean
+          preserve_names:
+            type: boolean
+      import_transform:
+        $ref: '#/$defs/Transform'
+  IntentSpec:
+    type: object
+    required:
+      - task_type
+      - summary
+    additionalProperties: true
+    properties:
+      task_type:
+        enum:
+          - coverage
+          - localization
+          - rf_sensing
+          - imaging
+          - material_identification
+          - ris_optimization
+          - antenna_design
+          - synthetic_data
+          - multiphysics
+          - education
+          - custom
+      summary:
+        type: string
+      audience:
+        enum:
+          - student
+          - researcher
+          - engineer
+          - operator
+          - unknown
+        default: unknown
+      metrics:
+        type: array
+        items:
+          type: string
+        default: []
+  MaterialDomainSpec:
+    type: object
+    additionalProperties: true
+    properties:
+      relative_permittivity:
+        $ref: '#/$defs/PropertyValue'
+      relative_permeability:
+        $ref: '#/$defs/PropertyValue'
+      conductivity:
+        $ref: '#/$defs/PropertyValue'
+      loss_tangent:
+        $ref: '#/$defs/PropertyValue'
+      density:
+        $ref: '#/$defs/PropertyValue'
+      thermal_conductivity:
+        $ref: '#/$defs/PropertyValue'
+      specific_heat:
+        $ref: '#/$defs/PropertyValue'
+      youngs_modulus:
+        $ref: '#/$defs/PropertyValue'
+      poissons_ratio:
+        $ref: '#/$defs/PropertyValue'
+  MaterialSpec:
+    type: object
+    required:
+      - id
+      - name
+      - domains
+      - provenance
+    additionalProperties: true
+    properties:
+      id:
+        type: string
+        minLength: 1
+      name:
+        type: string
+        minLength: 1
+      aliases:
+        type: array
+        items:
+          type: string
+        default: []
+      domains:
+        type: object
+        additionalProperties: false
+        properties:
+          em:
+            $ref: '#/$defs/MaterialDomainSpec'
+          optical:
+            $ref: '#/$defs/MaterialDomainSpec'
+          thermal:
+            $ref: '#/$defs/MaterialDomainSpec'
+          mechanical:
+            $ref: '#/$defs/MaterialDomainSpec'
+          acoustic:
+            $ref: '#/$defs/MaterialDomainSpec'
+          biological:
+            $ref: '#/$defs/MaterialDomainSpec'
+        minProperties: 1
+      composition:
+        type: array
+        items:
+          $ref: '#/$defs/MaterialLayer'
+        default: []
+      provenance:
+        type: array
+        items:
+          $ref: '#/$defs/SourceRef'
+        minItems: 1
+      backend_names:
+        type: object
+        additionalProperties:
+          type: string
+        default: {}
+  MaterialLayer:
+    type: object
+    required:
+      - material_id
+      - fraction
+    additionalProperties: true
+    properties:
+      material_id:
+        type: string
+      fraction:
+        type: number
+        minimum: 0
+        maximum: 1
+      basis:
+        enum:
+          - volume
+          - mass
+          - area
+          - thickness
+          - unknown
+        default: unknown
+  MeshPolicy:
+    type: object
+    additionalProperties: true
+    properties:
+      resolution:
+        enum:
+          - coarse
+          - normal
+          - fine
+          - adaptive
+        default: normal
+      max_cell_size:
+        $ref: '#/$defs/Quantity'
+      local_refinements:
+        type: array
+        items:
+          type: object
+          additionalProperties: true
+        default: []
+  PropertyValue:
+    type: object
+    required:
+      - kind
+    additionalProperties: true
+    properties:
+      kind:
+        enum:
+          - constant
+          - table
+          - expression
+          - tensor
+          - model_ref
+      value: {}
+      unit:
+        type: string
+      valid_range:
+        $ref: '#/$defs/ValidRange'
+      uncertainty:
+        $ref: '#/$defs/Quantity'
+      source_ref:
+        type: string
+  Quantity:
+    type: object
+    required:
+      - value
+      - unit
+    additionalProperties: false
+    properties:
+      value:
+        $ref: '#/$defs/ScalarValue'
+      unit:
+        type: string
+  RangeSpec:
+    type: object
+    required:
+      - start
+      - stop
+    additionalProperties: false
+    properties:
+      start:
+        $ref: '#/$defs/Quantity'
+      stop:
+        $ref: '#/$defs/Quantity'
+      step:
+        $ref: '#/$defs/Quantity'
+      points:
+        type: integer
+        minimum: 2
+  FrequencySweepSpec:
+    type: object
+    oneOf:
+      - required:
+          - start
+          - stop
+          - points
+        not:
+          required:
+            - frequencies
+      - required:
+          - frequencies
+          - sweep_type
+        properties:
+          sweep_type:
+            enum: [Discrete, Interpolating]
+        not:
+          anyOf:
+            - required:
+                - start
+            - required:
+                - stop
+            - required:
+                - points
+    anyOf:
+      - required:
+          - name
+      - required:
+          - id
+    additionalProperties: true
+    properties:
+      id:
+        type: string
+        minLength: 1
+      name:
+        type: string
+        minLength: 1
+      type:
+        enum:
+          - linear_count
+      sweep_type:
+        enum:
+          - Discrete
+          - Fast
+          - Interpolating
+          - discrete
+          - fast
+          - interpolating
+      start:
+        $ref: '#/$defs/Quantity'
+      stop:
+        $ref: '#/$defs/Quantity'
+      points:
+        type: integer
+        minimum: 2
+      frequencies:
+        type: array
+        minItems: 1
+        maxItems: 1024
+        items:
+          $ref: '#/$defs/Quantity'
+      save_fields:
+        type: boolean
+      save_rad_fields:
+        type: boolean
+      backend_hints:
+        type: object
+        additionalProperties: true
+  AngleQuantity:
+    type: object
+    required:
+      - value
+      - unit
+    additionalProperties: false
+    properties:
+      value:
+        $ref: '#/$defs/ScalarValue'
+      unit:
+        enum:
+          - deg
+          - rad
+  AngleRangeSpec:
+    type: object
+    required:
+      - start
+      - stop
+      - step
+    additionalProperties: false
+    properties:
+      start:
+        $ref: '#/$defs/AngleQuantity'
+      stop:
+        $ref: '#/$defs/AngleQuantity'
+      step:
+        $ref: '#/$defs/AngleQuantity'
+  FarFieldSphereSpec:
+    type: object
+    required:
+      - name
+      - definition
+      - theta
+      - phi
+    additionalProperties: false
+    properties:
+      name:
+        type: string
+        minLength: 1
+      definition:
+        enum:
+          - Theta-Phi
+          - El Over Az
+          - Az Over El
+      theta:
+        $ref: '#/$defs/AngleRangeSpec'
+      phi:
+        $ref: '#/$defs/AngleRangeSpec'
+      coordinate_system:
+        type: string
+        minLength: 1
+  HfssSourceGroupSourceSpec:
+    type: object
+    required:
+      - source
+    additionalProperties: false
+    properties:
+      source:
+        type: string
+        minLength: 1
+      mode:
+        type: integer
+        minimum: 1
+        description: Optional HFSS source mode index. When present, the source token is lowered as source:mode.
+      magnitude:
+        oneOf:
+          - type: string
+            minLength: 1
+          - $ref: '#/$defs/Quantity'
+        description: 'Optional HFSS Edit Sources magnitude for this source, such as ''1W'' or {value: 1, unit: ''W''}.'
+      phase:
+        oneOf:
+          - type: string
+            minLength: 1
+          - $ref: '#/$defs/AngleQuantity'
+        description: 'Optional HFSS Edit Sources phase for this source, such as ''90deg'' or {value: 90, unit: ''deg''}. Requires magnitude.'
+      terminated:
+        type: boolean
+        description: Optional HFSS Terminal-solution termination flag. Requires magnitude and is only lowerable when the study solver hint selects HFSS Terminal solution type.
+      resistance:
+        oneOf:
+          - type: string
+            minLength: 1
+          - $ref: '#/$defs/Quantity'
+        description: Optional HFSS Terminal-solution termination resistance, such as '50ohm'. Requires terminated=true and reactance.
+      reactance:
+        oneOf:
+          - type: string
+            minLength: 1
+          - $ref: '#/$defs/Quantity'
+        description: Optional HFSS Terminal-solution termination reactance, such as '0ohm'. Requires terminated=true and resistance.
+    dependentRequired:
+      phase:
+        - magnitude
+      terminated:
+        - magnitude
+      resistance:
+        - magnitude
+        - terminated
+        - reactance
+      reactance:
+        - magnitude
+        - terminated
+        - resistance
+  HfssSourceGroupSpec:
+    type: object
+    required:
+      - name
+      - sources
+    additionalProperties: false
+    properties:
+      name:
+        type: string
+        minLength: 1
+      sources:
+        type: array
+        minItems: 1
+        items:
+          oneOf:
+            - type: string
+              minLength: 1
+            - $ref: '#/$defs/HfssSourceGroupSourceSpec'
+        description: 'HFSS source or source-mode contexts to include in the generated radiation source group, such as an excitation id, excitation_id:1, or {source, mode}. When any member includes magnitude/phase weighting, every member should include magnitude so PyAEDT Edit Sources does not silently zero an unweighted group member.'
+      include_port_post_processing:
+        type: boolean
+        default: true
+        description: Optional HFSS Edit Sources IncludePortPostProcessing flag used when any source carries magnitude/phase weighting.
+      max_available_power:
+        oneOf:
+          - type: string
+            minLength: 1
+          - $ref: '#/$defs/Quantity'
+        description: 'Optional HFSS Edit Sources system power used for gain calculations, such as ''2W'' or {value: 2, unit: ''W''}.'
+      use_incident_voltage:
+        type: boolean
+        default: false
+        description: Optional HFSS Terminal-solution Edit Sources UseIncidentVoltage flag. Terminal termination resistance/reactance fields are lowerable only when this is false.
+  FarFieldOutputProperties:
+    type: object
+    required:
+      - expression
+      - sphere
+      - report_name
+    additionalProperties: false
+    not:
+      required:
+        - source_context
+        - source_group
+    properties:
+      expression:
+        enum:
+          - GainTotal
+          - db(GainTotal)
+          - RealizedGainTotal
+          - db(RealizedGainTotal)
+          - DirectivityTotal
+          - db(DirectivityTotal)
+      sphere:
+        $ref: '#/$defs/FarFieldSphereSpec'
+      report_name:
+        type: string
+        minLength: 1
+      setup_sweep:
+        type: string
+        minLength: 1
+        default: LastAdaptive
+      frequency:
+        $ref: '#/$defs/Quantity'
+      primary_sweep:
+        enum:
+          - Theta
+          - Phi
+        default: Phi
+      secondary_sweep:
+        enum:
+          - Theta
+          - Phi
+          - Freq
+        default: Theta
+      source_context:
+        type: string
+        minLength: 1
+        description: Optional HFSS source or source-mode context for source-specific far-field reports, such as an excitation id or excitation_id:1.
+      source_group:
+        oneOf:
+          - type: string
+            minLength: 1
+            description: Existing HFSS radiation source group name for source-group far-field reports.
+          - $ref: '#/$defs/HfssSourceGroupSpec'
+        description: Optional existing HFSS source group name or explicit generated source group definition. Mutually exclusive with source_context.
+  SParameterCsvOutputProperties:
+    type: object
+    required:
+      - expression
+      - report_name
+    additionalProperties: false
+    properties:
+      expression:
+        type: string
+        minLength: 1
+        description: HFSS S-parameter report expression such as S(1,1) or dB(S(1,1)).
+      report_name:
+        type: string
+        minLength: 1
+      setup_sweep:
+        type: string
+        minLength: 1
+        default: LastAdaptive
+      report_category:
+        enum:
+          - modal_solution
+          - standard
+        default: modal_solution
+      primary_sweep:
+        type: string
+        minLength: 1
+        default: Freq
+  ResultSpec:
+    type: object
+    required:
+      - kind
+    additionalProperties: true
+    allOf:
+      - if:
+          required:
+            - kind
+            - format
+          properties:
+            kind:
+              const: far_field
+            format:
+              const: csv
+        then:
+          required:
+            - target
+            - properties
+          properties:
+            properties:
+              $ref: '#/$defs/FarFieldOutputProperties'
+      - if:
+          required:
+            - kind
+            - format
+          properties:
+            kind:
+              const: s_parameters
+            format:
+              const: csv
+        then:
+          required:
+            - target
+            - properties
+          properties:
+            properties:
+              $ref: '#/$defs/SParameterCsvOutputProperties'
+    properties:
+      kind:
+        enum:
+          - s_parameters
+          - near_field
+          - far_field
+          - radio_map
+          - channel_impulse_response
+          - delay_spread
+          - path_gain
+          - localization_error
+          - classification_labels
+          - thermal_field
+          - custom
+      target:
+        type: string
+      format:
+        enum:
+          - json
+          - yaml
+          - csv
+          - touchstone
+          - image
+          - volume
+          - native
+        default: json
+      properties:
+        type: object
+        additionalProperties: true
+        default: {}
+  SceneNode:
+    type: object
+    required:
+      - id
+      - kind
+      - frame
+      - geometry
+      - material_slots
+    additionalProperties: true
+    properties:
+      id:
+        type: string
+        minLength: 1
+      kind:
+        enum:
+          - object
+          - medium
+          - room
+          - building
+          - human_body
+          - antenna
+          - ris
+          - sensor
+          - vehicle
+          - fixture
+          - custom
+      label:
+        type: string
+      semantic_tags:
+        type: array
+        items:
+          type: string
+        default: []
+      frame:
+        type: string
+      geometry:
+        $ref: '#/$defs/GeometrySpec'
+      material_slots:
+        type: array
+        items:
+          type: object
+          required:
+            - slot
+            - material_id
+          additionalProperties: true
+          properties:
+            slot:
+              type: string
+            material_id:
+              type: string
+            thickness:
+              $ref: '#/$defs/Quantity'
+        default: []
+      motion:
+        type: object
+        additionalProperties: true
+      uncertainty:
+        type: object
+        additionalProperties: true
+  SensorSpec:
+    type: object
+    required:
+      - id
+      - kind
+      - node_id
+    additionalProperties: true
+    properties:
+      id:
+        type: string
+      kind:
+        enum:
+          - transmitter
+          - receiver
+          - radar
+          - antenna_array
+          - camera
+          - imu
+          - custom
+      node_id:
+        type: string
+      pattern:
+        type: object
+        additionalProperties: true
+      receiver_chain:
+        type: object
+        additionalProperties: true
+  SourceRef:
+    type: object
+    required:
+      - id
+      - kind
+      - label
+    additionalProperties: true
+    properties:
+      id:
+        type: string
+      kind:
+        enum:
+          - user
+          - paper
+          - vendor_library
+          - local_file
+          - measurement
+          - assumption
+          - generated
+      label:
+        type: string
+      uri:
+        type: string
+      license_note:
+        type: string
+  StudySpec:
+    type: object
+    required:
+      - id
+      - kind
+      - target_nodes
+      - outputs
+    additionalProperties: true
+    properties:
+      id:
+        type: string
+      kind:
+        enum:
+          - fem_frequency_domain
+          - fdtd_time_domain
+          - ray_tracing
+          - thermal
+          - mechanical
+          - coupled_multiphysics
+          - optimization
+          - synthetic_dataset
+          - custom
+      target_nodes:
+        type: array
+        items:
+          type: string
+        default: []
+      frequency:
+        $ref: '#/$defs/Quantity'
+      frequency_sweep:
+        $ref: '#/$defs/RangeSpec'
+      frequency_sweeps:
+        type: array
+        items:
+          $ref: '#/$defs/FrequencySweepSpec'
+        default: []
+      sweeps:
+        type: array
+        items:
+          $ref: '#/$defs/FrequencySweepSpec'
+        default: []
+        description: Alias for frequency_sweeps used by generated solver runners that create named setup sweeps.
+      mesh:
+        $ref: '#/$defs/MeshPolicy'
+      solver_hints:
+        type: object
+        additionalProperties: true
+        default: {}
+        properties:
+          hfss_solution_type:
+            enum:
+              - modal
+              - terminal
+              - Modal
+              - Terminal
+              - driven_modal
+              - driven_terminal
+              - DrivenModal
+              - DrivenTerminal
+            description: Optional HFSS design solution type hint. Terminal source termination/impedance weighting requires a terminal value.
+      outputs:
+        type: array
+        items:
+          $ref: '#/$defs/ResultSpec'
+        minItems: 1
+  Transform:
+    type: object
+    required:
+      - translation
+      - rotation
+      - scale
+    additionalProperties: false
+    properties:
+      translation:
+        $ref: '#/$defs/Vector3'
+      rotation:
+        type: object
+        required:
+          - kind
+          - value
+        additionalProperties: false
+        properties:
+          kind:
+            enum:
+              - euler_xyz
+              - quaternion
+          value:
+            type: array
+            items:
+              $ref: '#/$defs/ScalarValue'
+            minItems: 3
+            maxItems: 4
+      scale:
+        $ref: '#/$defs/Vector3'
+  ValidRange:
+    type: object
+    additionalProperties: false
+    properties:
+      frequency:
+        $ref: '#/$defs/RangeSpec'
+      temperature:
+        $ref: '#/$defs/RangeSpec'
+      notes:
+        type: string
+  Vector3:
+    type: array
+    items:
+      $ref: '#/$defs/ScalarValue'
+    minItems: 3
+    maxItems: 3

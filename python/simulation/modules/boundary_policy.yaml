@@ -1,0 +1,204 @@
+schema: metaclaw.simulation-module-boundaries/1.0
+preferred_internal_import_style: relative
+legacy_absolute_import_allowlist:
+  - nuhertz_integration.py
+  - openems_integration.py
+  - sionna_integration.py
+  - witwin_integration.py
+flat_absolute_import_allowlist:
+  - comsol_canonical_projector.py
+  - comsol_certification.py
+  - comsol_integration.py
+  - fabrication_manager.py
+  - hfss_simir_integration.py
+  - pyaedt_integration.py
+modules:
+  __init__.py:
+    owner: server_shared
+    role: composition
+    lifecycle: mixed
+    target_boundary: metaclaw_server
+  boundary_audit.py:
+    owner: server_shared
+    role: architecture_tooling
+    lifecycle: supporting
+    target_boundary: metaclaw_server.architecture
+  bounded_streaming_process.py:
+    owner: server_shared
+    role: shared_contract
+    lifecycle: operational
+    target_boundary: metaclaw_core.process
+  comsol_canonical_projector.py:
+    owner: comsol
+    role: solver_integration
+    lifecycle: externally_gated
+    target_boundary: metaclaw_solvers.comsol
+  comsol_certification.py:
+    owner: comsol
+    role: solver_integration
+    lifecycle: externally_gated
+    target_boundary: metaclaw_solvers.comsol
+  comsol_integration.py:
+    owner: comsol
+    role: solver_integration
+    lifecycle: externally_gated
+    target_boundary: metaclaw_solvers.comsol
+  comsol_legacy.py:
+    owner: comsol
+    role: solver_integration
+    lifecycle: externally_gated
+    target_boundary: metaclaw_solvers.comsol
+  comsol_project_builder.py:
+    owner: comsol
+    role: solver_integration
+    lifecycle: externally_gated
+    target_boundary: metaclaw_solvers.comsol
+  engine_ids.py:
+    owner: server_shared
+    role: shared_contract
+    lifecycle: operational
+    target_boundary: metaclaw_server.catalog
+  engine_registry.py:
+    owner: server_shared
+    role: composition
+    lifecycle: mixed
+    target_boundary: metaclaw_server
+  evaluation_module.py:
+    owner: design_research
+    role: research_kernel
+    lifecycle: experimental
+    target_boundary: metaclaw_research.design
+  fabrication_manager.py:
+    owner: fabrication
+    role: desktop_support
+    lifecycle: mixed
+    target_boundary: metaclaw_fabrication
+  flowform.py:
+    owner: flowform
+    role: research_kernel
+    lifecycle: experimental
+    target_boundary: metaclaw_research.flowform
+  flowform_visualize.py:
+    owner: flowform
+    role: research_kernel
+    lifecycle: experimental
+    target_boundary: metaclaw_research.flowform
+  flowform_visualize3d.py:
+    owner: flowform
+    role: research_kernel
+    lifecycle: experimental
+    target_boundary: metaclaw_research.flowform
+  guidance_translator.py:
+    owner: design_research
+    role: research_kernel
+    lifecycle: experimental
+    target_boundary: metaclaw_research.design
+  harp_integration.py:
+    owner: harp
+    role: solver_integration
+    lifecycle: experimental
+    target_boundary: metaclaw_server.harp
+  harp_resources.py:
+    owner: harp
+    role: solver_integration
+    lifecycle: experimental
+    target_boundary: metaclaw_server.harp
+  hfss_backscatter.py:
+    owner: hfss
+    role: solver_integration
+    lifecycle: externally_gated
+    target_boundary: metaclaw_solvers.hfss
+  hfss_simir_integration.py:
+    owner: hfss
+    role: solver_integration
+    lifecycle: externally_gated
+    target_boundary: metaclaw_solvers.hfss
+  hfss_transport_gate.py:
+    owner: hfss
+    role: solver_integration
+    lifecycle: externally_gated
+    target_boundary: metaclaw_solvers.hfss
+  nuhertz_integration.py:
+    owner: nuhertz
+    role: solver_integration
+    lifecycle: externally_gated
+    target_boundary: metaclaw_solvers.nuhertz
+  openems_integration.py:
+    owner: openems
+    role: solver_integration
+    lifecycle: experimental
+    target_boundary: metaclaw_solvers.openems
+  pattern_generator.py:
+    owner: design_research
+    role: research_kernel
+    lifecycle: experimental
+    target_boundary: metaclaw_research.design
+  phase_calculator.py:
+    owner: design_research
+    role: research_kernel
+    lifecycle: experimental
+    target_boundary: metaclaw_research.design
+  polar_srr_handoff.py:
+    owner: hfss
+    role: solver_integration
+    lifecycle: externally_gated
+    target_boundary: metaclaw_solvers.hfss
+  pyaedt_integration.py:
+    owner: hfss
+    role: solver_integration
+    lifecycle: legacy
+    target_boundary: metaclaw_solvers.hfss
+  remcom_integration.py:
+    owner: remcom
+    role: solver_integration
+    lifecycle: externally_gated
+    target_boundary: metaclaw_solvers.remcom
+  remcom_xfdtd_canonical_projection.py:
+    owner: remcom
+    role: solver_integration
+    lifecycle: externally_gated
+    target_boundary: metaclaw_solvers.remcom
+  remcom_xfdtd_integration.py:
+    owner: remcom
+    role: solver_integration
+    lifecycle: externally_gated
+    target_boundary: metaclaw_solvers.remcom
+  remcom_xfdtd_project_builder.py:
+    owner: remcom
+    role: solver_integration
+    lifecycle: externally_gated
+    target_boundary: metaclaw_solvers.remcom
+  simulation_outcome.py:
+    owner: server_shared
+    role: shared_contract
+    lifecycle: operational
+    target_boundary: metaclaw_server.contracts
+  sionna_integration.py:
+    owner: sionna
+    role: solver_integration
+    lifecycle: experimental
+    target_boundary: metaclaw_solvers.sionna
+  sionna_rt_channel.py:
+    owner: sionna
+    role: research_kernel
+    lifecycle: experimental
+    target_boundary: metaclaw_solvers.sionna
+  skill_profile_contract.py:
+    owner: server_shared
+    role: shared_contract
+    lifecycle: operational
+    target_boundary: metaclaw_server.catalog
+  skill_profiles.py:
+    owner: server_shared
+    role: shared_contract
+    lifecycle: mixed
+    target_boundary: metaclaw_server.catalog
+  witwin_integration.py:
+    owner: witwin
+    role: solver_integration
+    lifecycle: experimental
+    target_boundary: metaclaw_solvers.witwin
+claim_limits:
+  - A valid boundary audit proves only static source coverage and declared ownership.
+  - It does not prove that an integration launches, converges, or produces scientifically valid results.
+  - Target boundaries are migration labels, not importable-package or release commitments.

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/static/yaml-data.js" nonce="{{ csp_nonce }}"></script>
+<link rel="stylesheet" href="/static/metahz-theme.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script nonce="{{ csp_nonce }}" src="/static/control-auth.js"></script>
+<title>MetaClaw Smith Chart / Touchstone Viewer</title>
+<style nonce="{{ csp_nonce }}">
+:root{--bg:#121225;--panel:#1e1e38;--accent:#7c4dff;--accent2:#b388ff;--text:#e0e0e0;--dim:#888;--border:#2e2e50;--topbar:#1a1a2e;--success:#66bb6a;--err:#ef5350;--chart-bg:#181830;--grid:#3a3a60}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.topbar{height:42px;background:linear-gradient(90deg,var(--topbar),#252545);display:flex;align-items:center;padding:0 16px;gap:12px;z-index:100}
+.topbar h1{font-size:15px;color:#fff;font-weight:700;letter-spacing:0.5px}
+.topbar a{color:#fff;text-decoration:none;font-size:13px;opacity:0.85;padding:4px 12px;border:1px solid rgba(255,255,255,0.25);border-radius:4px}
+.topbar a:hover{opacity:1;background:rgba(255,255,255,0.1)}
+.topbar .spacer{flex:1}
+.main{max-width:1200px;margin:0 auto;padding:20px;display:flex;gap:20px;flex-wrap:wrap}
+.col-left{flex:1;min-width:440px;display:flex;flex-direction:column;gap:16px}
+.col-right{width:360px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,0.3)}
+.card h2{font-size:14px;color:var(--accent2);margin-bottom:10px;font-weight:600;letter-spacing:0.3px}
+/* Upload area */
+.upload-area{border:2px dashed var(--border);border-radius:8px;padding:32px 20px;text-align:center;cursor:pointer;transition:border-color 0.2s,background 0.2s}
+.upload-area:hover,.upload-area.dragover{border-color:var(--accent);background:rgba(124,77,255,0.06)}
+.upload-area:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.upload-area p{font-size:13px;color:var(--dim);margin-top:6px}
+.upload-area .icon{font-size:28px;color:var(--accent)}
+.upload-area input{display:none}
+/* Info panel */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.info-item{background:rgba(124,77,255,0.08);border:1px solid var(--border);border-radius:6px;padding:8px 10px}
+.info-item .label{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:0.5px}
+.info-item .value{font-size:15px;font-weight:600;color:var(--accent2);margin-top:2px}
+/* Tooltip */
+.tooltip{position:absolute;pointer-events:none;background:rgba(30,30,56,0.95);border:1px solid var(--accent);border-radius:6px;padding:8px 10px;font-size:11px;line-height:1.5;color:var(--text);display:none;z-index:200;white-space:nowrap}
+/* S-param plot */
+.splot-wrap{position:relative}
+/* Filename display */
+.filename{font-size:12px;color:var(--accent);margin-bottom:8px;word-break:break-all}
+/* Responsive */
+@media(max-width:860px){.main{flex-direction:column}.col-right{width:100%}}
+</style>
+<link rel="stylesheet" href="/static/metahz-runtime-theme.css">
+</head>
+<body class="mh-runtime mh-page-smith_chart">
+<link rel="stylesheet" href="../static/metaclaw-nav.css">
+<div id="mcnav-root"></div>
+<script nonce="{{ csp_nonce }}" src="../static/metaclaw-nav.js"></script>
+
+<div class="topbar">
+  <h1>Smith Chart Viewer</h1>
+  <div class="spacer"></div>
+</div>
+
+<div class="main">
+  <div class="col-left">
+    <!-- Upload card -->
+    <div class="card">
+      <h2>Upload Touchstone File</h2>
+      <div class="upload-area" id="uploadArea" role="button" tabindex="0" aria-label="Open Touchstone file" aria-describedby="uploadHelp">
+        <div class="icon">&#128225;</div>
+        <p id="uploadHelp"><strong>Drag & drop</strong> a .s1p or .s2p file here, or <strong>click</strong> to browse</p>
+        <input type="file" id="fileInput" accept=".s1p,.s2p,.S1P,.S2P"/>
+      </div>
+      <div class="filename" id="fileLabel"></div>
+      <div id="uploadStatus" role="status" aria-live="polite"></div>
+    </div>
+
+    <!-- Smith Chart card -->
+    <div class="card" style="position:relative">
+      <h2>Smith Chart (Normalized Impedance)</h2>
+      <svg id="smithSvg" width="400" height="400" viewBox="0 0 400 400" style="display:block;margin:0 auto;background:var(--chart-bg);border-radius:8px"></svg>
+      <div class="tooltip" id="smithTip"></div>
+    </div>
+
+    <!-- S-param magnitude card -->
+    <div class="card splot-wrap">
+      <h2>S11 Magnitude vs Frequency</h2>
+      <svg id="sParamSvg" width="100%" height="220" viewBox="0 0 700 220" preserveAspectRatio="xMidYMid meet" style="display:block;background:var(--chart-bg);border-radius:8px"></svg>
+      <div class="tooltip" id="sParamTip"></div>
+    </div>
+  </div>
+
+  <div class="col-right">
+    <!-- Info panel -->
+    <div class="card">
+      <h2>File Summary</h2>
+      <div class="info-grid" id="infoGrid">
+        <div class="info-item"><div class="label">Ports</div><div class="value" id="infoPorts">--</div></div>
+        <div class="info-item"><div class="label">Points</div><div class="value" id="infoPoints">--</div></div>
+        <div class="info-item"><div class="label">Freq Range</div><div class="value" id="infoFreq">--</div></div>
+        <div class="info-item"><div class="label">Z0</div><div class="value" id="infoZ0">--</div></div>
+        <div class="info-item"><div class="label">Min S11</div><div class="value" id="infoMinS11">--</div></div>
+        <div class="info-item"><div class="label">Lowest S11 frequency</div><div class="value" id="infoResonance">--</div></div>
+        <div class="info-item" style="grid-column:span 2"><div class="label">-10 dB Bandwidth</div><div class="value" id="infoBW">--</div></div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="card">
+      <h2>Legend</h2>
+      <div style="font-size:12px;line-height:1.8;color:var(--dim)">
+        <div><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#4488ff;vertical-align:middle;margin-right:6px"></span>Low frequency (blue)</div>
+        <div><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff4444;vertical-align:middle;margin-right:6px"></span>High frequency (red)</div>
+        <div style="margin-top:8px">Hover over data points on the Smith chart to see frequency, impedance, and S11 values.</div>
+        <div style="margin-top:6px">Constant resistance circles: 0, 0.2, 0.5, 1, 2, 5</div>
+        <div>Constant reactance arcs: +/-0.2, 0.5, 1, 2, 5</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script nonce="{{ csp_nonce }}">
+(function(){
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const CX = 200, CY = 200, R = 180; // Smith chart center & radius
+
+  // ---- Smith chart grid drawing ----
+  function drawSmithGrid(svg) {
+    svg.innerHTML = "";
+    // Background
+    const bg = ce("rect", {x:0,y:0,width:400,height:400,fill:"#181830"});
+    svg.appendChild(bg);
+
+    // Unit circle
+    svg.appendChild(ce("circle", {cx:CX,cy:CY,r:R,fill:"none",stroke:"#5a5a80",strokeWidth:1.5}));
+    // Horizontal axis
+    svg.appendChild(ce("line", {x1:CX-R,y1:CY,x2:CX+R,y2:CY,stroke:"#3a3a60",strokeWidth:0.7}));
+
+    const rVals = [0, 0.2, 0.5, 1.0, 2.0, 5.0];
+    const xVals = [0.2, 0.5, 1.0, 2.0, 5.0];
+
+    // Constant resistance circles
+    rVals.forEach(rv => {
+      const cr = R / (1 + rv);
+      const ccx = CX + R * rv / (1 + rv);
+      svg.appendChild(ce("circle", {cx:ccx, cy:CY, r:cr, fill:"none", stroke:"#3a3a60", strokeWidth:0.6, strokeDasharray: rv===1?"none":"3,3"}));
+      // Label
+      if(rv > 0) {
+        const tx = ce("text", {x: ccx - cr + 2, y: CY - 4, fill:"#5a5a80", fontSize:"8px", fontFamily:"monospace"});
+        tx.textContent = rv.toString();
+        svg.appendChild(tx);
+      }
+    });
+
+    // Constant reactance arcs
+    xVals.forEach(xv => {
+      const arcR = R / xv;
+      // Positive reactance (top)
+      drawReactanceArc(svg, xv, arcR, -1);
+      // Negative reactance (bottom)
+      drawReactanceArc(svg, xv, arcR, 1);
+    });
+  }
+
+  function drawReactanceArc(svg, xv, arcR, sign) {
+    // Arc center is at (CX + R, CY - sign*arcR) in the transformed plane
+    // We clip to unit circle using parametric approach
+    const acx = CX + R;
+    const acy = CY + sign * arcR;
+    const pts = [];
+    const steps = 100;
+    for(let i = 0; i <= steps; i++) {
+      const t = (i / steps) * Math.PI;
+      const px = acx + arcR * Math.cos(Math.PI + sign * t);
+      const py = acy + arcR * Math.sin(Math.PI + sign * t);
+      const dx = px - CX, dy = py - CY;
+      if(dx*dx + dy*dy <= R*R + 1) {
+        pts.push([px, py]);
+      }
+    }
+    if(pts.length > 1) {
+      let d = "M" + pts[0][0].toFixed(2) + "," + pts[0][1].toFixed(2);
+      for(let i = 1; i < pts.length; i++) d += " L" + pts[i][0].toFixed(2) + "," + pts[i][1].toFixed(2);
+      svg.appendChild(ce("path", {d:d, fill:"none", stroke:"#3a3a60", strokeWidth:0.6, strokeDasharray:"3,3"}));
+    }
+    // Label
+    if(pts.length > 2) {
+      const lp = pts[Math.min(3, pts.length-1)];
+      const tx = ce("text", {x:lp[0]+2, y:lp[1]-2, fill:"#5a5a80", fontSize:"7px", fontFamily:"monospace"});
+      tx.textContent = (sign < 0 ? "j" : "-j") + xv;
+      svg.appendChild(tx);
+    }
+  }
+
+  function ce(tag, attrs) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for(const [k, v] of Object.entries(attrs || {})) {
+      const attr = k.replace(/([A-Z])/g, '-$1').toLowerCase();
+      el.setAttribute(attr, v);
+    }
+    return el;
+  }
+
+  function textElement(tagName, text) {
+    const element = document.createElement(tagName);
+    element.textContent = String(text ?? '');
+    return element;
+  }
+
+  function renderTooltipLines(container, rows) {
+    const content = document.createDocumentFragment();
+    rows.forEach(([label, value], index) => {
+      if (index > 0) content.appendChild(document.createElement('br'));
+      content.append(textElement('b', `${label}:`), document.createTextNode(` ${String(value)}`));
+    });
+    container.replaceChildren(content);
+  }
+
+  // ---- Plotting S11 on Smith chart ----
+  let smithDataGlobal = null;
+
+  function plotSmithData(svg, data) {
+    // Remove old data points
+    svg.querySelectorAll(".sdata").forEach(e => e.remove());
+    smithDataGlobal = data;
+    const sd = data.smith_data;
+    if(!sd || !sd.length) return;
+
+    const g = ce("g", {class:"sdata"});
+    sd.forEach((pt, i) => {
+      const frac = sd.length > 1 ? i / (sd.length - 1) : 0;
+      const color = freqColor(frac);
+      const sx = CX + pt.S11_real * R;
+      const sy = CY - pt.S11_imag * R;
+      const dot = ce("circle", {cx:sx, cy:sy, r:3, fill:color, stroke:"#fff", strokeWidth:0.4, opacity:0.9, class:"sdata", "data-idx":i, style:"cursor:pointer"});
+      g.appendChild(dot);
+    });
+    svg.appendChild(g);
+  }
+
+  function freqColor(t) {
+    // Blue (0) -> Cyan -> Yellow -> Red (1)
+    const r = Math.round(Math.min(255, t * 2 * 255));
+    const g = Math.round(t < 0.5 ? t * 2 * 180 : (1 - t) * 2 * 180);
+    const b = Math.round(Math.max(0, (1 - t * 2) * 255));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  // ---- S-param magnitude plot ----
+  function plotSParam(svg, data) {
+    svg.innerHTML = "";
+    const freqs = data.freq_ghz;
+    const s11 = data.S11_mag_db;
+    if(!freqs || !freqs.length) return;
+
+    const W = 700, H = 220, pad = {l:50, r:20, t:15, b:30};
+    const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+    const fMin = freqs[0], fMax = freqs[freqs.length-1];
+    const dbMin = Math.floor(Math.min(...s11) / 5) * 5 - 5;
+    const dbMax = Math.min(5, Math.ceil(Math.max(...s11) / 5) * 5 + 5);
+
+    // Background
+    svg.appendChild(ce("rect", {x:0,y:0,width:W,height:H,fill:"#181830"}));
+
+    // Grid lines & labels
+    for(let db = dbMin; db <= dbMax; db += 5) {
+      const y = pad.t + ph * (1 - (db - dbMin) / (dbMax - dbMin));
+      svg.appendChild(ce("line", {x1:pad.l, y1:y, x2:W-pad.r, y2:y, stroke:"#3a3a60", strokeWidth:0.5}));
+      const lbl = ce("text", {x:pad.l-4, y:y+3, fill:"#888", fontSize:"9px", textAnchor:"end", fontFamily:"monospace"});
+      lbl.textContent = db + " dB";
+      svg.appendChild(lbl);
+    }
+
+    // -10 dB reference line
+    const refY = pad.t + ph * (1 - (-10 - dbMin) / (dbMax - dbMin));
+    if(refY >= pad.t && refY <= pad.t + ph) {
+      svg.appendChild(ce("line", {x1:pad.l, y1:refY, x2:W-pad.r, y2:refY, stroke:"#ef5350", strokeWidth:0.8, strokeDasharray:"6,3"}));
+      const rl = ce("text", {x:W-pad.r+2, y:refY+3, fill:"#ef5350", fontSize:"8px", fontFamily:"monospace"});
+      rl.textContent = "-10 dB";
+      svg.appendChild(rl);
+    }
+
+    // Freq axis
+    const nTicks = Math.min(8, freqs.length);
+    for(let i = 0; i <= nTicks; i++) {
+      const f = fMin + (fMax - fMin) * i / nTicks;
+      const x = pad.l + pw * (f - fMin) / (fMax - fMin);
+      svg.appendChild(ce("line", {x1:x, y1:pad.t, x2:x, y2:pad.t+ph, stroke:"#3a3a60", strokeWidth:0.3}));
+      const lbl = ce("text", {x:x, y:H-5, fill:"#888", fontSize:"9px", textAnchor:"middle", fontFamily:"monospace"});
+      lbl.textContent = f.toFixed(2) + " GHz";
+      svg.appendChild(lbl);
+    }
+
+    // Data line
+    let d = "";
+    const pts = [];
+    freqs.forEach((f, i) => {
+      const x = pad.l + pw * (f - fMin) / (fMax - fMin);
+      const y = pad.t + ph * (1 - (s11[i] - dbMin) / (dbMax - dbMin));
+      pts.push({x, y, f, db: s11[i], idx: i});
+      d += (i === 0 ? "M" : "L") + x.toFixed(2) + "," + y.toFixed(2);
+    });
+    svg.appendChild(ce("path", {d:d, fill:"none", stroke:getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(), strokeWidth:1.8}));
+
+    // Invisible hit targets for hover
+    const hitG = ce("g", {class:"hit-targets"});
+    pts.forEach(p => {
+      const hit = ce("circle", {cx:p.x, cy:p.y, r:4, fill:"transparent", "data-idx":p.idx, style:"cursor:crosshair"});
+      hitG.appendChild(hit);
+    });
+    svg.appendChild(hitG);
+  }
+
+  // ---- Info panel update ----
+  function updateInfo(data, summary) {
+    document.getElementById("infoPorts").textContent = data.n_ports != null ? data.n_ports + "-port" : "--";
+    document.getElementById("infoPoints").textContent = data.n_points != null ? data.n_points : "--";
+    const fr = summary.freq_range_ghz;
+    document.getElementById("infoFreq").textContent = fr ? fr[0].toFixed(3) + " - " + fr[1].toFixed(3) + " GHz" : "--";
+    document.getElementById("infoZ0").textContent = summary.z0 != null ? summary.z0 + " \u03A9" : "--";
+    document.getElementById("infoMinS11").textContent = summary.min_S11_db != null ? summary.min_S11_db.toFixed(2) + " dB" : "--";
+    document.getElementById("infoResonance").textContent = summary.resonance_freq_ghz != null ? summary.resonance_freq_ghz.toFixed(4) + " GHz" : "--";
+    document.getElementById("infoBW").textContent = summary.bw_minus10db_ghz != null ? (summary.bw_minus10db_ghz * 1000).toFixed(1) + " MHz (" + summary.bw_minus10db_ghz.toFixed(4) + " GHz)" : "N/A";
+  }
+
+  // ---- File handling ----
+  const uploadArea = document.getElementById("uploadArea");
+  const fileInput = document.getElementById("fileInput");
+  const smithSvg = document.getElementById("smithSvg");
+  const sParamSvg = document.getElementById("sParamSvg");
+
+  drawSmithGrid(smithSvg);
+
+  uploadArea.addEventListener("click", () => fileInput.click());
+  uploadArea.addEventListener("keydown", e => {
+    if(e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    fileInput.click();
+  });
+  uploadArea.addEventListener("dragover", e => { e.preventDefault(); uploadArea.classList.add("dragover"); });
+  uploadArea.addEventListener("dragleave", () => uploadArea.classList.remove("dragover"));
+  uploadArea.addEventListener("drop", e => {
+    e.preventDefault();
+    uploadArea.classList.remove("dragover");
+    if(e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener("change", () => { if(fileInput.files.length) handleFile(fileInput.files[0]); });
+
+  let fileRevision = 0;
+  let parseController = null;
+  function handleFile(file) {
+    const revision = ++fileRevision;
+    if(parseController) parseController.abort();
+    parseController = null;
+    // Clear the previous result immediately so its curves cannot be mistaken
+    // for the newly selected file during reading, parsing or an error.
+    smithDataGlobal = null;
+    drawSmithGrid(smithSvg);
+    sParamSvg.replaceChildren();
+    updateInfo({}, {});
+    document.getElementById("fileLabel").textContent = file.name;
+    document.getElementById("uploadStatus").textContent = "Reading " + file.name + "…";
+    const reader = new FileReader();
+    reader.onload = () => { if(revision === fileRevision) sendToApi(reader.result, file.name, revision); };
+    reader.onerror = () => { if(revision === fileRevision) document.getElementById("uploadStatus").textContent = "Could not read this file. Choose it again."; };
+    reader.readAsText(file);
+  }
+
+  function sendToApi(content, filename, revision) {
+    parseController = new AbortController();
+    document.getElementById("uploadStatus").textContent = "Parsing " + filename + "…";
+    fetch("/api/touchstone", {
+      method: "POST",
+      headers: {"Content-Type": "application/yaml"},
+      body: globalThis.MetaClawYaml.serialize({content, filename}),
+      signal: parseController.signal
+    })
+    .then(async r => globalThis.MetaClawYaml.parse(await r.text()))
+    .then(resp => {
+      if(revision !== fileRevision) return;
+      if(!resp.success) { document.getElementById("uploadStatus").textContent = "Parse error: " + resp.error; return; }
+      const d = resp.result;
+      drawSmithGrid(smithSvg);
+      plotSmithData(smithSvg, d);
+      plotSParam(sParamSvg, d);
+      updateInfo(d, d.summary);
+      document.getElementById("uploadStatus").textContent = "Loaded " + filename;
+    })
+    .catch(err => {
+      if(revision !== fileRevision || err.name === "AbortError") return;
+      document.getElementById("uploadStatus").textContent = "Request failed: " + err.message;
+    });
+  }
+
+  // ---- Hover tooltips ----
+  const smithTip = document.getElementById("smithTip");
+  smithSvg.addEventListener("mousemove", e => {
+    const t = e.target;
+    if(t.tagName === "circle" && t.dataset.idx != null && smithDataGlobal) {
+      const idx = +t.dataset.idx;
+      const sd = smithDataGlobal.smith_data[idx];
+      const s11db = smithDataGlobal.S11_mag_db[idx];
+      const s11ph = smithDataGlobal.S11_phase_deg[idx];
+      const z_r = smithDataGlobal.Z11_real[idx];
+      const z_i = smithDataGlobal.Z11_imag[idx];
+      renderTooltipLines(smithTip, [
+        ['Freq', `${sd.freq_ghz.toFixed(4)} GHz`],
+        ['S11', `${s11db.toFixed(2)} dB / ${s11ph.toFixed(1)}°`],
+        ['Z', `${z_r.toFixed(1)}${z_i >= 0 ? ' + j' : ' - j'}${Math.abs(z_i).toFixed(1)} Ω`],
+        ['\u0393', `${sd.S11_real.toFixed(4)}${sd.S11_imag >= 0 ? ' + j' : ' - j'}${Math.abs(sd.S11_imag).toFixed(4)}`],
+      ]);
+      const rect = smithSvg.getBoundingClientRect();
+      smithTip.style.display = "block";
+      smithTip.style.left = (e.clientX - rect.left + 14) + "px";
+      smithTip.style.top = (e.clientY - rect.top - 10) + "px";
+      // Position relative to card
+      const card = smithSvg.closest(".card");
+      if(card) {
+        const cr = card.getBoundingClientRect();
+        smithTip.style.left = (e.clientX - cr.left + 14) + "px";
+        smithTip.style.top = (e.clientY - cr.top - 10) + "px";
+      }
+    }
+  });
+  smithSvg.addEventListener("mouseleave", () => { smithTip.style.display = "none"; });
+
+  const sParamTip = document.getElementById("sParamTip");
+  sParamSvg.addEventListener("mousemove", e => {
+    const t = e.target;
+    if(t.tagName === "circle" && t.dataset.idx != null && smithDataGlobal) {
+      const idx = +t.dataset.idx;
+      const f = smithDataGlobal.freq_ghz[idx];
+      const db = smithDataGlobal.S11_mag_db[idx];
+      const frequency = textElement('b', `${f.toFixed(4)} GHz`);
+      sParamTip.replaceChildren(frequency, document.createTextNode(`: ${db.toFixed(2)} dB`));
+      const wrap = sParamSvg.closest(".splot-wrap");
+      if(wrap) {
+        const wr = wrap.getBoundingClientRect();
+        sParamTip.style.display = "block";
+        sParamTip.style.left = (e.clientX - wr.left + 14) + "px";
+        sParamTip.style.top = (e.clientY - wr.top - 10) + "px";
+      }
+    }
+  });
+  sParamSvg.addEventListener("mouseleave", () => { sParamTip.style.display = "none"; });
+
+})();
+</script>
+<footer class="mh-copyright"><span>©2026 MetaHz.ai. All rights reserved.</span><a href="https://metahz.ai/license">Copyright &amp; license</a></footer>
+</body>
+</html>

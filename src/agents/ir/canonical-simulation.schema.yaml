@@ -1,0 +1,1450 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://metaclaw.local/schemas/canonical-simulation/1.0/canonical-simulation.schema.json
+title: MetaClaw Canonical Simulation Construction Graph
+description: Solver-neutral, fail-closed CAD construction, electromagnetic material, and study contract. Cross-reference, dimension, cycle, and capability checks are performed by the TypeScript semantic validator.
+type: object
+required:
+  - schema
+  - id
+  - units
+  - coordinateSystem
+  - parameters
+  - materials
+  - geometry
+  - excitations
+  - boundaries
+  - monitors
+  - studies
+additionalProperties: false
+properties:
+  schema:
+    type: object
+    required:
+      - name
+      - version
+    additionalProperties: false
+    properties:
+      name:
+        const: metaclaw.canonical_simulation
+      version:
+        const: '1.0'
+  id:
+    $ref: '#/$defs/Identifier'
+  units:
+    $ref: '#/$defs/Units'
+  coordinateSystem:
+    const: right_handed_z_up
+  parameters:
+    type: array
+    maxItems: 256
+    items:
+      $ref: '#/$defs/Parameter'
+  materials:
+    type: array
+    maxItems: 256
+    items:
+      $ref: '#/$defs/Material'
+  geometry:
+    type: array
+    minItems: 1
+    maxItems: 1024
+    items:
+      $ref: '#/$defs/GeometryNode'
+  selections:
+    type: array
+    maxItems: 1024
+    items:
+      $ref: '#/$defs/Selection'
+  excitations:
+    type: array
+    maxItems: 128
+    items:
+      $ref: '#/$defs/Excitation'
+  boundaries:
+    type: array
+    maxItems: 256
+    items:
+      $ref: '#/$defs/Boundary'
+  monitors:
+    type: array
+    maxItems: 128
+    items:
+      $ref: '#/$defs/FieldMonitor'
+  studies:
+    type: array
+    minItems: 1
+    maxItems: 64
+    items:
+      $ref: '#/$defs/Study'
+$defs:
+  Identifier:
+    type: string
+    pattern: '^[A-Za-z][A-Za-z0-9_]{0,63}$'
+  Units:
+    type: object
+    required:
+      - length
+      - frequency
+      - angle
+      - time
+      - conductivity
+      - density
+      - electricField
+      - impedance
+      - power
+    additionalProperties: false
+    properties:
+      length:
+        const: mm
+      frequency:
+        const: GHz
+      angle:
+        const: deg
+      time:
+        const: ns
+      conductivity:
+        const: S/m
+      density:
+        const: kg/m^3
+      electricField:
+        const: V/m
+      impedance:
+        const: ohm
+      power:
+        const: W
+  Parameter:
+    type: object
+    required:
+      - id
+      - dimension
+      - value
+    additionalProperties: false
+    properties:
+      id:
+        $ref: '#/$defs/Identifier'
+      dimension:
+        enum:
+          - dimensionless
+          - length
+          - frequency
+          - angle
+          - time
+          - conductivity
+          - density
+          - electric_field
+          - impedance
+          - power
+      value:
+        type: number
+      minimum:
+        type: number
+      maximum:
+        type: number
+      description:
+        type: string
+        maxLength: 1000
+  Scalar:
+    oneOf:
+      - type: number
+      - type: object
+        required:
+          - parameterId
+        additionalProperties: false
+        properties:
+          parameterId:
+            $ref: '#/$defs/Identifier'
+  Vector2:
+    type: array
+    prefixItems:
+      - $ref: '#/$defs/Scalar'
+      - $ref: '#/$defs/Scalar'
+    items: false
+    minItems: 2
+    maxItems: 2
+  Vector3:
+    type: array
+    prefixItems:
+      - $ref: '#/$defs/Scalar'
+      - $ref: '#/$defs/Scalar'
+      - $ref: '#/$defs/Scalar'
+    items: false
+    minItems: 3
+    maxItems: 3
+  NumericVector3:
+    type: array
+    prefixItems:
+      - type: number
+      - type: number
+      - type: number
+    items: false
+    minItems: 3
+    maxItems: 3
+  Tensor3:
+    type: array
+    prefixItems:
+      - $ref: '#/$defs/Vector3'
+      - $ref: '#/$defs/Vector3'
+      - $ref: '#/$defs/Vector3'
+    items: false
+    minItems: 3
+    maxItems: 3
+  DimensionlessProperty:
+    oneOf:
+      - type: object
+        required:
+          - representation
+          - value
+          - unit
+        additionalProperties: false
+        properties:
+          representation:
+            const: scalar
+          value:
+            $ref: '#/$defs/Scalar'
+          unit:
+            const: '1'
+      - type: object
+        required:
+          - representation
+          - value
+          - unit
+        additionalProperties: false
+        properties:
+          representation:
+            const: tensor
+          value:
+            $ref: '#/$defs/Tensor3'
+          unit:
+            const: '1'
+  ConductivityProperty:
+    oneOf:
+      - type: object
+        required:
+          - representation
+          - value
+          - unit
+        additionalProperties: false
+        properties:
+          representation:
+            const: scalar
+          value:
+            $ref: '#/$defs/Scalar'
+          unit:
+            const: S/m
+      - type: object
+        required:
+          - representation
+          - value
+          - unit
+        additionalProperties: false
+        properties:
+          representation:
+            const: tensor
+          value:
+            $ref: '#/$defs/Tensor3'
+          unit:
+            const: S/m
+  Material:
+    type: object
+    required:
+      - id
+      - name
+      - kind
+    additionalProperties: false
+    properties:
+      id:
+        $ref: '#/$defs/Identifier'
+      name:
+        type: string
+        minLength: 1
+        maxLength: 160
+      kind:
+        enum:
+          - vacuum
+          - dielectric
+          - conductor
+          - perfect_electric_conductor
+      aliases:
+        type: array
+        maxItems: 32
+        uniqueItems: true
+        items:
+          type: string
+          minLength: 1
+          maxLength: 160
+      electromagnetic:
+        type: object
+        additionalProperties: false
+        properties:
+          relativePermittivity:
+            $ref: '#/$defs/DimensionlessProperty'
+          relativePermeability:
+            $ref: '#/$defs/DimensionlessProperty'
+          conductivity:
+            $ref: '#/$defs/ConductivityProperty'
+          electricLossTangent:
+            $ref: '#/$defs/DimensionlessProperty'
+          magneticLossTangent:
+            $ref: '#/$defs/DimensionlessProperty'
+          frequencyValidity:
+            type: object
+            required:
+              - minimum
+              - maximum
+              - unit
+            additionalProperties: false
+            properties:
+              minimum:
+                $ref: '#/$defs/Scalar'
+              maximum:
+                $ref: '#/$defs/Scalar'
+              unit:
+                const: GHz
+      density:
+        type: object
+        required:
+          - value
+          - unit
+        additionalProperties: false
+        properties:
+          value:
+            $ref: '#/$defs/Scalar'
+          unit:
+            const: kg/m^3
+  Transform:
+    oneOf:
+      - type: object
+        required:
+          - kind
+          - vector
+          - unit
+          - basis
+        additionalProperties: false
+        properties:
+          kind:
+            const: translate
+          vector:
+            $ref: '#/$defs/Vector3'
+          unit:
+            const: mm
+          basis:
+            const: project
+      - type: object
+        required:
+          - kind
+          - axis
+          - angle
+          - unit
+          - basis
+          - pivot
+          - pivotUnit
+        additionalProperties: false
+        properties:
+          kind:
+            const: rotate_axis_angle
+          axis:
+            $ref: '#/$defs/NumericVector3'
+          angle:
+            $ref: '#/$defs/Scalar'
+          unit:
+            const: deg
+          basis:
+            const: project
+          pivot:
+            $ref: '#/$defs/Vector3'
+          pivotUnit:
+            const: mm
+      - type: object
+        required:
+          - kind
+          - angles
+          - convention
+          - unit
+          - basis
+          - pivot
+          - pivotUnit
+        additionalProperties: false
+        properties:
+          kind:
+            const: rotate_euler
+          angles:
+            $ref: '#/$defs/Vector3'
+          convention:
+            enum:
+              - intrinsic_xyz
+              - intrinsic_xzy
+              - intrinsic_yxz
+              - intrinsic_yzx
+              - intrinsic_zxy
+              - intrinsic_zyx
+              - extrinsic_xyz
+              - extrinsic_xzy
+              - extrinsic_yxz
+              - extrinsic_yzx
+              - extrinsic_zxy
+              - extrinsic_zyx
+          unit:
+            const: deg
+          basis:
+            const: project
+          pivot:
+            $ref: '#/$defs/Vector3'
+          pivotUnit:
+            const: mm
+      - type: object
+        required:
+          - kind
+          - factors
+          - basis
+          - pivot
+          - pivotUnit
+        additionalProperties: false
+        properties:
+          kind:
+            const: scale
+          factors:
+            $ref: '#/$defs/Vector3'
+          basis:
+            const: project
+          pivot:
+            $ref: '#/$defs/Vector3'
+          pivotUnit:
+            const: mm
+  PrimitiveDefinition:
+    oneOf:
+      - type: object
+        required:
+          - primitive
+          - size
+          - unit
+        additionalProperties: false
+        properties:
+          primitive:
+            const: box
+          size:
+            $ref: '#/$defs/Vector3'
+          unit:
+            const: mm
+      - type: object
+        required:
+          - primitive
+          - radius
+          - height
+          - axis
+          - unit
+        additionalProperties: false
+        properties:
+          primitive:
+            const: cylinder
+          radius:
+            $ref: '#/$defs/Scalar'
+          height:
+            $ref: '#/$defs/Scalar'
+          axis:
+            enum:
+              - x
+              - 'y'
+              - z
+          unit:
+            const: mm
+      - type: object
+        required:
+          - primitive
+          - radius
+          - unit
+        additionalProperties: false
+        properties:
+          primitive:
+            const: sphere
+          radius:
+            $ref: '#/$defs/Scalar'
+          unit:
+            const: mm
+      - type: object
+        required:
+          - primitive
+          - bottomRadius
+          - topRadius
+          - height
+          - axis
+          - unit
+        additionalProperties: false
+        properties:
+          primitive:
+            const: cone
+          bottomRadius:
+            $ref: '#/$defs/Scalar'
+          topRadius:
+            $ref: '#/$defs/Scalar'
+          height:
+            $ref: '#/$defs/Scalar'
+          axis:
+            enum:
+              - x
+              - 'y'
+              - z
+          unit:
+            const: mm
+      - type: object
+        required:
+          - primitive
+          - size
+          - unit
+        additionalProperties: false
+        properties:
+          primitive:
+            const: sheet
+          size:
+            $ref: '#/$defs/Vector2'
+          unit:
+            const: mm
+      - type: object
+        required:
+          - primitive
+        additionalProperties: false
+        properties:
+          primitive:
+            const: plane
+  NodeCommon:
+    type: object
+    properties:
+      id:
+        $ref: '#/$defs/Identifier'
+      materialId:
+        $ref: '#/$defs/Identifier'
+      transforms:
+        type: array
+        maxItems: 64
+        items:
+          $ref: '#/$defs/Transform'
+      constructionOnly:
+        type: boolean
+  GeometryNode:
+    oneOf:
+      - allOf:
+          - $ref: '#/$defs/NodeCommon'
+          - type: object
+            required:
+              - id
+              - kind
+              - definition
+            additionalProperties: false
+            properties:
+              id:
+                $ref: '#/$defs/Identifier'
+              kind:
+                const: primitive
+              definition:
+                $ref: '#/$defs/PrimitiveDefinition'
+              materialId:
+                $ref: '#/$defs/Identifier'
+              transforms:
+                type: array
+                maxItems: 64
+                items:
+                  $ref: '#/$defs/Transform'
+              constructionOnly:
+                type: boolean
+      - allOf:
+          - $ref: '#/$defs/NodeCommon'
+          - type: object
+            required:
+              - id
+              - kind
+              - operation
+              - operands
+              - keepOperands
+            additionalProperties: false
+            properties:
+              id:
+                $ref: '#/$defs/Identifier'
+              kind:
+                const: boolean
+              operation:
+                enum:
+                  - union
+                  - subtract
+                  - intersect
+              operands:
+                type: array
+                minItems: 2
+                maxItems: 512
+                items:
+                  $ref: '#/$defs/Identifier'
+              keepOperands:
+                type: boolean
+              materialId:
+                $ref: '#/$defs/Identifier'
+              transforms:
+                type: array
+                maxItems: 64
+                items:
+                  $ref: '#/$defs/Transform'
+              constructionOnly:
+                type: boolean
+  Selection:
+    type: object
+    required:
+      - id
+      - version
+      - entityKind
+      - entityDimension
+      - scope
+      - selector
+      - expectedCardinality
+    additionalProperties: false
+    properties:
+      id:
+        $ref: '#/$defs/Identifier'
+      version:
+        const: '1.0'
+      entityKind:
+        const: face
+      entityDimension:
+        const: 2
+      scope:
+        enum:
+          - geometry
+          - computational_domain
+      ownerGeometryIds:
+        type: array
+        minItems: 1
+        maxItems: 1024
+        uniqueItems: true
+        items:
+          $ref: '#/$defs/Identifier'
+      selector:
+        $ref: '#/$defs/SelectionSelector'
+      expectedCardinality:
+        type: integer
+        minimum: 1
+        maximum: 1000000
+      topologyFingerprint:
+        type: object
+        required:
+          - algorithm
+          - digest
+        additionalProperties: false
+        properties:
+          algorithm:
+            const: sha256
+          digest:
+            type: string
+            pattern: '^[0-9a-f]{64}$'
+    oneOf:
+      - required:
+          - ownerGeometryIds
+        properties:
+          scope:
+            const: geometry
+      - not:
+          required:
+            - ownerGeometryIds
+        properties:
+          scope:
+            const: computational_domain
+  SelectionSelector:
+    oneOf:
+      - type: object
+        required:
+          - kind
+        additionalProperties: false
+        properties:
+          kind:
+            const: all_boundary_faces
+      - type: object
+        required:
+          - kind
+          - axis
+          - extremum
+          - coordinateFrame
+          - tolerance
+        additionalProperties: false
+        properties:
+          kind:
+            const: axis_extremum
+          axis:
+            enum:
+              - x
+              - 'y'
+              - z
+          extremum:
+            enum:
+              - minimum
+              - maximum
+          coordinateFrame:
+            const: project
+          tolerance:
+            type: object
+            required:
+              - value
+              - unit
+            additionalProperties: false
+            properties:
+              value:
+                $ref: '#/$defs/Scalar'
+              unit:
+                const: mm
+      - type: object
+        required:
+          - kind
+          - direction
+          - coordinateFrame
+          - angularTolerance
+        additionalProperties: false
+        properties:
+          kind:
+            const: normal
+          direction:
+            $ref: '#/$defs/NumericVector3'
+          coordinateFrame:
+            const: project
+          angularTolerance:
+            type: object
+            required:
+              - value
+              - unit
+            additionalProperties: false
+            properties:
+              value:
+                $ref: '#/$defs/Scalar'
+              unit:
+                const: deg
+  Excitation:
+    oneOf:
+      - type: object
+        required:
+          - id
+          - kind
+          - propagationDirection
+          - polarization
+          - amplitude
+          - phase
+        additionalProperties: false
+        properties:
+          id:
+            $ref: '#/$defs/Identifier'
+          kind:
+            const: plane_wave
+          propagationDirection:
+            $ref: '#/$defs/NumericVector3'
+          polarization:
+            $ref: '#/$defs/NumericVector3'
+          amplitude:
+            $ref: '#/$defs/ElectricFieldQuantity'
+          phase:
+            $ref: '#/$defs/AngleQuantity'
+      - type: object
+        required:
+          - id
+          - kind
+          - referenceImpedance
+          - integrationLine
+        additionalProperties: false
+        oneOf:
+          - required:
+              - sheetGeometryId
+          - required:
+              - apertureSelectionId
+        properties:
+          id:
+            $ref: '#/$defs/Identifier'
+          kind:
+            const: lumped_port
+          sheetGeometryId:
+            $ref: '#/$defs/Identifier'
+          apertureSelectionId:
+            $ref: '#/$defs/Identifier'
+          referenceImpedance:
+            $ref: '#/$defs/ImpedanceQuantity'
+          drivePower:
+            $ref: '#/$defs/PowerQuantity'
+          phase:
+            $ref: '#/$defs/AngleQuantity'
+          integrationLine:
+            type: object
+            required:
+              - start
+              - end
+              - unit
+            additionalProperties: false
+            properties:
+              start:
+                $ref: '#/$defs/Vector3'
+              end:
+                $ref: '#/$defs/Vector3'
+              unit:
+                const: mm
+      - type: object
+        required:
+          - id
+          - kind
+          - referenceImpedance
+          - modeCount
+          - propagationDirection
+        additionalProperties: false
+        oneOf:
+          - required:
+              - sheetGeometryId
+          - required:
+              - apertureSelectionId
+        properties:
+          id:
+            $ref: '#/$defs/Identifier'
+          kind:
+            const: wave_port
+          sheetGeometryId:
+            $ref: '#/$defs/Identifier'
+          apertureSelectionId:
+            $ref: '#/$defs/Identifier'
+          referenceImpedance:
+            $ref: '#/$defs/ImpedanceQuantity'
+          drivePower:
+            $ref: '#/$defs/PowerQuantity'
+          phase:
+            $ref: '#/$defs/AngleQuantity'
+          modeCount:
+            type: integer
+            minimum: 1
+            maximum: 100
+          propagationDirection:
+            $ref: '#/$defs/NumericVector3'
+      - type: object
+        required:
+          - id
+          - kind
+          - referenceImpedance
+          - modes
+          - propagationDirection
+        additionalProperties: false
+        oneOf:
+          - required:
+              - sheetGeometryId
+          - required:
+              - apertureSelectionId
+        properties:
+          id:
+            $ref: '#/$defs/Identifier'
+          kind:
+            const: floquet_port
+          sheetGeometryId:
+            $ref: '#/$defs/Identifier'
+          apertureSelectionId:
+            $ref: '#/$defs/Identifier'
+          referenceImpedance:
+            $ref: '#/$defs/ImpedanceQuantity'
+          drivePower:
+            $ref: '#/$defs/PowerQuantity'
+          phase:
+            $ref: '#/$defs/AngleQuantity'
+          modes:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items:
+              enum:
+                - TE
+                - TM
+          propagationDirection:
+            $ref: '#/$defs/NumericVector3'
+  ElectricFieldQuantity:
+    type: object
+    required:
+      - value
+      - unit
+    additionalProperties: false
+    properties:
+      value:
+        $ref: '#/$defs/Scalar'
+      unit:
+        const: V/m
+  ImpedanceQuantity:
+    type: object
+    required:
+      - value
+      - unit
+    additionalProperties: false
+    properties:
+      value:
+        $ref: '#/$defs/Scalar'
+      unit:
+        const: ohm
+  PowerQuantity:
+    type: object
+    required:
+      - value
+      - unit
+    additionalProperties: false
+    properties:
+      value:
+        $ref: '#/$defs/Scalar'
+      unit:
+        const: W
+  AngleQuantity:
+    type: object
+    required:
+      - value
+      - unit
+    additionalProperties: false
+    properties:
+      value:
+        $ref: '#/$defs/Scalar'
+      unit:
+        const: deg
+  Boundary:
+    oneOf:
+      - type: object
+        required:
+          - id
+          - kind
+        additionalProperties: false
+        oneOf:
+          - required:
+              - targetGeometryIds
+          - required:
+              - targetSelectionIds
+        properties:
+          id:
+            $ref: '#/$defs/Identifier'
+          kind:
+            enum:
+              - pec
+              - pmc
+              - radiation
+          targetGeometryIds:
+            $ref: '#/$defs/GeometryIdList'
+          targetSelectionIds:
+            $ref: '#/$defs/SelectionIdList'
+      - type: object
+        required:
+          - id
+          - kind
+          - layers
+        additionalProperties: false
+        oneOf:
+          - required:
+              - targetGeometryIds
+          - required:
+              - targetSelectionIds
+        properties:
+          id:
+            $ref: '#/$defs/Identifier'
+          kind:
+            const: pml
+          targetGeometryIds:
+            $ref: '#/$defs/GeometryIdList'
+          targetSelectionIds:
+            $ref: '#/$defs/SelectionIdList'
+          layers:
+            type: integer
+            minimum: 1
+            maximum: 100
+      - type: object
+        required:
+          - id
+          - kind
+          - phaseShift
+        additionalProperties: false
+        oneOf:
+          - required:
+              - primaryGeometryId
+              - secondaryGeometryId
+            not:
+              anyOf:
+                - required:
+                    - primarySelectionId
+                - required:
+                    - secondarySelectionId
+          - required:
+              - primarySelectionId
+              - secondarySelectionId
+            not:
+              anyOf:
+                - required:
+                    - primaryGeometryId
+                - required:
+                    - secondaryGeometryId
+        properties:
+          id:
+            $ref: '#/$defs/Identifier'
+          kind:
+            const: periodic
+          primaryGeometryId:
+            $ref: '#/$defs/Identifier'
+          secondaryGeometryId:
+            $ref: '#/$defs/Identifier'
+          primarySelectionId:
+            $ref: '#/$defs/Identifier'
+          secondarySelectionId:
+            $ref: '#/$defs/Identifier'
+          phaseShift:
+            $ref: '#/$defs/AngleQuantity'
+      - type: object
+        required:
+          - id
+          - kind
+          - surfaceImpedance
+        additionalProperties: false
+        oneOf:
+          - required:
+              - targetGeometryIds
+          - required:
+              - targetSelectionIds
+        properties:
+          id:
+            $ref: '#/$defs/Identifier'
+          kind:
+            const: impedance
+          targetGeometryIds:
+            $ref: '#/$defs/GeometryIdList'
+          targetSelectionIds:
+            $ref: '#/$defs/SelectionIdList'
+          surfaceImpedance:
+            type: object
+            required:
+              - real
+              - imaginary
+              - unit
+            additionalProperties: false
+            properties:
+              real:
+                $ref: '#/$defs/Scalar'
+              imaginary:
+                $ref: '#/$defs/Scalar'
+              unit:
+                const: ohm
+  GeometryIdList:
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items:
+      $ref: '#/$defs/Identifier'
+  SelectionIdList:
+    type: array
+    minItems: 1
+    maxItems: 1024
+    uniqueItems: true
+    items:
+      $ref: '#/$defs/Identifier'
+  TimeSampling:
+    oneOf:
+      - type: object
+        required:
+          - kind
+          - value
+          - unit
+        additionalProperties: false
+        properties:
+          kind:
+            const: single
+          value:
+            $ref: '#/$defs/Scalar'
+          unit:
+            const: ns
+      - type: object
+        required:
+          - kind
+          - values
+          - unit
+        additionalProperties: false
+        properties:
+          kind:
+            const: list
+          values:
+            type: array
+            minItems: 1
+            items:
+              $ref: '#/$defs/Scalar'
+          unit:
+            const: ns
+      - type: object
+        required:
+          - kind
+          - start
+          - stop
+          - points
+          - unit
+        additionalProperties: false
+        properties:
+          kind:
+            const: linear
+          start:
+            $ref: '#/$defs/Scalar'
+          stop:
+            $ref: '#/$defs/Scalar'
+          points:
+            type: integer
+            minimum: 2
+          unit:
+            const: ns
+  AngularSampling:
+    oneOf:
+      - type: object
+        required:
+          - kind
+          - value
+          - unit
+        additionalProperties: false
+        properties:
+          kind:
+            const: single
+          value:
+            $ref: '#/$defs/Scalar'
+          unit:
+            const: deg
+      - type: object
+        required:
+          - kind
+          - values
+          - unit
+        additionalProperties: false
+        properties:
+          kind:
+            const: list
+          values:
+            type: array
+            minItems: 1
+            items:
+              $ref: '#/$defs/Scalar'
+          unit:
+            const: deg
+      - type: object
+        required:
+          - kind
+          - start
+          - stop
+          - points
+          - unit
+        additionalProperties: false
+        properties:
+          kind:
+            const: linear
+          start:
+            $ref: '#/$defs/Scalar'
+          stop:
+            $ref: '#/$defs/Scalar'
+          points:
+            type: integer
+            minimum: 2
+          unit:
+            const: deg
+  FieldMonitor:
+    oneOf:
+      - type: object
+        required:
+          - id
+          - kind
+          - fields
+          - components
+          - grid
+          - sampling
+          - complexRepresentation
+        additionalProperties: false
+        properties:
+          id:
+            $ref: '#/$defs/Identifier'
+          kind:
+            const: near_field
+          fields:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items:
+              enum:
+                - E
+                - H
+          components:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items:
+              enum:
+                - x
+                - 'y'
+                - z
+                - magnitude
+          grid:
+            type: object
+            required:
+              - origin
+              - spacing
+              - counts
+              - unit
+            additionalProperties: false
+            properties:
+              origin:
+                $ref: '#/$defs/Vector3'
+              spacing:
+                $ref: '#/$defs/Vector3'
+              counts:
+                type: array
+                prefixItems:
+                  - type: integer
+                    minimum: 1
+                  - type: integer
+                    minimum: 1
+                  - type: integer
+                    minimum: 1
+                items: false
+                minItems: 3
+                maxItems: 3
+              unit:
+                const: mm
+          sampling:
+            oneOf:
+              - type: object
+                required:
+                  - domain
+                  - frequencies
+                additionalProperties: false
+                properties:
+                  domain:
+                    const: frequency
+                  frequencies:
+                    $ref: '#/$defs/FrequencySampling'
+              - type: object
+                required:
+                  - domain
+                  - times
+                additionalProperties: false
+                properties:
+                  domain:
+                    const: time
+                  times:
+                    $ref: '#/$defs/TimeSampling'
+          complexRepresentation:
+            enum:
+              - real_imag
+              - magnitude_phase
+      - type: object
+        required:
+          - id
+          - kind
+          - fields
+          - position
+          - normal
+          - unit
+          - coordinateFrame
+          - samplingGrid
+          - sampling
+        additionalProperties: false
+        properties:
+          id:
+            $ref: '#/$defs/Identifier'
+          kind:
+            const: near_field_native_plane
+          fields:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items:
+              enum:
+                - E
+                - H
+          position:
+            $ref: '#/$defs/Vector3'
+          normal:
+            $ref: '#/$defs/NumericVector3'
+          unit:
+            const: mm
+          coordinateFrame:
+            const: project
+          samplingGrid:
+            const: solver_native
+          sampling:
+            type: object
+            required:
+              - domain
+              - frequencies
+            additionalProperties: false
+            properties:
+              domain:
+                const: frequency
+              frequencies:
+                $ref: '#/$defs/FrequencySampling'
+      - type: object
+        required:
+          - id
+          - kind
+          - theta
+          - phi
+          - frequencies
+          - polarization
+          - quantity
+          - normalization
+        additionalProperties: false
+        properties:
+          id:
+            $ref: '#/$defs/Identifier'
+          kind:
+            const: far_field
+          theta:
+            $ref: '#/$defs/AngularSampling'
+          phi:
+            $ref: '#/$defs/AngularSampling'
+          frequencies:
+            $ref: '#/$defs/FrequencySampling'
+          polarization:
+            enum:
+              - total
+              - theta
+              - phi
+              - rhcp
+              - lhcp
+          quantity:
+            enum:
+              - electric_field
+              - directivity
+              - gain
+              - realized_gain
+          normalization:
+            enum:
+              - absolute
+              - normalized
+  FrequencySampling:
+    oneOf:
+      - type: object
+        required:
+          - kind
+          - value
+          - unit
+        additionalProperties: false
+        properties:
+          kind:
+            const: single
+          value:
+            $ref: '#/$defs/Scalar'
+          unit:
+            const: GHz
+      - type: object
+        required:
+          - kind
+          - values
+          - unit
+        additionalProperties: false
+        properties:
+          kind:
+            const: list
+          values:
+            type: array
+            minItems: 1
+            items:
+              $ref: '#/$defs/Scalar'
+          unit:
+            const: GHz
+      - type: object
+        required:
+          - kind
+          - start
+          - stop
+          - points
+          - unit
+        additionalProperties: false
+        properties:
+          kind:
+            enum:
+              - linear
+              - log
+          start:
+            $ref: '#/$defs/Scalar'
+          stop:
+            $ref: '#/$defs/Scalar'
+          points:
+            type: integer
+            minimum: 2
+          unit:
+            const: GHz
+  Mesh:
+    type: object
+    additionalProperties: false
+    properties:
+      maxElementSize:
+        type: object
+        required:
+          - value
+          - unit
+        additionalProperties: false
+        properties:
+          value:
+            $ref: '#/$defs/Scalar'
+          unit:
+            const: mm
+      cellsPerWavelength:
+        type: number
+        exclusiveMinimum: 0
+      adaptivePasses:
+        type: integer
+        minimum: 0
+      convergenceDelta:
+        type: number
+        exclusiveMinimum: 0
+  Study:
+    type: object
+    required:
+      - id
+      - kind
+      - geometryIds
+      - excitationIds
+      - boundaryIds
+      - monitorIds
+      - outputs
+    additionalProperties: false
+    properties:
+      id:
+        $ref: '#/$defs/Identifier'
+      kind:
+        enum:
+          - frequency_domain_em
+          - time_domain_em
+          - eigenmode_em
+      geometryIds:
+        type: array
+        minItems: 1
+        maxItems: 1024
+        items:
+          $ref: '#/$defs/Identifier'
+      excitationIds:
+        type: array
+        maxItems: 1024
+        uniqueItems: true
+        items:
+          $ref: '#/$defs/Identifier'
+      boundaryIds:
+        type: array
+        maxItems: 1024
+        uniqueItems: true
+        items:
+          $ref: '#/$defs/Identifier'
+      monitorIds:
+        type: array
+        maxItems: 1024
+        uniqueItems: true
+        items:
+          $ref: '#/$defs/Identifier'
+      frequencies:
+        $ref: '#/$defs/FrequencySampling'
+      duration:
+        type: object
+        required:
+          - value
+          - unit
+        additionalProperties: false
+        properties:
+          value:
+            $ref: '#/$defs/Scalar'
+          unit:
+            const: ns
+      mesh:
+        $ref: '#/$defs/Mesh'
+      outputs:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          enum:
+            - s_parameters
+            - near_field_e
+            - near_field_h
+            - far_field
+            - surface_current
+            - field_profile

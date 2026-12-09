@@ -1,0 +1,74 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: lava
+profile_schema_version: '1.0.0'
+label: LAVA
+engine: hfss
+status: planned
+paper_title: 'LAVA: Fine-Grained 3D Indoor Wireless Coverage for Small IoT Devices'
+description: Large array of vanilla amplifiers with directional patch antennas for multi-hop amplify-and-forward indoor coverage.
+paper_file: LAVA.pdf
+hfss_pattern: patch_array
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: floquet_two_port
+  mock_response:
+    q_factor: 40
+    loss: 0.025
+defaults:
+  cell_width: 62.5
+  cell_height: 62.5
+  substrate_er: 4.4
+  substrate_thickness: 1.6
+  frequency_ghz: 2.4
+  substrate_material: FR4_epoxy
+  metal_material: copper
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 62.5
+    height_mm: 62.5
+  layers:
+    - name: ground
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+    - name: substrate
+      role: dielectric
+      material: FR4
+      thickness_mm: 1.6
+      eps_r: 4.4
+  pattern: patch
+  pattern_params: {}
+  boundaries:
+    xy: periodic
+    z_min: pec
+    z_top: open
+  ports:
+    - type: floquet
+      location: both
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 2.4
+  outputs:
+    - S11
+    - S12
+    - S21
+    - S22
+  design_flags:
+    transmissive: true
+    ground_plane: true
+    is_unit_cell: false
+simulation:
+  force_two_port: true
+  report_terms:
+    - S11
+    - S12
+    - S21
+    - S22
+implemented: false
+not_unit_cell: true
+note: LAVA is an active amplify-and-forward relay mesh with discrete commercial antennas and amplifiers, not a printed metasurface. Cannot be modeled as an HFSS unit cell.
+ui_enabled: false

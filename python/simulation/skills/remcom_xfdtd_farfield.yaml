@@ -1,0 +1,48 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: remcom_xfdtd_farfield
+label: Remcom XFdtd existing far-field simulation
+engine: remcom_xfdtd
+status: production_preflight
+description: Inspect or execute an existing XFdtd-generated Simulation/Run directory whose reviewed project already contains a far-zone sensor/output configuration.
+defaults:
+  allow_launch: false
+  expected_outputs: []
+  num_threads: 1
+  timeout_seconds: 3600
+implemented: true
+ui_enabled: true
+maturity: evidence_foundation
+verification_scope: existing_generated_simulation_process_and_changed_files_only_no_project_generation_or_proprietary_far_field_parser
+model_contract:
+  authority: existing_reviewed_xfdtd_project_and_generated_solver_input
+  geometry_lowering: must_already_exist_in_generated_input
+  material_lowering: must_already_exist_in_generated_input
+  excitation_lowering: must_already_exist_in_generated_input
+  setup_lowering: must_already_exist_in_generated_input
+  project_mutation_supported: false
+  simulation_generation_supported: false
+observable_contract:
+  domain: far_field
+  supported_quantities_require_review:
+    - electric_far_field
+    - realized_gain
+    - gain
+    - directivity
+  angular_coordinate_frame_must_come_from_project_or_result_metadata: true
+  frequency_and_source_normalization_must_come_from_project_or_result_metadata: true
+  complex_magnitude_db_semantics_must_come_from_project_or_result_metadata: true
+  expected_output_paths_must_be_caller_supplied: true
+  scientific_result_parser_available: false
+  scientific_semantics_verified: false
+execution_contract:
+  default_mode: preflight_only
+  live_attempt_requires:
+    - literal_allow_launch_true
+    - generated_project_xsim_or_project_input
+    - reviewed_far_zone_sensor_and_source
+    - caller_supplied_output_paths_below_output
+    - exact_project_manifest_sha256
+    - exact_xfsolver_sha256
+    - configured_license_reference
+    - independent_server_policy
+notes: MetaClaw does not create or repair XFdtd geometry, materials, excitation, simulation setup, or far-zone sensors. The caller must generate and review them in XFdtd first, then supply the exact Simulation/Run directory and expected output/... paths. A zero exit with changed files is process/filesystem evidence only; far-field units, angle convention, source normalization, result values, convergence, and scientific validity remain unverified until an independently validated proprietary-result parser and acceptance gate exist.

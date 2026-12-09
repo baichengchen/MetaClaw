@@ -1,0 +1,80 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: scrolls
+profile_schema_version: '1.0.0'
+label: Scrolls
+engine: hfss
+status: planned
+paper_title: 'Softly, Deftly, Scrolls Unfurl Their Splendor: Rolling Flexible Surfaces for Wideband Wireless'
+description: Frequency-tunable soft smart surface with rollable copper strips for wideband sub-6 GHz multi-network coverage.
+paper_file: scrolls.pdf
+hfss_pattern: passive_cuboid
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: floquet_two_port
+  mock_response:
+    q_factor: 42
+    loss: 0.02
+defaults:
+  cell_width: 62.5
+  cell_height: 62.5
+  substrate_er: 2.57
+  substrate_thickness: 1.0
+  frequency_ghz: 2.4
+  substrate_material: PLA
+  metal_material: copper
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 62.5
+    height_mm: 62.5
+  layers:
+    - name: ground
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+    - name: substrate
+      role: dielectric
+      material: PLA
+      thickness_mm: 1.0
+      eps_r: 2.57
+  pattern: strip
+  pattern_params: {}
+  boundaries:
+    xy: periodic
+    z_min: pec
+    z_top: open
+  ports:
+    - type: floquet
+      location: top
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 2.4
+    bands_ghz:
+      - 0.9
+      - 2.4
+      - 3.7
+      - 5.0
+      - 6.0
+  outputs:
+    - S11
+    - S12
+    - S21
+    - S22
+  design_flags:
+    transmissive: false
+    ground_plane: true
+    is_unit_cell: false
+simulation:
+  force_two_port: true
+  report_terms:
+    - S11
+    - S12
+    - S21
+    - S22
+implemented: false
+not_unit_cell: true
+note: Scrolls uses mechanically rollable copper strip antennas on ultra-thin plastic film, not a traditional periodic metasurface. Cannot be modeled as a standard HFSS unit cell.
+ui_enabled: false

@@ -1,0 +1,74 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: ibegtodiffract
+profile_schema_version: '1.0.0'
+label: I Beg to Diffract
+engine: hfss
+status: planned
+paper_title: 'I Beg to Diffract: RF Field Programming With Edges'
+description: Edge-diffraction lattice of thin rectangular metal plates for multi-point focusing at 5.18 GHz WiFi.
+paper_file: ibegtodiffract.pdf
+hfss_pattern: patch_array
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: floquet_two_port
+  mock_response:
+    q_factor: 40
+    loss: 0.025
+defaults:
+  cell_width: 30.0
+  cell_height: 15.0
+  substrate_er: 2.9
+  substrate_thickness: 2.0
+  frequency_ghz: 5.18
+  substrate_material: ABS
+  substrate_material_note: ABS is a 3D-printed mechanical frame/holder, not a traditional RF substrate.
+  metal_material: pec
+  metal_material_note: Paper uses 22GA weldable steel (0.7mm thick). PEC used as HFSS approximation.
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 30.0
+    height_mm: 15.0
+  layers:
+    - name: frame
+      role: dielectric
+      material: ABS
+      thickness_mm: 2.0
+      eps_r: 2.9
+    - name: plate
+      role: metal
+      material: steel
+      thickness_mm: 0.7
+  pattern: patch
+  pattern_params: {}
+  boundaries:
+    xy: periodic
+    z_min: open
+    z_top: open
+  ports:
+    - type: floquet
+      location: both
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 5.18
+  outputs:
+    - S11
+    - S12
+    - S21
+    - S22
+  design_flags:
+    transmissive: false
+    ground_plane: false
+    is_unit_cell: true
+simulation:
+  force_two_port: true
+  report_terms:
+    - S11
+    - S12
+    - S21
+    - S22
+implemented: false
+ui_enabled: false

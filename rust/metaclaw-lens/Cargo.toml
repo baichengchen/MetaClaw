@@ -1,0 +1,18 @@
+[package]
+name = "metaclaw-lens"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+metaclaw-contracts.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+num-complex.workspace = true
+rustfft.workspace = true
+serde_yaml_ng.workspace = true
+zip.workspace = true
+
+[lints]
+workspace = true

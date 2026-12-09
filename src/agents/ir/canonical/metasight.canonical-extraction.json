@@ -1,0 +1,1003 @@
+{
+  "canonical": {
+    "document": {
+      "boundaries": {
+        "xy": "periodic",
+        "z_min": "pec",
+        "z_top": "open"
+      },
+      "design_flags": {
+        "ground_plane": true,
+        "is_unit_cell": true,
+        "transmissive": false
+      },
+      "frequency": {
+        "center_ghz": 77.0
+      },
+      "layers": [
+        {
+          "material": "copper",
+          "name": "ground",
+          "role": "metal",
+          "thickness_mm": 0.035
+        },
+        {
+          "eps_r": 2.57,
+          "loss_tangent": 0.0,
+          "material": "HP 3D HR PA 12",
+          "name": "substrate",
+          "role": "dielectric",
+          "thickness_mm": 1.0
+        }
+      ],
+      "outputs": [
+        "S11",
+        "S12",
+        "S21",
+        "S22"
+      ],
+      "pattern": "none",
+      "pattern_params": {},
+      "physics_domain": "rf",
+      "ports": [
+        {
+          "deembed_mm": 5.0,
+          "deembed_ref": "cuboid_bottom",
+          "location": "top",
+          "type": "floquet"
+        }
+      ],
+      "provenance": {
+        "known_failure_modes": [
+          "Material-sensitive predictions require measured HP 3D HR PA 12 permittivity and dielectric loss data at 77 GHz."
+        ],
+        "paper_source": "papers/metasight.pdf",
+        "reviewer_notes": "Passive-cuboid profile reviewed for deterministic HFSS lowering. The paper reports neither numeric permittivity nor dielectric loss; eps_r=2.57 and loss_tangent=0.0 are explicit modeling assumptions and must be replaced for material-sensitive studies.",
+        "simulation_tool": "Ansys HFSS via PyAEDT"
+      },
+      "schema_version": "1.0.0",
+      "unit_cell": {
+        "height_mm": 0.9,
+        "width_mm": 0.9
+      }
+    },
+    "sha256": "d2307ad5299bac559cf73b9ba3b42410f44314fcc31bfcb659798491f672d8dd"
+  },
+  "metadata": {
+    "content_sha256": "80926f8d7d2d63506b51cfce9819496505418db2bb3a6427904f1788b7fca4a8",
+    "created_at": "2026-07-13T00:00:00Z",
+    "generator": {
+      "name": "metaclaw.hfss_skill_to_simir",
+      "version": "1.0"
+    }
+  },
+  "schema": {
+    "name": "metaclaw.canonical_extraction",
+    "version": "1.0"
+  },
+  "simir": {
+    "document": {
+      "adapter_policy": {
+        "accuracy_mode": "engineering",
+        "allow_surrogates": false,
+        "preferred_targets": [
+          "hfss",
+          "ansys_aedt"
+        ],
+        "require_loss_report": true
+      },
+      "boundaries": [
+        {
+          "id": "boundary_periodic_xy",
+          "kind": "periodic",
+          "properties": {
+            "axes": [
+              "x",
+              "y"
+            ]
+          },
+          "source_path": "canonical.boundaries.xy",
+          "target": "domain"
+        },
+        {
+          "id": "boundary_pec_z_min",
+          "kind": "pec",
+          "properties": {
+            "side": "z_min"
+          },
+          "source_path": "canonical.boundaries.z_min",
+          "target": "node_ground"
+        },
+        {
+          "id": "boundary_open_z_top",
+          "kind": "radiation",
+          "properties": {
+            "side": "z_top"
+          },
+          "source_path": "canonical.boundaries.z_top",
+          "target": "domain"
+        }
+      ],
+      "excitations": [
+        {
+          "frame": "world",
+          "frequency": {
+            "unit": "GHz",
+            "value": 77.0
+          },
+          "id": "excitation_floquet_top",
+          "kind": "floquet_port",
+          "source_semantics": {
+            "canonical_path": "canonical.ports[0]",
+            "deembed_ref": "cuboid_bottom"
+          },
+          "waveform": {
+            "deembed_distance": {
+              "unit": "mm",
+              "value": 5.0
+            },
+            "location": "top",
+            "modes": 2,
+            "offset_wavelengths": 0.25,
+            "renormalize": true
+          }
+        }
+      ],
+      "frames": [
+        {
+          "id": "world",
+          "parent": null,
+          "transform": {
+            "rotation": {
+              "kind": "euler_xyz",
+              "value": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "id": "frame_ground",
+          "parent": "world",
+          "transform": {
+            "rotation": {
+              "kind": "euler_xyz",
+              "value": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0175
+            ]
+          }
+        },
+        {
+          "id": "frame_substrate",
+          "parent": "world",
+          "transform": {
+            "rotation": {
+              "kind": "euler_xyz",
+              "value": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.535
+            ]
+          }
+        }
+      ],
+      "materials": [
+        {
+          "aliases": [
+            "copper"
+          ],
+          "backend_names": {
+            "ansys_aedt": "copper",
+            "hfss": "copper"
+          },
+          "composition": [],
+          "domains": {
+            "em": {}
+          },
+          "id": "mat_copper",
+          "name": "copper",
+          "provenance": [
+            {
+              "id": "source_skill_profile",
+              "kind": "local_file",
+              "label": "MetaClaw HFSS skill profile metasight",
+              "sha256": "2e5ddffdde11029ab7d614bf86de7c354d6adc7be2dbef22d3dd06be87dd412f",
+              "uri": "python/simulation/skills/metasight.json"
+            }
+          ],
+          "resolution": {
+            "kind": "backend_native_name",
+            "note": "Material name is explicit in the source profile; no library-property inference was applied."
+          }
+        },
+        {
+          "aliases": [
+            "HP 3D HR PA 12"
+          ],
+          "backend_names": {
+            "ansys_aedt": "HP 3D HR PA 12",
+            "hfss": "HP 3D HR PA 12"
+          },
+          "composition": [],
+          "domains": {
+            "em": {
+              "loss_tangent": {
+                "kind": "constant",
+                "source_ref": "source_skill_profile",
+                "value": 0.0
+              },
+              "relative_permittivity": {
+                "kind": "constant",
+                "source_ref": "source_skill_profile",
+                "value": 2.57
+              }
+            }
+          },
+          "id": "mat_hp_3d_hr_pa_12",
+          "name": "HP 3D HR PA 12",
+          "provenance": [
+            {
+              "id": "source_skill_profile",
+              "kind": "local_file",
+              "label": "MetaClaw HFSS skill profile metasight",
+              "sha256": "2e5ddffdde11029ab7d614bf86de7c354d6adc7be2dbef22d3dd06be87dd412f",
+              "uri": "python/simulation/skills/metasight.json"
+            }
+          ],
+          "resolution": {
+            "kind": "backend_native_name",
+            "note": "Material name is explicit in the source profile; no library-property inference was applied."
+          }
+        }
+      ],
+      "metadata": {
+        "created_at": "2026-07-13T00:00:00Z",
+        "id": "hfss_skill_metasight",
+        "intent": {
+          "audience": "engineer",
+          "metrics": [
+            "S11",
+            "S12",
+            "S21",
+            "S22"
+          ],
+          "summary": "3D-printed HP 3D HR PA 12 dielectric cuboid reflective metasurface for 77 GHz automotive radar beamforming.",
+          "task_type": "ris_optimization"
+        },
+        "source_refs": [
+          {
+            "id": "source_skill_profile",
+            "kind": "local_file",
+            "label": "MetaClaw HFSS skill profile metasight",
+            "sha256": "2e5ddffdde11029ab7d614bf86de7c354d6adc7be2dbef22d3dd06be87dd412f",
+            "uri": "python/simulation/skills/metasight.json"
+          }
+        ]
+      },
+      "nodes": [
+        {
+          "frame": "frame_ground",
+          "geometry": {
+            "bounds": [
+              0.9,
+              0.9,
+              0.035
+            ],
+            "kind": "box",
+            "parameters": {
+              "size": [
+                0.9,
+                0.9,
+                0.035
+              ]
+            }
+          },
+          "id": "node_ground",
+          "kind": "object",
+          "label": "ground",
+          "material_slots": [
+            {
+              "material_id": "mat_copper",
+              "slot": "body",
+              "thickness": {
+                "unit": "mm",
+                "value": 0.035
+              }
+            }
+          ],
+          "semantic_tags": [
+            "unit_cell_layer",
+            "metal",
+            "ground_plane"
+          ],
+          "source_path": "canonical.layers[0]"
+        },
+        {
+          "frame": "frame_substrate",
+          "geometry": {
+            "bounds": [
+              0.9,
+              0.9,
+              1.0
+            ],
+            "kind": "box",
+            "parameters": {
+              "size": [
+                0.9,
+                0.9,
+                1.0
+              ]
+            }
+          },
+          "id": "node_substrate",
+          "kind": "object",
+          "label": "substrate",
+          "material_slots": [
+            {
+              "material_id": "mat_hp_3d_hr_pa_12",
+              "slot": "body",
+              "thickness": {
+                "unit": "mm",
+                "value": 1.0
+              }
+            }
+          ],
+          "semantic_tags": [
+            "unit_cell_layer",
+            "dielectric",
+            "substrate"
+          ],
+          "source_path": "canonical.layers[1]"
+        }
+      ],
+      "relations": [
+        {
+          "id": "rel_node_substrate_on_node_ground",
+          "kind": "layered_on",
+          "source": "node_substrate",
+          "target": "node_ground"
+        }
+      ],
+      "schema": {
+        "name": "metaclaw.simir",
+        "version": "0.1"
+      },
+      "sensors": [],
+      "studies": [
+        {
+          "frequency": {
+            "unit": "GHz",
+            "value": 77.0
+          },
+          "id": "study_metasight_frequency_domain",
+          "kind": "fem_frequency_domain",
+          "outputs": [
+            {
+              "format": "csv",
+              "kind": "s_parameters",
+              "properties": {
+                "expression": "S(1,1)",
+                "primary_sweep": "Freq",
+                "report_category": "modal_solution",
+                "report_name": "MetaClaw_metasight_S11",
+                "setup_sweep": "LastAdaptive"
+              },
+              "source_path": "canonical.outputs[0]",
+              "target": "S11"
+            },
+            {
+              "format": "csv",
+              "kind": "s_parameters",
+              "properties": {
+                "expression": "S(1,2)",
+                "primary_sweep": "Freq",
+                "report_category": "modal_solution",
+                "report_name": "MetaClaw_metasight_S12",
+                "setup_sweep": "LastAdaptive"
+              },
+              "source_path": "canonical.outputs[1]",
+              "target": "S12"
+            },
+            {
+              "format": "csv",
+              "kind": "s_parameters",
+              "properties": {
+                "expression": "S(2,1)",
+                "primary_sweep": "Freq",
+                "report_category": "modal_solution",
+                "report_name": "MetaClaw_metasight_S21",
+                "setup_sweep": "LastAdaptive"
+              },
+              "source_path": "canonical.outputs[2]",
+              "target": "S21"
+            },
+            {
+              "format": "csv",
+              "kind": "s_parameters",
+              "properties": {
+                "expression": "S(2,2)",
+                "primary_sweep": "Freq",
+                "report_category": "modal_solution",
+                "report_name": "MetaClaw_metasight_S22",
+                "setup_sweep": "LastAdaptive"
+              },
+              "source_path": "canonical.outputs[3]",
+              "target": "S22"
+            }
+          ],
+          "solver_hints": {
+            "hfss_solution_type": "Modal",
+            "preferred_target": "hfss"
+          },
+          "target_nodes": [
+            "node_ground",
+            "node_substrate"
+          ]
+        }
+      ],
+      "units": {
+        "angle": "deg",
+        "coordinate_system": "right_handed_z_up",
+        "frequency": "GHz",
+        "length": "mm",
+        "temperature": "K",
+        "time": "ns"
+      }
+    },
+    "semantic_sha256": "470d2832df1c27be00de3d03ba7f9a1f0ec871fea725420d38a16548e0c3ec4e"
+  },
+  "source": {
+    "document": {
+      "author_verified": true,
+      "canonical": {
+        "boundaries": {
+          "xy": "periodic",
+          "z_min": "pec",
+          "z_top": "open"
+        },
+        "design_flags": {
+          "ground_plane": true,
+          "is_unit_cell": true,
+          "transmissive": false
+        },
+        "frequency": {
+          "center_ghz": 77.0
+        },
+        "layers": [
+          {
+            "material": "copper",
+            "name": "ground",
+            "role": "metal",
+            "thickness_mm": 0.035
+          },
+          {
+            "eps_r": 2.57,
+            "loss_tangent": 0.0,
+            "material": "HP 3D HR PA 12",
+            "name": "substrate",
+            "role": "dielectric",
+            "thickness_mm": 1.0
+          }
+        ],
+        "outputs": [
+          "S11",
+          "S12",
+          "S21",
+          "S22"
+        ],
+        "pattern": "none",
+        "pattern_params": {},
+        "physics_domain": "rf",
+        "ports": [
+          {
+            "deembed_mm": 5.0,
+            "deembed_ref": "cuboid_bottom",
+            "location": "top",
+            "type": "floquet"
+          }
+        ],
+        "provenance": {
+          "known_failure_modes": [
+            "Material-sensitive predictions require measured HP 3D HR PA 12 permittivity and dielectric loss data at 77 GHz."
+          ],
+          "paper_source": "papers/metasight.pdf",
+          "reviewer_notes": "Passive-cuboid profile reviewed for deterministic HFSS lowering. The paper reports neither numeric permittivity nor dielectric loss; eps_r=2.57 and loss_tangent=0.0 are explicit modeling assumptions and must be replaced for material-sensitive studies.",
+          "simulation_tool": "Ansys HFSS via PyAEDT"
+        },
+        "schema_version": "1.0.0",
+        "unit_cell": {
+          "height_mm": 0.9,
+          "width_mm": 0.9
+        }
+      },
+      "catalog_schema_version": "metaclaw.runtime-skill-profile/1.0",
+      "defaults": {
+        "cell_height": 0.9,
+        "cell_width": 0.9,
+        "frequency_ghz": 77.0,
+        "metal_material": "copper",
+        "substrate_er": 2.57,
+        "substrate_loss_tangent": 0.0,
+        "substrate_material": "HP 3D HR PA 12",
+        "substrate_material_note": "Paper cites HP 3D HR PA 12 but does not report numeric permittivity or dielectric loss; eps_r 2.57 and loss tangent 0.0 are explicit profile assumptions.",
+        "substrate_thickness": 1.0
+      },
+      "description": "3D-printed HP 3D HR PA 12 dielectric cuboid reflective metasurface for 77 GHz automotive radar beamforming.",
+      "engine": "hfss",
+      "hfss": {
+        "geometry": {
+          "cuboid_origin_mode": "bottom_at_zero"
+        },
+        "mock_response": {
+          "loss": 0.012,
+          "q_factor": 55
+        },
+        "ports": {
+          "mode": "floquet_two_port",
+          "port1_deembed": {
+            "offset_mm": 5.0,
+            "reference": "cuboid_bottom"
+          }
+        }
+      },
+      "hfss_pattern": "passive_cuboid",
+      "implemented": true,
+      "key": "metasight",
+      "label": "MetaSight",
+      "paper_file": "metasight.pdf",
+      "paper_title": "MetaSight: Localizing Blockers in 3D with Programmable mmWave Metasurfaces",
+      "profile_schema_version": "1.0.0",
+      "simulation": {
+        "force_two_port": true,
+        "report_terms": [
+          "S11",
+          "S12",
+          "S21",
+          "S22"
+        ]
+      },
+      "status": "production",
+      "ui_enabled": true
+    },
+    "hash_basis": "canonical_sorted_compact_utf8_json",
+    "hfss_pattern": "passive_cuboid",
+    "path": "python/simulation/skills/metasight.json",
+    "profile_schema_version": "1.0.0",
+    "sha256": "2e5ddffdde11029ab7d614bf86de7c354d6adc7be2dbef22d3dd06be87dd412f",
+    "skill_key": "metasight"
+  },
+  "validation": {
+    "canonical": {
+      "errors": [],
+      "valid": true
+    },
+    "canonical_simir": {
+      "consistent": true,
+      "errors": []
+    },
+    "extraction": {
+      "losses": [],
+      "normalizations": [
+        {
+          "rule": "two-mode Floquet port maps to modes=2",
+          "source": "hfss.ports.mode=floquet_two_port",
+          "target": "simir.excitations[0].waveform.modes"
+        },
+        {
+          "rule": "emit the PyAEDT default explicitly as true",
+          "source": "extractor policy hfss_passive_cuboid/1.0",
+          "target": "simir.excitations[0].waveform.renormalize"
+        },
+        {
+          "rule": "emit the adapter's solver-domain air offset explicitly as 0.25 wavelength",
+          "source": "extractor policy hfss_passive_cuboid/1.0",
+          "target": "simir.excitations[0].waveform.offset_wavelengths"
+        },
+        {
+          "rule": "represent the requested S-parameter as an explicit solved HFSS CSV report",
+          "source": "canonical output S11",
+          "target": "simir.studies[0].outputs[0].format"
+        },
+        {
+          "rule": "represent the requested S-parameter as an explicit solved HFSS CSV report",
+          "source": "canonical output S12",
+          "target": "simir.studies[0].outputs[1].format"
+        },
+        {
+          "rule": "represent the requested S-parameter as an explicit solved HFSS CSV report",
+          "source": "canonical output S21",
+          "target": "simir.studies[0].outputs[2].format"
+        },
+        {
+          "rule": "represent the requested S-parameter as an explicit solved HFSS CSV report",
+          "source": "canonical output S22",
+          "target": "simir.studies[0].outputs[3].format"
+        },
+        {
+          "rule": "two-mode Floquet profile requires HFSS Modal solution type",
+          "source": "hfss.ports.mode=floquet_two_port",
+          "target": "simir.studies[0].solver_hints.hfss_solution_type"
+        }
+      ],
+      "status": "complete"
+    },
+    "hfss_adapter": {
+      "adapter_id": "hfss_pyaedt",
+      "compatibility_status": "compatible_with_warnings",
+      "compatible": true,
+      "losses": [
+        {
+          "code": "hfss_ordered_transform_auto_lowering",
+          "message": "Frame 'frame_ground' will be lowered in deterministic local scale, X/Y/Z rotation, translation order before its parent transform.",
+          "recommended_action": "Verify the retained transform operation trace and native object readback before solving.",
+          "severity": "info",
+          "simir_path": "frames[1].transform",
+          "unsupported_value": {
+            "rotation": {
+              "kind": "euler_xyz",
+              "value": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.0175
+            ]
+          }
+        },
+        {
+          "code": "hfss_ordered_transform_auto_lowering",
+          "message": "Frame 'frame_substrate' will be lowered in deterministic local scale, X/Y/Z rotation, translation order before its parent transform.",
+          "recommended_action": "Verify the retained transform operation trace and native object readback before solving.",
+          "severity": "info",
+          "simir_path": "frames[2].transform",
+          "unsupported_value": {
+            "rotation": {
+              "kind": "euler_xyz",
+              "value": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "translation": [
+              0.0,
+              0.0,
+              0.535
+            ]
+          }
+        },
+        {
+          "code": "hfss_floquet_auto_port_sheet",
+          "message": "Floquet excitation 'excitation_floquet_top' will be lowered onto the solver-domain exterior face for the periodic cell.",
+          "recommended_action": "Set waveform.port_offset or waveform.offset_wavelengths to control the air spacing explicitly.",
+          "severity": "info",
+          "simir_path": "excitations[0]",
+          "unsupported_value": {
+            "deembed_distance": {
+              "unit": "mm",
+              "value": 5.0
+            },
+            "location": "top",
+            "modes": 2,
+            "offset_wavelengths": 0.25,
+            "renormalize": true
+          }
+        },
+        {
+          "code": "hfss_periodic_auto_boundary_sheets",
+          "message": "Periodic boundary 'boundary_periodic_xy' will be lowered as solver-native lattice pairs on opposing domain side faces.",
+          "recommended_action": "Set explicit periodic phase properties if the unit cell needs scan-angle, scan-UV, or phase-delay control.",
+          "severity": "info",
+          "simir_path": "boundaries[0]",
+          "unsupported_value": {
+            "axes": [
+              "x",
+              "y"
+            ]
+          }
+        },
+        {
+          "code": "hfss_targeted_pec_side_auto_boundary",
+          "message": "PEC boundary 'boundary_pec_z_min' will be assigned as Perfect E to the exact 'z_min' face of box target 'node_ground'.",
+          "recommended_action": "Require exactly one native face-center match and exact Perfect E Faces assignment readback before solving.",
+          "severity": "info",
+          "simir_path": "boundaries[1]",
+          "unsupported_value": {
+            "application": "boundary",
+            "axis": "z",
+            "boundary_id": "boundary_pec_z_min",
+            "boundary_kind": "pec",
+            "expected_face_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "extremum": "min",
+            "face_center_tolerance": 1e-06,
+            "hfss_boundary_type": "Perfect E",
+            "is_perfect_e": true,
+            "local_face_center": [
+              0.0,
+              0.0,
+              -0.0175
+            ],
+            "pyaedt_command": "hfss.assign_perfect_e",
+            "selection": "box_side",
+            "side": "z_min",
+            "target_node": "node_ground"
+          }
+        },
+        {
+          "code": "hfss_radiation_covered_by_floquet_port",
+          "message": "Radiation boundary 'boundary_open_z_top' is covered by the same-side Floquet port exterior face.",
+          "recommended_action": "Remove the redundant same-side radiation boundary, or set an explicit reviewed boundary if a separate HFSS region is required.",
+          "severity": "info",
+          "simir_path": "boundaries[2]",
+          "unsupported_value": {
+            "side": "z_top"
+          }
+        },
+        {
+          "code": "hfss_sparameter_csv_auto_export",
+          "message": "S-parameter CSV output 'S11' will be lowered to a solved HFSS report export.",
+          "recommended_action": "Run the generated PyAEDT script with --solve to create the report and export the CSV after HFSS analysis.",
+          "severity": "info",
+          "simir_path": "studies[0].outputs[0]",
+          "unsupported_value": {
+            "expression": "S(1,1)",
+            "report_category": "modal_solution",
+            "report_name": "MetaClaw_metasight_S11"
+          }
+        },
+        {
+          "code": "hfss_sparameter_csv_auto_export",
+          "message": "S-parameter CSV output 'S12' will be lowered to a solved HFSS report export.",
+          "recommended_action": "Run the generated PyAEDT script with --solve to create the report and export the CSV after HFSS analysis.",
+          "severity": "info",
+          "simir_path": "studies[0].outputs[1]",
+          "unsupported_value": {
+            "expression": "S(1,2)",
+            "report_category": "modal_solution",
+            "report_name": "MetaClaw_metasight_S12"
+          }
+        },
+        {
+          "code": "hfss_sparameter_csv_auto_export",
+          "message": "S-parameter CSV output 'S21' will be lowered to a solved HFSS report export.",
+          "recommended_action": "Run the generated PyAEDT script with --solve to create the report and export the CSV after HFSS analysis.",
+          "severity": "info",
+          "simir_path": "studies[0].outputs[2]",
+          "unsupported_value": {
+            "expression": "S(2,1)",
+            "report_category": "modal_solution",
+            "report_name": "MetaClaw_metasight_S21"
+          }
+        },
+        {
+          "code": "hfss_sparameter_csv_auto_export",
+          "message": "S-parameter CSV output 'S22' will be lowered to a solved HFSS report export.",
+          "recommended_action": "Run the generated PyAEDT script with --solve to create the report and export the CSV after HFSS analysis.",
+          "severity": "info",
+          "simir_path": "studies[0].outputs[3]",
+          "unsupported_value": {
+            "expression": "S(2,2)",
+            "report_category": "modal_solution",
+            "report_name": "MetaClaw_metasight_S22"
+          }
+        },
+        {
+          "code": "hfss_mesh_policy_recommendations",
+          "message": "HFSS mesh policy found 2 target(s) in study 'study_metasight_frequency_domain' whose local mesh is missing or coarser than material/thin-geometry guidance.",
+          "recommended_action": "Add or tighten studies[*].mesh.local_refinements for these targets before live solve, or record an explicit reviewed mesh-policy override when the solver setup intentionally relies on other mesh controls.",
+          "severity": "warning",
+          "simir_path": "studies[0].mesh",
+          "unsupported_value": {
+            "recommendation_count": 2,
+            "recommendations": [
+              {
+                "reason_codes": [
+                  "material_slot_thickness",
+                  "thin_geometry"
+                ],
+                "recommended_max_cell_size": {
+                  "unit": "mm",
+                  "value": 0.0175
+                },
+                "recommended_max_cell_size_expr": "0.0175mm",
+                "status": "missing_local_refinement",
+                "target_node": "node_ground"
+              },
+              {
+                "reason_codes": [
+                  "material_slot_thickness"
+                ],
+                "recommended_max_cell_size": {
+                  "unit": "mm",
+                  "value": 0.5
+                },
+                "recommended_max_cell_size_expr": "0.5mm",
+                "status": "missing_local_refinement",
+                "target_node": "node_substrate"
+              }
+            ]
+          }
+        }
+      ],
+      "severity_counts": {
+        "error": 0,
+        "info": 10,
+        "warning": 1
+      }
+    },
+    "simir": {
+      "errors": [],
+      "valid": true
+    },
+    "source_accounting": {
+      "cross_checked": [
+        {
+          "path": "author_verified",
+          "reason": "must attest human review"
+        },
+        {
+          "path": "catalog_schema_version",
+          "reason": "gates the shared cross-engine runtime profile contract version"
+        },
+        {
+          "path": "defaults.cell_height",
+          "reason": "must equal canonical.unit_cell.height_mm"
+        },
+        {
+          "path": "defaults.cell_width",
+          "reason": "must equal canonical.unit_cell.width_mm"
+        },
+        {
+          "path": "defaults.frequency_ghz",
+          "reason": "must equal canonical.frequency.center_ghz"
+        },
+        {
+          "path": "defaults.metal_material",
+          "reason": "must equal the canonical ground material"
+        },
+        {
+          "path": "defaults.substrate_er",
+          "reason": "must equal the canonical dielectric permittivity"
+        },
+        {
+          "path": "defaults.substrate_loss_tangent",
+          "reason": "must equal the canonical dielectric loss tangent"
+        },
+        {
+          "path": "defaults.substrate_material",
+          "reason": "must equal the canonical dielectric material"
+        },
+        {
+          "path": "defaults.substrate_thickness",
+          "reason": "must equal the canonical dielectric thickness"
+        },
+        {
+          "path": "engine",
+          "reason": "must select the HFSS adapter"
+        },
+        {
+          "path": "hfss.geometry",
+          "reason": "is closed and cross-checked against canonical geometry and flags"
+        },
+        {
+          "path": "hfss.ports",
+          "reason": "is closed and cross-checked against canonical port semantics"
+        },
+        {
+          "path": "hfss_pattern",
+          "reason": "must select the only supported passive_cuboid lowering"
+        },
+        {
+          "path": "implemented",
+          "reason": "must explicitly authorize deterministic execution"
+        },
+        {
+          "path": "profile_schema_version",
+          "reason": "gates the production profile contract version"
+        },
+        {
+          "path": "simulation",
+          "reason": "is closed and cross-checked against canonical ports and outputs"
+        },
+        {
+          "path": "status",
+          "reason": "must be production"
+        },
+        {
+          "path": "ui_enabled",
+          "reason": "must explicitly authorize catalog exposure"
+        }
+      ],
+      "ignored": [
+        {
+          "path": "defaults.substrate_material_note",
+          "reason": "human material caveat retained only in the source profile"
+        },
+        {
+          "path": "hfss.mock_response",
+          "reason": "test-only surrogate metadata; live SimIR explicitly disallows surrogates"
+        },
+        {
+          "path": "label",
+          "reason": "catalog display text; description is the canonical SimIR intent summary"
+        },
+        {
+          "path": "paper_file",
+          "reason": "catalog attachment locator; canonical.provenance is retained separately"
+        },
+        {
+          "path": "paper_title",
+          "reason": "catalog citation text; canonical.provenance is retained separately"
+        }
+      ],
+      "mapped": [
+        {
+          "path": "canonical",
+          "reason": "is retained verbatim and all closed solver fields map to SimIR"
+        },
+        {
+          "path": "description",
+          "reason": "maps to simir.metadata.intent.summary"
+        },
+        {
+          "path": "key",
+          "reason": "normalizes deterministic SimIR and study identifiers"
+        }
+      ]
+    }
+  }
+}

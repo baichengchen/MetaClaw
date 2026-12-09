@@ -1,0 +1,36 @@
+[package]
+name = "metaclaw-kicad-parts3d"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Closest-match 3D component models for KiCad boards: every footprint classified into a package family and drawn as instances of a small unit-mesh catalogue, sized from the footprint itself."
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = []
+# Read a `metaclaw-kicad-pcb` board (`input_from_board`), the `dump` and `classify_table` examples and the
+# board tests.
+pcb = ["dep:metaclaw-kicad-pcb", "dep:metaclaw-kicad"]
+# The browser module (`Parts3dModule`, route B of DESIGN.md 8).
+wasm = ["dep:wasm-bindgen"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+metaclaw-kicad-pcb = { path = "../metaclaw-kicad-pcb", optional = true }
+metaclaw-kicad = { path = "../metaclaw-kicad", optional = true }
+wasm-bindgen = { workspace = true, optional = true }
+
+[[example]]
+name = "dump"
+required-features = ["pcb"]
+
+[[example]]
+name = "classify_table"
+required-features = ["pcb"]
+
+[lints]
+workspace = true

@@ -1,0 +1,763 @@
+claim_limits:
+  - The manifest verifies static package metadata, selected source paths, and console-script module resolution only.
+  - The inventory digest commits source paths, roles, archive mappings, and recorded byte counts; it does not hash or attest source contents.
+  - It does not build or inspect a wheel, install the package, import project modules, or attest publishability.
+  - It does not launch AEDT or any solver and provides no runtime, convergence, or scientific-result evidence.
+claims:
+  console_script_modules_resolved: true
+  package_imported: false
+  package_source_selection_verified: true
+  solver_launched: false
+  wheel_built: false
+  wheel_contents_verified: false
+console_scripts:
+  - module_path: python/metaclaw_core/aedt_edit/cli.py
+    name: metaclaw-aedt-edit
+    target: metaclaw_core.aedt_edit.cli:main
+distribution:
+  name: metaclaw-core
+  requires_python: '>=3.11'
+  version: '0.0.1'
+generator: scripts/package_path_manifest.py
+metadata:
+  path: python/pyproject.toml
+  sha256: e6b19650d135e1f1db1ee56f8c243ef7c374210716b0834dbdba4906466a2b87
+packages:
+  - metaclaw_core
+  - metaclaw_core.ado
+  - metaclaw_core.ado.bounded_campaign
+  - metaclaw_core.aedt_edit
+  - metaclaw_core.aedt_edit.profiles
+  - metaclaw_core.closed_form
+  - metaclaw_core.geometry
+  - metaclaw_core.materials
+  - metaclaw_core.rfdesign
+  - metaclaw_core.rfic_control
+  - metaclaw_core.stl_inspection
+  - metaclaw_core.unit_cell
+path_count: 174
+path_inventory_sha256: '742ca1f549dc0c430bf61981d93f450bda07031e3a9c40cb33e21eabefb19dab'
+paths:
+  - archive_path: metaclaw_core/__init__.py
+    path: python/metaclaw_core/__init__.py
+    role: python_module
+    size_bytes: 84
+  - archive_path: metaclaw_core/ado/__init__.py
+    path: python/metaclaw_core/ado/__init__.py
+    role: python_module
+    size_bytes: 103
+  - archive_path: metaclaw_core/ado/__main__.py
+    path: python/metaclaw_core/ado/__main__.py
+    role: python_module
+    size_bytes: 1337
+  - archive_path: metaclaw_core/ado/benchmark.py
+    path: python/metaclaw_core/ado/benchmark.py
+    role: python_module
+    size_bytes: 13985
+  - archive_path: metaclaw_core/ado/bounded_campaign/__init__.py
+    path: python/metaclaw_core/ado/bounded_campaign/__init__.py
+    role: python_module
+    size_bytes: 985
+  - archive_path: metaclaw_core/ado/bounded_campaign/__main__.py
+    path: python/metaclaw_core/ado/bounded_campaign/__main__.py
+    role: python_module
+    size_bytes: 79
+  - archive_path: metaclaw_core/ado/bounded_campaign/cli.py
+    path: python/metaclaw_core/ado/bounded_campaign/cli.py
+    role: python_module
+    size_bytes: 7167
+  - archive_path: metaclaw_core/ado/bounded_campaign/evidence.py
+    path: python/metaclaw_core/ado/bounded_campaign/evidence.py
+    role: python_module
+    size_bytes: 24820
+  - archive_path: metaclaw_core/ado/bounded_campaign/journal.py
+    path: python/metaclaw_core/ado/bounded_campaign/journal.py
+    role: python_module
+    size_bytes: 8712
+  - archive_path: metaclaw_core/ado/bounded_campaign/ollama_model.py
+    path: python/metaclaw_core/ado/bounded_campaign/ollama_model.py
+    role: python_module
+    size_bytes: 3978
+  - archive_path: metaclaw_core/ado/bounded_campaign/runner.py
+    path: python/metaclaw_core/ado/bounded_campaign/runner.py
+    role: python_module
+    size_bytes: 80601
+  - archive_path: metaclaw_core/ado/bounded_campaign/scoring.py
+    path: python/metaclaw_core/ado/bounded_campaign/scoring.py
+    role: python_module
+    size_bytes: 14841
+  - archive_path: metaclaw_core/ado/bounded_campaign/selection.py
+    path: python/metaclaw_core/ado/bounded_campaign/selection.py
+    role: python_module
+    size_bytes: 7526
+  - archive_path: metaclaw_core/ado/bounded_campaign/spec.py
+    path: python/metaclaw_core/ado/bounded_campaign/spec.py
+    role: python_module
+    size_bytes: 22778
+  - archive_path: metaclaw_core/ado/bounded_campaign/state.py
+    path: python/metaclaw_core/ado/bounded_campaign/state.py
+    role: python_module
+    size_bytes: 23378
+  - archive_path: metaclaw_core/ado/bounded_campaign/synthetic.py
+    path: python/metaclaw_core/ado/bounded_campaign/synthetic.py
+    role: python_module
+    size_bytes: 13834
+  - archive_path: metaclaw_core/ado/bounded_campaign/templates/agents_timestamp_instruction.md
+    path: python/metaclaw_core/ado/bounded_campaign/templates/agents_timestamp_instruction.md
+    role: package_data
+    size_bytes: 3953
+  - archive_path: metaclaw_core/ado/campaign.py
+    path: python/metaclaw_core/ado/campaign.py
+    role: python_module
+    size_bytes: 50681
+  - archive_path: metaclaw_core/ado/catalog.py
+    path: python/metaclaw_core/ado/catalog.py
+    role: python_module
+    size_bytes: 9441
+  - archive_path: metaclaw_core/ado/contracts.py
+    path: python/metaclaw_core/ado/contracts.py
+    role: python_module
+    size_bytes: 22897
+  - archive_path: metaclaw_core/ado/controller.py
+    path: python/metaclaw_core/ado/controller.py
+    role: python_module
+    size_bytes: 52852
+  - archive_path: metaclaw_core/ado/defaults.py
+    path: python/metaclaw_core/ado/defaults.py
+    role: python_module
+    size_bytes: 6471
+  - archive_path: metaclaw_core/ado/feedback.py
+    path: python/metaclaw_core/ado/feedback.py
+    role: python_module
+    size_bytes: 17660
+  - archive_path: metaclaw_core/ado/genetics.py
+    path: python/metaclaw_core/ado/genetics.py
+    role: python_module
+    size_bytes: 19497
+  - archive_path: metaclaw_core/ado/geometry.py
+    path: python/metaclaw_core/ado/geometry.py
+    role: python_module
+    size_bytes: 28887
+  - archive_path: metaclaw_core/ado/lattice_search.py
+    path: python/metaclaw_core/ado/lattice_search.py
+    role: python_module
+    size_bytes: 15495
+  - archive_path: metaclaw_core/ado/local_model.py
+    path: python/metaclaw_core/ado/local_model.py
+    role: python_module
+    size_bytes: 37761
+  - archive_path: metaclaw_core/ado/metrics.py
+    path: python/metaclaw_core/ado/metrics.py
+    role: python_module
+    size_bytes: 9551
+  - archive_path: metaclaw_core/ado/ollama.py
+    path: python/metaclaw_core/ado/ollama.py
+    role: python_module
+    size_bytes: 41220
+  - archive_path: metaclaw_core/ado/persistence.py
+    path: python/metaclaw_core/ado/persistence.py
+    role: python_module
+    size_bytes: 12665
+  - archive_path: metaclaw_core/ado/policy.py
+    path: python/metaclaw_core/ado/policy.py
+    role: python_module
+    size_bytes: 11226
+  - archive_path: metaclaw_core/ado/remote.py
+    path: python/metaclaw_core/ado/remote.py
+    role: python_module
+    size_bytes: 20270
+  - archive_path: metaclaw_core/ado/service.py
+    path: python/metaclaw_core/ado/service.py
+    role: python_module
+    size_bytes: 21708
+  - archive_path: metaclaw_core/aedt_edit/__init__.py
+    path: python/metaclaw_core/aedt_edit/__init__.py
+    role: python_module
+    size_bytes: 890
+  - archive_path: metaclaw_core/aedt_edit/__main__.py
+    path: python/metaclaw_core/aedt_edit/__main__.py
+    role: python_module
+    size_bytes: 48
+  - archive_path: metaclaw_core/aedt_edit/cli.py
+    path: python/metaclaw_core/aedt_edit/cli.py
+    role: python_module
+    size_bytes: 3730
+  - archive_path: metaclaw_core/aedt_edit/document.py
+    path: python/metaclaw_core/aedt_edit/document.py
+    role: python_module
+    size_bytes: 8311
+  - archive_path: metaclaw_core/aedt_edit/json_io.py
+    path: python/metaclaw_core/aedt_edit/json_io.py
+    role: python_module
+    size_bytes: 299
+  - archive_path: metaclaw_core/aedt_edit/legacy_v1_identity.py
+    path: python/metaclaw_core/aedt_edit/legacy_v1_identity.py
+    role: python_module
+    size_bytes: 1213
+  - archive_path: metaclaw_core/aedt_edit/modal_sources.py
+    path: python/metaclaw_core/aedt_edit/modal_sources.py
+    role: python_module
+    size_bytes: 17924
+  - archive_path: metaclaw_core/aedt_edit/model.py
+    path: python/metaclaw_core/aedt_edit/model.py
+    role: python_module
+    size_bytes: 12273
+  - archive_path: metaclaw_core/aedt_edit/operations.py
+    path: python/metaclaw_core/aedt_edit/operations.py
+    role: python_module
+    size_bytes: 1801
+  - archive_path: metaclaw_core/aedt_edit/profiles/__init__.py
+    path: python/metaclaw_core/aedt_edit/profiles/__init__.py
+    role: python_module
+    size_bytes: 224
+  - archive_path: metaclaw_core/aedt_edit/profiles/polar_srr_flowform.py
+    path: python/metaclaw_core/aedt_edit/profiles/polar_srr_flowform.py
+    role: python_module
+    size_bytes: 55061
+  - archive_path: metaclaw_core/aedt_edit/recipes.py
+    path: python/metaclaw_core/aedt_edit/recipes.py
+    role: python_module
+    size_bytes: 10435
+  - archive_path: metaclaw_core/aedt_edit/request_io.py
+    path: python/metaclaw_core/aedt_edit/request_io.py
+    role: python_module
+    size_bytes: 1698
+  - archive_path: metaclaw_core/aedt_edit/selected_boxes.py
+    path: python/metaclaw_core/aedt_edit/selected_boxes.py
+    role: python_module
+    size_bytes: 25326
+  - archive_path: metaclaw_core/aedt_edit/service.py
+    path: python/metaclaw_core/aedt_edit/service.py
+    role: python_module
+    size_bytes: 5733
+  - archive_path: metaclaw_core/aedt_edit/solver_lanes.py
+    path: python/metaclaw_core/aedt_edit/solver_lanes.py
+    role: python_module
+    size_bytes: 2357
+  - archive_path: metaclaw_core/aedt_edit/static_inventory.py
+    path: python/metaclaw_core/aedt_edit/static_inventory.py
+    role: python_module
+    size_bytes: 27551
+  - archive_path: metaclaw_core/aedt_edit/transaction.py
+    path: python/metaclaw_core/aedt_edit/transaction.py
+    role: python_module
+    size_bytes: 8151
+  - archive_path: metaclaw_core/antenna_coupon_contract.py
+    path: python/metaclaw_core/antenna_coupon_contract.py
+    role: python_module
+    size_bytes: 6376
+  - archive_path: metaclaw_core/antenna_experiment.py
+    path: python/metaclaw_core/antenna_experiment.py
+    role: python_module
+    size_bytes: 112966
+  - archive_path: metaclaw_core/antenna_iteration_channel.py
+    path: python/metaclaw_core/antenna_iteration_channel.py
+    role: python_module
+    size_bytes: 6749
+  - archive_path: metaclaw_core/antenna_network_report.py
+    path: python/metaclaw_core/antenna_network_report.py
+    role: python_module
+    size_bytes: 7533
+  - archive_path: metaclaw_core/antenna_power_response.py
+    path: python/metaclaw_core/antenna_power_response.py
+    role: python_module
+    size_bytes: 5960
+  - archive_path: metaclaw_core/antenna_scene.py
+    path: python/metaclaw_core/antenna_scene.py
+    role: python_module
+    size_bytes: 22035
+  - archive_path: metaclaw_core/antenna_transforms.py
+    path: python/metaclaw_core/antenna_transforms.py
+    role: python_module
+    size_bytes: 7641
+  - archive_path: metaclaw_core/canonical_hex.py
+    path: python/metaclaw_core/canonical_hex.py
+    role: python_module
+    size_bytes: 20455
+  - archive_path: metaclaw_core/canonical_patch.py
+    path: python/metaclaw_core/canonical_patch.py
+    role: python_module
+    size_bytes: 18771
+  - archive_path: metaclaw_core/canonical_yaml.py
+    path: python/metaclaw_core/canonical_yaml.py
+    role: python_module
+    size_bytes: 5482
+  - archive_path: metaclaw_core/closed_form/__init__.py
+    path: python/metaclaw_core/closed_form/__init__.py
+    role: python_module
+    size_bytes: 254
+  - archive_path: metaclaw_core/closed_form/__main__.py
+    path: python/metaclaw_core/closed_form/__main__.py
+    role: python_module
+    size_bytes: 2899
+  - archive_path: metaclaw_core/closed_form/api.py
+    path: python/metaclaw_core/closed_form/api.py
+    role: python_module
+    size_bytes: 21841
+  - archive_path: metaclaw_core/closed_form/http.py
+    path: python/metaclaw_core/closed_form/http.py
+    role: python_module
+    size_bytes: 6098
+  - archive_path: metaclaw_core/external_json.py
+    path: python/metaclaw_core/external_json.py
+    role: python_module
+    size_bytes: 2523
+  - archive_path: metaclaw_core/file_lock.py
+    path: python/metaclaw_core/file_lock.py
+    role: python_module
+    size_bytes: 1810
+  - archive_path: metaclaw_core/finite_window_contract.py
+    path: python/metaclaw_core/finite_window_contract.py
+    role: python_module
+    size_bytes: 4721
+  - archive_path: metaclaw_core/flexible_antenna_contract.py
+    path: python/metaclaw_core/flexible_antenna_contract.py
+    role: python_module
+    size_bytes: 38376
+  - archive_path: metaclaw_core/flexible_antenna_far_field.py
+    path: python/metaclaw_core/flexible_antenna_far_field.py
+    role: python_module
+    size_bytes: 8536
+  - archive_path: metaclaw_core/flexible_antenna_file.py
+    path: python/metaclaw_core/flexible_antenna_file.py
+    role: python_module
+    size_bytes: 9007
+  - archive_path: metaclaw_core/flexible_antenna_policy.py
+    path: python/metaclaw_core/flexible_antenna_policy.py
+    role: python_module
+    size_bytes: 3738
+  - archive_path: metaclaw_core/flexible_antenna_sweep.py
+    path: python/metaclaw_core/flexible_antenna_sweep.py
+    role: python_module
+    size_bytes: 11689
+  - archive_path: metaclaw_core/geometry/__init__.py
+    path: python/metaclaw_core/geometry/__init__.py
+    role: python_module
+    size_bytes: 1276
+  - archive_path: metaclaw_core/geometry/assistant_tools.py
+    path: python/metaclaw_core/geometry/assistant_tools.py
+    role: python_module
+    size_bytes: 54445
+  - archive_path: metaclaw_core/geometry/assistant_worker.py
+    path: python/metaclaw_core/geometry/assistant_worker.py
+    role: python_module
+    size_bytes: 16538
+  - archive_path: metaclaw_core/geometry/drafts.py
+    path: python/metaclaw_core/geometry/drafts.py
+    role: python_module
+    size_bytes: 15849
+  - archive_path: metaclaw_core/geometry/harp_scene.py
+    path: python/metaclaw_core/geometry/harp_scene.py
+    role: python_module
+    size_bytes: 9570
+  - archive_path: metaclaw_core/geometry/kernel.py
+    path: python/metaclaw_core/geometry/kernel.py
+    role: python_module
+    size_bytes: 10841
+  - archive_path: metaclaw_core/geometry/mesh_export.py
+    path: python/metaclaw_core/geometry/mesh_export.py
+    role: python_module
+    size_bytes: 10560
+  - archive_path: metaclaw_core/geometry/model.py
+    path: python/metaclaw_core/geometry/model.py
+    role: python_module
+    size_bytes: 18575
+  - archive_path: metaclaw_core/geometry/radome.py
+    path: python/metaclaw_core/geometry/radome.py
+    role: python_module
+    size_bytes: 48325
+  - archive_path: metaclaw_core/geometry/scene_lowering.py
+    path: python/metaclaw_core/geometry/scene_lowering.py
+    role: python_module
+    size_bytes: 10846
+  - archive_path: metaclaw_core/geometry/service.py
+    path: python/metaclaw_core/geometry/service.py
+    role: python_module
+    size_bytes: 7199
+  - archive_path: metaclaw_core/geometry/step.py
+    path: python/metaclaw_core/geometry/step.py
+    role: python_module
+    size_bytes: 7296
+  - archive_path: metaclaw_core/geometry/voxel.py
+    path: python/metaclaw_core/geometry/voxel.py
+    role: python_module
+    size_bytes: 18634
+  - archive_path: metaclaw_core/geometry/worker.py
+    path: python/metaclaw_core/geometry/worker.py
+    role: python_module
+    size_bytes: 3885
+  - archive_path: metaclaw_core/harp_contract.py
+    path: python/metaclaw_core/harp_contract.py
+    role: python_module
+    size_bytes: 10904
+  - archive_path: metaclaw_core/hemisphere_contract.py
+    path: python/metaclaw_core/hemisphere_contract.py
+    role: python_module
+    size_bytes: 9095
+  - archive_path: metaclaw_core/ironpython_yaml.py
+    path: python/metaclaw_core/ironpython_yaml.py
+    role: python_module
+    size_bytes: 4115
+  - archive_path: metaclaw_core/lens_contract.py
+    path: python/metaclaw_core/lens_contract.py
+    role: python_module
+    size_bytes: 62369
+  - archive_path: metaclaw_core/llm_response.py
+    path: python/metaclaw_core/llm_response.py
+    role: python_module
+    size_bytes: 8014
+  - archive_path: metaclaw_core/loopback_forward.py
+    path: python/metaclaw_core/loopback_forward.py
+    role: python_module
+    size_bytes: 3365
+  - archive_path: metaclaw_core/materials/__init__.py
+    path: python/metaclaw_core/materials/__init__.py
+    role: python_module
+    size_bytes: 9702
+  - archive_path: metaclaw_core/materials/catalogue.json
+    path: python/metaclaw_core/materials/catalogue.json
+    role: package_data
+    size_bytes: 9553
+  - archive_path: metaclaw_core/materials/typescript_module.py
+    path: python/metaclaw_core/materials/typescript_module.py
+    role: python_module
+    size_bytes: 7374
+  - archive_path: metaclaw_core/native_ports_only.py
+    path: python/metaclaw_core/native_ports_only.py
+    role: python_module
+    size_bytes: 1518
+  - archive_path: metaclaw_core/orthogonal_geometry.py
+    path: python/metaclaw_core/orthogonal_geometry.py
+    role: python_module
+    size_bytes: 1119
+  - archive_path: metaclaw_core/owned_process.py
+    path: python/metaclaw_core/owned_process.py
+    role: python_module
+    size_bytes: 37822
+  - archive_path: metaclaw_core/owned_scratch.py
+    path: python/metaclaw_core/owned_scratch.py
+    role: python_module
+    size_bytes: 8123
+  - archive_path: metaclaw_core/owned_storage.py
+    path: python/metaclaw_core/owned_storage.py
+    role: python_module
+    size_bytes: 48846
+  - archive_path: metaclaw_core/owned_storage_directory.py
+    path: python/metaclaw_core/owned_storage_directory.py
+    role: python_module
+    size_bytes: 26531
+  - archive_path: metaclaw_core/patch_eng_v2_contract.py
+    path: python/metaclaw_core/patch_eng_v2_contract.py
+    role: python_module
+    size_bytes: 14853
+  - archive_path: metaclaw_core/powershell_yaml.py
+    path: python/metaclaw_core/powershell_yaml.py
+    role: python_module
+    size_bytes: 4195
+  - archive_path: metaclaw_core/py.typed
+    path: python/metaclaw_core/py.typed
+    role: package_data
+    size_bytes: 1
+  - archive_path: metaclaw_core/radome_contract.py
+    path: python/metaclaw_core/radome_contract.py
+    role: python_module
+    size_bytes: 7605
+  - archive_path: null
+    path: python/metaclaw_core/README.md
+    role: distribution_readme
+    size_bytes: 59734
+  - archive_path: metaclaw_core/research_catalog.py
+    path: python/metaclaw_core/research_catalog.py
+    role: python_module
+    size_bytes: 29118
+  - archive_path: metaclaw_core/rf_transmission_lines.py
+    path: python/metaclaw_core/rf_transmission_lines.py
+    role: python_module
+    size_bytes: 7464
+  - archive_path: metaclaw_core/rfdesign/__init__.py
+    path: python/metaclaw_core/rfdesign/__init__.py
+    role: python_module
+    size_bytes: 743
+  - archive_path: metaclaw_core/rfdesign/__main__.py
+    path: python/metaclaw_core/rfdesign/__main__.py
+    role: python_module
+    size_bytes: 10329
+  - archive_path: metaclaw_core/rfdesign/archive.py
+    path: python/metaclaw_core/rfdesign/archive.py
+    role: python_module
+    size_bytes: 10984
+  - archive_path: metaclaw_core/rfdesign/beam.py
+    path: python/metaclaw_core/rfdesign/beam.py
+    role: python_module
+    size_bytes: 16294
+  - archive_path: metaclaw_core/rfdesign/budget.py
+    path: python/metaclaw_core/rfdesign/budget.py
+    role: python_module
+    size_bytes: 20830
+  - archive_path: metaclaw_core/rfdesign/bundle_transport.py
+    path: python/metaclaw_core/rfdesign/bundle_transport.py
+    role: python_module
+    size_bytes: 6004
+  - archive_path: metaclaw_core/rfdesign/circuit_diagnostic.py
+    path: python/metaclaw_core/rfdesign/circuit_diagnostic.py
+    role: python_module
+    size_bytes: 98925
+  - archive_path: metaclaw_core/rfdesign/circuit_source.py
+    path: python/metaclaw_core/rfdesign/circuit_source.py
+    role: python_module
+    size_bytes: 6905
+  - archive_path: metaclaw_core/rfdesign/claims.py
+    path: python/metaclaw_core/rfdesign/claims.py
+    role: python_module
+    size_bytes: 15885
+  - archive_path: metaclaw_core/rfdesign/compiler.py
+    path: python/metaclaw_core/rfdesign/compiler.py
+    role: python_module
+    size_bytes: 5249
+  - archive_path: metaclaw_core/rfdesign/component_models.py
+    path: python/metaclaw_core/rfdesign/component_models.py
+    role: python_module
+    size_bytes: 11571
+  - archive_path: metaclaw_core/rfdesign/controller_layout.py
+    path: python/metaclaw_core/rfdesign/controller_layout.py
+    role: python_module
+    size_bytes: 11449
+  - archive_path: metaclaw_core/rfdesign/conventions.py
+    path: python/metaclaw_core/rfdesign/conventions.py
+    role: python_module
+    size_bytes: 5182
+  - archive_path: metaclaw_core/rfdesign/dataset_metrics.py
+    path: python/metaclaw_core/rfdesign/dataset_metrics.py
+    role: python_module
+    size_bytes: 18190
+  - archive_path: metaclaw_core/rfdesign/delivery.py
+    path: python/metaclaw_core/rfdesign/delivery.py
+    role: python_module
+    size_bytes: 14914
+  - archive_path: metaclaw_core/rfdesign/design.py
+    path: python/metaclaw_core/rfdesign/design.py
+    role: python_module
+    size_bytes: 20534
+  - archive_path: metaclaw_core/rfdesign/diagnostics.py
+    path: python/metaclaw_core/rfdesign/diagnostics.py
+    role: python_module
+    size_bytes: 6046
+  - archive_path: metaclaw_core/rfdesign/expressions.py
+    path: python/metaclaw_core/rfdesign/expressions.py
+    role: python_module
+    size_bytes: 5196
+  - archive_path: metaclaw_core/rfdesign/extraction_evidence.py
+    path: python/metaclaw_core/rfdesign/extraction_evidence.py
+    role: python_module
+    size_bytes: 13546
+  - archive_path: metaclaw_core/rfdesign/extraction_modes.py
+    path: python/metaclaw_core/rfdesign/extraction_modes.py
+    role: python_module
+    size_bytes: 3937
+  - archive_path: metaclaw_core/rfdesign/extraction_observations.py
+    path: python/metaclaw_core/rfdesign/extraction_observations.py
+    role: python_module
+    size_bytes: 16430
+  - archive_path: metaclaw_core/rfdesign/native_ticket.py
+    path: python/metaclaw_core/rfdesign/native_ticket.py
+    role: python_module
+    size_bytes: 5486
+  - archive_path: metaclaw_core/rfdesign/physical.py
+    path: python/metaclaw_core/rfdesign/physical.py
+    role: python_module
+    size_bytes: 61359
+  - archive_path: metaclaw_core/rfdesign/process_evidence.py
+    path: python/metaclaw_core/rfdesign/process_evidence.py
+    role: python_module
+    size_bytes: 74338
+  - archive_path: metaclaw_core/rfdesign/process_geometry.py
+    path: python/metaclaw_core/rfdesign/process_geometry.py
+    role: python_module
+    size_bytes: 26525
+  - archive_path: metaclaw_core/rfdesign/project.py
+    path: python/metaclaw_core/rfdesign/project.py
+    role: python_module
+    size_bytes: 48689
+  - archive_path: metaclaw_core/rfdesign/records.py
+    path: python/metaclaw_core/rfdesign/records.py
+    role: python_module
+    size_bytes: 5405
+  - archive_path: metaclaw_core/rfdesign/reprocess.py
+    path: python/metaclaw_core/rfdesign/reprocess.py
+    role: python_module
+    size_bytes: 14032
+  - archive_path: metaclaw_core/rfdesign/system.py
+    path: python/metaclaw_core/rfdesign/system.py
+    role: python_module
+    size_bytes: 29650
+  - archive_path: metaclaw_core/rfdesign/technology.py
+    path: python/metaclaw_core/rfdesign/technology.py
+    role: python_module
+    size_bytes: 19519
+  - archive_path: metaclaw_core/rfdesign/units.py
+    path: python/metaclaw_core/rfdesign/units.py
+    role: python_module
+    size_bytes: 20529
+  - archive_path: metaclaw_core/rfdesign/waves.py
+    path: python/metaclaw_core/rfdesign/waves.py
+    role: python_module
+    size_bytes: 6309
+  - archive_path: metaclaw_core/rfdesign/whitebox.py
+    path: python/metaclaw_core/rfdesign/whitebox.py
+    role: python_module
+    size_bytes: 30831
+  - archive_path: metaclaw_core/rfdesign/whitebox_adoption.py
+    path: python/metaclaw_core/rfdesign/whitebox_adoption.py
+    role: python_module
+    size_bytes: 5301
+  - archive_path: metaclaw_core/rfic_amplifier_contract.py
+    path: python/metaclaw_core/rfic_amplifier_contract.py
+    role: python_module
+    size_bytes: 8520
+  - archive_path: metaclaw_core/rfic_circuit_t1_contract.py
+    path: python/metaclaw_core/rfic_circuit_t1_contract.py
+    role: python_module
+    size_bytes: 52551
+  - archive_path: metaclaw_core/rfic_control/__init__.py
+    path: python/metaclaw_core/rfic_control/__init__.py
+    role: python_module
+    size_bytes: 451
+  - archive_path: metaclaw_core/rfic_control/__main__.py
+    path: python/metaclaw_core/rfic_control/__main__.py
+    role: python_module
+    size_bytes: 4003
+  - archive_path: metaclaw_core/rfic_control/formal/ControlMapping.lean
+    path: python/metaclaw_core/rfic_control/formal/ControlMapping.lean
+    role: package_data
+    size_bytes: 1514
+  - archive_path: metaclaw_core/rfic_control/formal_bridge.py
+    path: python/metaclaw_core/rfic_control/formal_bridge.py
+    role: python_module
+    size_bytes: 15184
+  - archive_path: metaclaw_core/rfic_control/host.py
+    path: python/metaclaw_core/rfic_control/host.py
+    role: python_module
+    size_bytes: 5336
+  - archive_path: metaclaw_core/rfic_control/library.py
+    path: python/metaclaw_core/rfic_control/library.py
+    role: python_module
+    size_bytes: 2565
+  - archive_path: metaclaw_core/rfic_control/physical.py
+    path: python/metaclaw_core/rfic_control/physical.py
+    role: python_module
+    size_bytes: 14507
+  - archive_path: metaclaw_core/rfic_control/protocol.py
+    path: python/metaclaw_core/rfic_control/protocol.py
+    role: python_module
+    size_bytes: 1246
+  - archive_path: metaclaw_core/rfic_control/register_spec.py
+    path: python/metaclaw_core/rfic_control/register_spec.py
+    role: python_module
+    size_bytes: 13134
+  - archive_path: metaclaw_core/rfic_control/rtl.py
+    path: python/metaclaw_core/rfic_control/rtl.py
+    role: python_module
+    size_bytes: 11002
+  - archive_path: metaclaw_core/rfic_control/target.py
+    path: python/metaclaw_core/rfic_control/target.py
+    role: python_module
+    size_bytes: 6603
+  - archive_path: metaclaw_core/rfic_control/verification.py
+    path: python/metaclaw_core/rfic_control/verification.py
+    role: python_module
+    size_bytes: 25227
+  - archive_path: metaclaw_core/rfic_demo_contract.py
+    path: python/metaclaw_core/rfic_demo_contract.py
+    role: python_module
+    size_bytes: 5356
+  - archive_path: metaclaw_core/rfic_inverse_contract.py
+    path: python/metaclaw_core/rfic_inverse_contract.py
+    role: python_module
+    size_bytes: 9160
+  - archive_path: metaclaw_core/rfic_inverse_report.py
+    path: python/metaclaw_core/rfic_inverse_report.py
+    role: python_module
+    size_bytes: 2454
+  - archive_path: metaclaw_core/ris_phase.py
+    path: python/metaclaw_core/ris_phase.py
+    role: python_module
+    size_bytes: 15071
+  - archive_path: metaclaw_core/scene_coverage.py
+    path: python/metaclaw_core/scene_coverage.py
+    role: python_module
+    size_bytes: 2955
+  - archive_path: metaclaw_core/source_literal.py
+    path: python/metaclaw_core/source_literal.py
+    role: python_module
+    size_bytes: 1036
+  - archive_path: metaclaw_core/stl_inspection/__init__.py
+    path: python/metaclaw_core/stl_inspection/__init__.py
+    role: python_module
+    size_bytes: 14004
+  - archive_path: metaclaw_core/tool_schema.py
+    path: python/metaclaw_core/tool_schema.py
+    role: python_module
+    size_bytes: 10661
+  - archive_path: metaclaw_core/unit_cell/__init__.py
+    path: python/metaclaw_core/unit_cell/__init__.py
+    role: python_module
+    size_bytes: 400
+  - archive_path: metaclaw_core/unit_cell/contracts.py
+    path: python/metaclaw_core/unit_cell/contracts.py
+    role: python_module
+    size_bytes: 35428
+  - archive_path: metaclaw_core/unit_cell/critic.py
+    path: python/metaclaw_core/unit_cell/critic.py
+    role: python_module
+    size_bytes: 25125
+  - archive_path: metaclaw_core/wall_penetration.py
+    path: python/metaclaw_core/wall_penetration.py
+    role: python_module
+    size_bytes: 15094
+  - archive_path: metaclaw_core/whole_device_contract.py
+    path: python/metaclaw_core/whole_device_contract.py
+    role: python_module
+    size_bytes: 3649
+  - archive_path: metaclaw_core/yaml_frame.py
+    path: python/metaclaw_core/yaml_frame.py
+    role: python_module
+    size_bytes: 1481
+  - archive_path: metaclaw_core/yaml_io.py
+    path: python/metaclaw_core/yaml_io.py
+    role: python_module
+    size_bytes: 29230
+  - archive_path: metaclaw_core/yaml_wire.py
+    path: python/metaclaw_core/yaml_wire.py
+    role: python_module
+    size_bytes: 5205
+  - archive_path: null
+    path: python/pyproject.toml
+    role: build_metadata
+    size_bytes: 1227
+schema: metaclaw.package-source-path-manifest/2.0
+schema_document: scripts/package-path-manifest.schema.yaml
+selection:
+  exclude:
+    - metaclaw_core.*.tests
+    - metaclaw_core.*.tests.*
+  include:
+    - metaclaw_core
+    - metaclaw_core.*
+  include_package_data: false
+  package_data:
+    - package: metaclaw_core
+      patterns:
+        - py.typed
+    - package: metaclaw_core.ado.bounded_campaign
+      patterns:
+        - templates/agents_timestamp_instruction.md
+    - package: metaclaw_core.materials
+      patterns:
+        - catalogue.json
+    - package: metaclaw_core.rfic_control
+      patterns:
+        - formal/ControlMapping.lean
+  where:
+    - .
+source_root: python
+wheel_path_count: 172

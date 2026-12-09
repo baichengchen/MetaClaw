@@ -1,0 +1,500 @@
+claim_limits:
+  - A valid audit proves only static coverage of recognized import-path mutation forms in non-test Python source.
+  - A contracted mutation is migration debt or an isolated-runtime boundary, not permission to add new path mutation.
+  - The audit does not execute imports, prove package installability, or validate solver/runtime behavior.
+mutation_digest_sha256: fecffb253b1b77a049ac461a7350e35e5e3c51b3b092fcf6c517639a679b8e3c
+records:
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: metaclaw_hfss/batch/surface_contract.py
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: metaclaw_hfss/campaign/recovery_contract.py
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: metaclaw_hfss/filter_pair/lifecycle_contract.py
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: function
+    path: metaclaw_hfss/filter_pair/staged_bootstrap.py
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: function
+    path: metaclaw_hfss/filter_pair/staged_broker.py
+  - classification: isolated_runtime_bootstrap
+    mutations:
+      - count: 1
+        kind: pythonpath_call
+        operation: pop
+        scope: function
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: function
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: function
+    path: metaclaw_hfss/runtime/bootstrap.py
+  - classification: isolated_runtime_bootstrap
+    mutations:
+      - count: 1
+        kind: pythonpath_call
+        operation: pop
+        scope: function
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: function
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: function
+    path: metaclaw_hfss/runtime/bootstrap_v2.py
+  - classification: isolated_runtime_bootstrap
+    mutations:
+      - count: 1
+        kind: sys_path_assignment
+        operation: assign
+        scope: function
+    path: metaclaw_hfss/runtime/design_host.py
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: pythonpath_call
+        operation: pop
+        scope: function
+    path: metaclaw_solvers/nuhertz/service.py
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: pythonpath_assignment
+        operation: assign
+        scope: function
+    path: metaclaw_solvers/witwin_fdtd/batch_environment.py
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: pythonpath_assignment
+        operation: assign
+        scope: function
+    path: metaclaw_solvers/witwin_fdtd/environment.py
+  - classification: desktop_helper
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: function
+    path: overlay/start_overlay.py
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: pythonpath_assignment
+        operation: assign
+        scope: function
+    path: promptTraining/gemma4/specialists/campaign.py
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: pythonpath_assignment
+        operation: assign
+        scope: function
+    path: promptTraining/gemma4/specialists/rfic_application.py
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: pythonpath_assignment
+        operation: assign
+        scope: function
+    path: promptTraining/gemma4_workspace.py
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: pythonpath_call
+        operation: pop
+        scope: function
+    path: simulation/adapters/hfss_construction/supervisor.py
+  - classification: isolated_runtime_bootstrap
+    mutations:
+      - count: 1
+        kind: pythonpath_assignment
+        operation: assign
+        scope: function
+    path: simulation/antenna_local.py
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: function
+    path: simulation/batch_extract_papers.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/build_aedt.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/export_boxhelix_60ghz_fabrication.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/export_fabrication.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/export_helix_x1c_open_frame_3mf.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/export_metasticker_fabrication.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/helical_monopole_s11_resonator.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/helix_shunt_notch_filter.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/lumped_shunt_rlc_notch_filter.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/matched_helix_s11_resonator.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/microstrip_notch_filter.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/microstrip_ring_notch_filter.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/pla_supported_helix_resonator.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/printable_notch_filter.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/rlc_sheet_notch_hfss.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/sharp_3d_resonators.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/shielded_hairpin_notch.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/side_coupled_3d_resonators.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/capsule_resonator_hfss/spec_gap_hfss_confirm.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/capsule_resonator_hfss/spec_gap_native_driver.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/vertical_open_stub_notch_filter.py
+  - classification: experimental_hfss_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: append
+        scope: module
+    path: simulation/capsule_resonator_hfss/wireless_floating_helix_sensor.py
+  - classification: distillation_research_cli
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/distillation/cli_dataset.py
+  - classification: legacy_launcher
+    mutations:
+      - count: 2
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/eval_efficiency.py
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/export_configurator.py
+  - classification: filter_research_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/filterlib/calibrate_couplings.py
+  - classification: filter_research_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/filterlib/demo_branched_filter.py
+  - classification: filter_research_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/filterlib/demo_calibrated_rerun.py
+  - classification: filter_research_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/filterlib/demo_exotic_three_path.py
+  - classification: filter_research_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/filterlib/demo_hydra_r3d.py
+  - classification: filter_research_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/filterlib/demo_multimode_filter.py
+  - classification: filter_research_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/filterlib/demo_true_branched.py
+  - classification: filter_research_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/filterlib/hfss_validate.py
+  - classification: filter_research_tool
+    mutations:
+      - count: 1
+        kind: pythonpath_call
+        operation: pop
+        scope: function
+    path: simulation/filterlib/hydra_r3d_hfss_bootstrap.py
+  - classification: legacy_launcher
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/launch.py
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: pythonpath_assignment
+        operation: assign
+        scope: function
+    path: simulation/lens_service.py
+  - classification: isolated_runtime_bootstrap
+    mutations:
+      - count: 1
+        kind: pythonpath_assignment
+        operation: assign
+        scope: function
+    path: simulation/modules/harp_integration.py
+  - classification: compatibility_script
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/remcom_xfdtd.py
+  - classification: isolated_runtime_bootstrap
+    mutations:
+      - count: 1
+        kind: pythonpath_assignment
+        operation: assign
+        scope: function
+    path: simulation/rfic_array_service.py
+  - classification: isolated_runtime_bootstrap
+    mutations:
+      - count: 1
+        kind: pythonpath_assignment
+        operation: assign
+        scope: function
+    path: simulation/rfic_service.py
+  - classification: scientific_research_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/scientific_compiler/native_maxwell_external_campaign_kit.py
+  - classification: validation_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/validation/canonical_advertised_capability_conformance.py
+  - classification: validation_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/validation/canonical_solver_conformance.py
+  - classification: validation_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/validation/cross_solver.py
+  - classification: validation_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/validation/design_iteration_app_refresh.py
+  - classification: validation_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/validation/hfss_dynamic_scene_gate.py
+  - classification: validation_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/validation/hfss_generated_runner_matrix.py
+  - classification: validation_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/validation/hfss_generated_runner_smoke.py
+  - classification: validation_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/validation/hfss_manual_review_regression.py
+  - classification: validation_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/validation/hfss_stackup_terminal_smoke.py
+  - classification: validation_tool
+    mutations:
+      - count: 1
+        kind: sys_path_call
+        operation: insert
+        scope: module
+    path: simulation/validation/motion_snapshot_batch.py
+schema: metaclaw.python-import-path-contract/2.0
+

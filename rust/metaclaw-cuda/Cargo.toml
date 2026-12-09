@@ -1,0 +1,38 @@
+[package]
+name = "metaclaw-cuda"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[[bin]]
+name = "metaclaw-floquet-cuda-worker"
+path = "src/bin/metaclaw-floquet-cuda-worker.rs"
+
+[dependencies]
+metaclaw-cuda-driver.workspace = true
+metaclaw-contracts.workspace = true
+libloading.workspace = true
+serde.workspace = true
+metaclaw-harp = { workspace = true, features = ["std"] }
+metaclaw-harp-device.workspace = true
+serde_json.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true
+
+
+[[example]]
+name = "canonical_trajectory64"
+required-features = ["canonical-cuda"]
+
+[features]
+canonical-cuda = ["metaclaw-harp/canonical-cuda"]
+
+[[example]]
+name = "canonical_scaling64"
+required-features = ["canonical-cuda"]

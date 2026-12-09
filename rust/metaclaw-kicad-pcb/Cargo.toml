@@ -1,0 +1,18 @@
+[package]
+name = "metaclaw-kicad-pcb"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "KiCad board model on the lossless tree: stackup, rules, footprints, copper, render geometry, picking, edit commands, connectivity and checks."
+
+[dependencies]
+metaclaw-kicad.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

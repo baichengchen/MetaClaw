@@ -1,0 +1,57 @@
+[package]
+name = "metaclaw-kicad-web"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Browser (WebAssembly) and command-line front of the KiCad document crates."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "metaclaw-kicad"
+path = "src/bin/metaclaw-kicad.rs"
+
+[features]
+# Default none: the tree-level API alone. Each feature compiles one model crate in (WAVE2.md 2.1); the site's
+# build script reads the list to build from `demos/metaRayBan_antenna/site/scripts/kicad-wasm-features.json`.
+default = []
+# Group 2: the file set of a workspace and one session per KiCad project (`KicadFiles`, `KicadProject`).
+project = ["dep:metaclaw-kicad-project"]
+# Group 3: the board of a project session (`KicadProject.board_*`; crate `metaclaw-kicad-pcb`). Needs the session.
+pcb = ["project", "dep:metaclaw-kicad-pcb"]
+# Group 4: the schematic of a project session (`KicadProject.sch_*`; crate `metaclaw-kicad-sch`). Needs the session.
+sch = ["project", "dep:metaclaw-kicad-sch"]
+# Group 6: the Altium project of a file set's project (`KicadFiles.export_altium`; crate `metaclaw-kicad-altium`
+# with its feature `kicad-model`, whose adapter reads the board and schematic models, hence `pcb` and `sch`).
+altium = ["pcb", "sch", "dep:metaclaw-kicad-altium"]
+# The board's closest-match 3D part models (`KicadProject.board_parts3d`, `board_parts3d_update`; crate
+# `metaclaw-kicad-parts3d`, INTERFACE.md "route A": inside this module, not a second one). Needs the board.
+parts3d = ["pcb", "dep:metaclaw-kicad-parts3d"]
+
+[dependencies]
+metaclaw-kicad.workspace = true
+# The Altium writer and its adapter from the KiCad models (feature `altium`): one function,
+# `adapter::export_altium_project`; this crate writes no conversion.
+metaclaw-kicad-altium = { workspace = true, optional = true, features = ["kicad-model"] }
+serde.workspace = true
+serde_json.workspace = true
+# The board model (feature `pcb`): pure Rust, the same in the browser and on the command line.
+metaclaw-kicad-pcb = { workspace = true, optional = true }
+# The schematic model (feature `sch`): pure Rust, the same in the browser and on the command line.
+metaclaw-kicad-sch = { workspace = true, optional = true }
+# The 3D part models (feature `parts3d`): the crate's board reader, scene and incremental update.
+metaclaw-kicad-parts3d = { path = "../metaclaw-kicad-parts3d", optional = true, features = ["pcb"] }
+
+# The project crate in the browser module: library code only (no file I/O).
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+metaclaw-kicad-project = { workspace = true, optional = true }
+wasm-bindgen.workspace = true
+
+# On the command line the same crate with its folder helpers (`std-fs`), for the CLI twins.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+metaclaw-kicad-project = { workspace = true, optional = true, features = ["std-fs"] }
+
+[lints]
+workspace = true

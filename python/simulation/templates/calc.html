@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/static/yaml-data.js" nonce="{{ csp_nonce }}"></script>
+<link rel="stylesheet" href="/static/metahz-theme.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script nonce="{{ csp_nonce }}" src="/static/control-auth.js"></script>
+<title>MetaClaw RF Calculator</title>
+<style nonce="{{ csp_nonce }}">
+:root{--bg:#f5f7f5;--panel:#fff;--accent:#00897b;--accent2:#00695c;--text:#2d2d2d;--dim:#888;--border:#d5ddd5;--chat-bg:#f0f5f0;--success:#2e7d32;--err:#c62828}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.topbar{height:42px;background:linear-gradient(90deg,#00897b,#00695c);display:flex;align-items:center;padding:0 16px;gap:12px}
+.topbar h1{font-size:15px;color:#fff;font-weight:700}
+.topbar a{color:#fff;text-decoration:none;font-size:13px;opacity:0.85;padding:4px 12px;border:1px solid rgba(255,255,255,0.3);border-radius:4px}
+.topbar a:hover{opacity:1;background:rgba(255,255,255,0.1)}
+.topbar .spacer{flex:1}
+.main{display:flex;max-width:1400px;margin:0 auto;padding:16px;gap:16px}
+.left{flex:1;display:flex;flex-direction:column;gap:12px}
+.right{width:380px;min-width:340px;display:flex;flex-direction:column;gap:12px}
+/* Chat panel */
+.chat-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;display:flex;flex-direction:column;height:calc(100vh - 74px - var(--mcnav-height, 0px));overflow:hidden}
+.chat-header{padding:10px 14px;border-bottom:1px solid var(--border);font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.chat-header .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.chat-messages{flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px;background:var(--chat-bg)}
+.msg{padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.5;max-width:95%;word-wrap:break-word}
+.msg.user{background:#e0f2f1;align-self:flex-end}
+.msg.bot{background:#f5f0ea;align-self:flex-start}
+.msg.err{background:#fde8e8;color:var(--err)}
+.msg pre{background:#f0ede8;padding:6px;border-radius:4px;font-size:11px;overflow-x:auto;margin-top:4px;max-height:300px;overflow-y:auto;border:1px solid var(--border);white-space:pre-wrap}
+.chat-input-wrap{padding:10px;border-top:1px solid var(--border);display:flex;gap:6px}
+.chat-input-wrap textarea{flex:1;background:#f0f5f0;border:1px solid var(--border);color:var(--text);padding:10px;border-radius:4px;font-size:13px;resize:none;font-family:inherit;height:70px}
+.chat-input-wrap textarea:focus{outline:none;border-color:var(--accent)}
+.chat-input-wrap button{background:var(--accent);color:#fff;border:none;padding:0 16px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:600}
+/* Calculator cards */
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:12px}
+.calc-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:border-color 0.15s,box-shadow 0.15s}
+.calc-card:hover{border-color:var(--accent);box-shadow:0 2px 8px rgba(0,137,123,0.15)}
+.calc-card h3{font-size:14px;color:var(--accent2);margin-bottom:4px}
+.calc-card p{font-size:12px;color:var(--dim);line-height:1.4}
+.calc-card .example{font-size:11px;color:var(--accent);margin-top:6px;font-style:italic}
+/* Quick examples */
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.quick button{background:#e0f2f1;border:1px solid var(--border);color:var(--text);padding:4px 10px;border-radius:12px;font-size:11px;cursor:pointer}
+.quick button:hover{background:#b2dfdb;border-color:var(--accent)}
+.section-label{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;margin-top:8px}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid #ddd;border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite}
+.gcpw-card{padding:18px;background:white;border:1px solid var(--border);border-radius:8px}
+.gcpw-card h2{font-size:19px;margin-bottom:8px}.gcpw-card p{font-size:13px;line-height:1.6;margin:7px 0}
+.gcpw-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0}
+.gcpw-fields label{display:flex;flex-direction:column;gap:5px;font-size:12px}
+.gcpw-fields input,.gcpw-fields select{padding:9px;border:1px solid var(--border);border-radius:5px;min-width:0;font:inherit}
+.gcpw-fields input:disabled{background:#edf0ef;color:#7a817f}.gcpw-card button{padding:10px 15px;background:var(--accent);color:white;border:0;border-radius:5px;cursor:pointer}
+.gcpw-card svg{width:100%;height:125px}.rf-results{display:grid;grid-template-columns:1fr auto;gap:5px 14px}.rf-results dd{font-weight:600}
+#gcpwResult{margin-top:12px}#gcpwResult pre{white-space:pre-wrap;font-size:11px}details summary{cursor:pointer;margin-top:8px;font-size:12px}
+.rf-picker{display:flex;flex-direction:column;gap:6px;margin-top:15px;font-size:13px}.rf-picker select{padding:10px;border:1px solid var(--border);border-radius:5px;font:inherit;max-width:100%}
+#rfFields fieldset{grid-column:1/-1;min-width:0;border:1px solid var(--border);border-radius:5px;padding:10px}#rfFields legend{padding:0 6px;font-size:13px}#rfFields small{color:var(--dim);font-size:11px;line-height:1.5}.rf-array-row{display:flex;align-items:start;gap:8px;margin-bottom:8px}.rf-array-row>fieldset,.rf-array-row>label{flex:1;min-width:0}.rf-array-row>button{margin-top:10px}.calc-grid button{text-align:left;font:inherit}.rf-chat-status{padding:10px 14px;font-size:12px;line-height:1.5;border-bottom:1px solid var(--border)}#rfChatClear{margin-left:auto;background:transparent;border:1px solid var(--border);border-radius:4px;padding:4px 8px;cursor:pointer}#rfFixedResult{margin-top:12px}#rfFixedResult pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}button:disabled{opacity:.55;cursor:default}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+  .topbar{height:auto;min-height:42px;flex-wrap:wrap;padding:8px 10px;gap:6px}
+  .topbar h1{flex:1 0 100%}
+  .topbar .spacer{display:none}
+  .main{width:100%;max-width:none;flex-direction:column;padding:12px}
+  .left,.right{width:100%;min-width:0}
+  .chat-input-wrap textarea{min-width:0}
+}
+</style>
+<link rel="stylesheet" href="/static/metahz-runtime-theme.css">
+</head>
+<body class="mh-runtime mh-page-calc">
+<link rel="stylesheet" href="../static/metaclaw-nav.css">
+<div id="mcnav-root"></div>
+<script nonce="{{ csp_nonce }}" src="../static/metaclaw-nav.js"></script>
+
+<div class="topbar">
+  <h1>MetaClaw RF Calculator</h1>
+  <div class="spacer"></div>
+</div>
+
+<div class="main">
+  <div class="left">
+    <section class="gcpw-card" aria-labelledby="gcpwHeading">
+      <h2 id="gcpwHeading">Grounded coplanar waveguide</h2>
+      <p>Calculate impedance from your stackup, or solve for trace width or gap at a target impedance. Both side grounds and the continuous bottom ground are part of this model.</p>
+      <svg viewBox="0 0 640 125" role="img" aria-label="Cross section: central trace between two equal gaps, dielectric height h, and a continuous bottom ground">
+        <rect x="20" y="49" width="600" height="48" fill="#dcebe3"/><rect x="20" y="97" width="600" height="8" fill="#a56639"/>
+        <path d="M20 45H230M285 45H355M410 45H620" stroke="#a56639" stroke-width="8"/>
+        <g fill="currentColor" font-size="13" text-anchor="middle"><text x="120" y="26">Side ground</text><text x="258" y="35">Gap</text><text x="320" y="23">Trace width</text><text x="382" y="35">Gap</text><text x="520" y="26">Side ground</text><text x="320" y="78">Dielectric εr · height h</text><text x="320" y="121">Continuous bottom ground</text></g>
+      </svg>
+      <form id="gcpwForm">
+        <div class="gcpw-fields">
+          <label>Calculation<select name="mode"><option value="analyze">Impedance from dimensions</option><option value="width">Trace width for target impedance</option><option value="gap">Gap for target impedance</option></select></label>
+          <label>Dimension units<select name="unit"><option value="mm">mm</option><option value="mil">mil (0.0254 mm)</option></select></label>
+          <label>Trace width<input name="width" type="number" step="any" min="0.000001" value="1.5" required></label>
+          <label>Gap on each side<input name="gap" type="number" step="any" min="0.000001" value="0.3" required></label>
+          <label>Dielectric height<input name="height" type="number" step="any" min="0.000001" value="1.6" required></label>
+          <label>Relative permittivity εr<input name="er" type="number" step="any" min="1" max="1000" value="4.4" required></label>
+          <label>Target impedance (Ω)<input name="target" type="number" step="any" min="0.001" value="50" required></label>
+        </div>
+        <button type="submit">Calculate waveguide</button>
+      </form>
+      <div id="gcpwResult" aria-live="polite"></div>
+      <p>Quasi-static, zero-thickness conductor approximation. It does not calculate loss, via effects, or frequency dispersion. <a href="https://chemandy.com/calculators/coplanar-waveguide-with-ground-calculator.htm" target="_blank" rel="noreferrer">Equation source: Chemandy / Wadell</a>.</p>
+    </section>
+    <section class="gcpw-card" id="rfFixedPanel" aria-labelledby="rfFixedTitle">
+      <h2 id="rfFixedTitle">RF calculators with fixed inputs</h2>
+      <p>Choose a calculator, enter your quantities, and calculate directly. These forms work without a language model.</p>
+      <p id="rfCatalogueStatus" role="status">Loading calculators…</p>
+      <button id="rfCatalogueRefresh" type="button">Refresh calculators and model</button>
+      <label class="rf-picker">Calculator<select id="rfCalculatorSelect" disabled aria-label="Calculator"></select></label>
+      <p id="rfFixedDescription"></p>
+      <button id="rfLoadExample" type="button">Load example inputs</button>
+      <form id="rfFixedForm">
+        <div id="rfFields" class="gcpw-fields"></div>
+        <button id="rfFixedSubmit" type="submit" disabled>Calculate</button>
+      </form>
+      <div id="rfFixedResult" aria-live="polite"></div>
+    </section>
+    <div class="section-label">Chat examples · requires a model</div>
+    <div class="quick" id="quickExamples">
+      <button data-q="microstrip impedance for 1.2mm trace on 1.6mm FR4 at 2.4 GHz">Microstrip Z0</button>
+      <button data-q="50 ohm microstrip width on Rogers RO4003C">50Ω Width</button>
+      <button data-q="match 30+j15 ohm to 50 ohm at 2.4 GHz">Match 30+j15</button>
+      <button data-q="link budget 20 dBm TX, 6 dBi antennas, 100m at 5.8 GHz">Link Budget</button>
+      <button data-q="noise figure cascade LNA 15dB/1.2dB, mixer -6dB/8dB, IF amp 20dB/3dB">NF Cascade</button>
+      <button data-q="5th order butterworth lowpass at 2.4 GHz">Filter 5th LP</button>
+      <button data-q="3rd order chebyshev bandpass at 5.8 GHz 0.5dB ripple">Cheby BPF</button>
+      <button data-q="free space path loss 60 GHz 10m">FSPL 60 GHz</button>
+      <button data-q="wavelength at 77 GHz">λ @ 77 GHz</button>
+      <button data-q="skin depth copper at 10 GHz">Skin Depth</button>
+      <button data-q="VSWR 2.0">VSWR→RL</button>
+      <button data-q="20 dBm to watts">dBm→W</button>
+      <button data-q="thermal noise floor 10 MHz bandwidth NF=5dB">Noise Floor</button>
+      <button data-q="radar range 1kW, 30dBi, 10 GHz, 1 m² RCS">Radar Range</button>
+      <button data-q="beam pattern 16 elements steer 0 deg">Beam Pattern</button>
+      <button data-q="ris phase profile 8x8 steer 30 deg">RIS Phase</button>
+      <button data-q="shannon capacity bandwidth 20 MHz snr=20">Shannon C</button>
+      <button data-q="doppler 77 GHz 30 m/s">Doppler</button>
+      <button data-q="indoor path loss 60 GHz 10m office">Indoor PL</button>
+      <button data-q="two-ray path loss 2.4 GHz 100m">Two-Ray</button>
+      <button data-q="sensitivity 1e6 Hz NF=5 snr=10">Sensitivity</button>
+      <button data-q="fmcw range resolution 4 GHz">FMCW Range</button>
+      <button data-q="fmcw velocity resolution 77 GHz 100 us 128 chirps">FMCW Vel</button>
+    </div>
+
+    <div class="section-label">Available Calculators</div>
+    <div class="calc-grid" id="calcGrid" aria-label="Choose a fixed input calculator"></div>
+
+    <!-- Touchstone card -->
+    <div id="touchstoneCard" style="display:block;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:8px">
+      <h3 style="font-size:14px;color:var(--accent2);margin-bottom:8px">Touchstone (.s1p / .s2p) Parser</h3>
+      <textarea id="tsContent" placeholder="Paste Touchstone data here...
+Example .s1p:
+! Port 1 S-parameters
+# GHz S MA R 50
+1.0  0.8  -45.0
+2.0  0.6  -90.0
+3.0  0.4  -135.0" style="width:100%;height:150px;font-family:monospace;font-size:12px;padding:8px;border:1px solid var(--border);border-radius:4px;background:#f9f9f9;color:var(--text)"></textarea>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <input id="tsFilename" placeholder="filename.s1p" value="test.s1p" style="flex:1;padding:6px;border:1px solid var(--border);border-radius:4px;font-size:12px">
+        <button id="parseTs" style="background:var(--accent);color:#fff;border:none;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:13px">Parse</button>
+      </div>
+      <div id="tsResult" style="margin-top:8px;font-size:12px"></div>
+    </div>
+
+    <!-- Beam pattern visualization -->
+    <div id="beamViz" style="display:none;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:8px">
+      <h3 style="font-size:14px;color:var(--accent2);margin-bottom:6px">Beam Pattern</h3>
+      <svg id="beamSvg" width="100%" height="220" style="display:block"></svg>
+    </div>
+
+    <!-- RIS phase heatmap -->
+    <div id="risViz" style="display:none;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:8px">
+      <h3 style="font-size:14px;color:var(--accent2);margin-bottom:6px">RIS Phase Profile (degrees)</h3>
+      <div id="risHeatmap" style="overflow:auto;max-height:280px"></div>
+      <div style="margin-top:6px;font-size:11px;display:flex;align-items:center;gap:4px">
+        <span>-180°</span>
+        <div id="risColorScale" style="flex:1;height:10px;background:linear-gradient(to right,#1565c0,#26c6da,#66bb6a,#ffa726,#e53935)"></div>
+        <span>+180°</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="chat-card">
+      <div class="chat-header"><div class="dot"></div> Optional calculator chat <button type="button" id="rfChatClear">Clear</button></div>
+      <p id="rfChatStatus" class="rf-chat-status" role="status">Chat needs a local model or connected LM service. You can still use fixed input forms.</p>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot">Use a configured language model to translate your request into calculator inputs. Include quantities and units. Examples:<br>
+        <em>"microstrip impedance 1.2mm on FR4"</em><br>
+        <em>"match 30+j15 to 50 ohm at 2.4 GHz"</em><br>
+        <em>"link budget 20 dBm, 6 dBi, 100m, 5.8 GHz"</em></div>
+      </div>
+      <div class="chat-input-wrap">
+        <textarea id="chatInput" placeholder="Type an RF calculation..."></textarea>
+        <button id="sendBtn">Send</button>
+      </div>
+      <div style="padding:0 10px 6px;font-size:11px;color:var(--dim)">Enter to send · Shift+Enter for a new line</div>
+    </div>
+  </div>
+</div>
+
+<script nonce="{{ csp_nonce }}" src="/static/rf-calculator.js"></script>
+<script nonce="{{ csp_nonce }}" src="/static/rf-calculator-forms.js"></script>
+<script nonce="{{ csp_nonce }}">
+(function() {
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function textElement(tagName, text) {
+  const element = document.createElement(tagName);
+  element.textContent = String(text ?? '');
+  return element;
+}
+
+function svgElement(tagName, attributes = {}, text = null) {
+  const element = document.createElementNS(SVG_NS, tagName);
+  Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, String(value)));
+  if (text !== null) element.textContent = String(text);
+  return element;
+}
+
+function showError(container, message) {
+  const error = textElement('span', message);
+  error.style.color = 'var(--err)';
+  container.replaceChildren(error);
+}
+
+function renderBeamPattern(r) {
+  const div = document.getElementById('beamViz');
+  const svg = document.getElementById('beamSvg');
+  div.style.display = 'block';
+  div.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+  const angles = r.angles_deg;
+  const dbs = r.AF_dB;
+  const W = svg.clientWidth || 600, H = 220;
+  const pad = {l:40,r:10,t:10,b:30};
+  const minDb = Math.min(...dbs) - 2, maxDb = Math.max(...dbs) + 2;
+  const xScale = (i) => pad.l + (i / (angles.length - 1)) * (W - pad.l - pad.r);
+  const yScale = (v) => pad.t + (1 - (v - minDb) / (maxDb - minDb)) * (H - pad.t - pad.b);
+
+  let path = '';
+  dbs.forEach((v, i) => {
+    path += (i === 0 ? 'M' : 'L') + xScale(i).toFixed(1) + ',' + yScale(v).toFixed(1);
+  });
+
+  svg.replaceChildren();
+  // Axis labels
+  [-90,-60,-30,0,30,60,90].forEach(a => {
+    const i = angles.indexOf(a);
+    if (i < 0) return;
+    const x = xScale(i);
+    svg.append(
+      svgElement('line', {x1:x, y1:H-pad.b, x2:x, y2:H-pad.b+4, stroke:'#aaa', 'stroke-width':1}),
+      svgElement('text', {x, y:H-pad.b+14, 'text-anchor':'middle', 'font-size':10, fill:'#888'}, `${a}°`),
+    );
+  });
+  for (let db = Math.ceil(minDb/10)*10; db <= maxDb; db += 10) {
+    const y = yScale(db);
+    svg.append(
+      svgElement('line', {x1:pad.l, y1:y, x2:W-pad.r, y2:y, stroke:'#eee', 'stroke-width':1}),
+      svgElement('text', {x:pad.l-4, y:y+4, 'text-anchor':'end', 'font-size':10, fill:'#888'}, db),
+    );
+  }
+  svg.append(
+    svgElement('path', {d:path, fill:'none', stroke:'#00897b', 'stroke-width':2}),
+    svgElement('text', {x:W/2, y:H-2, 'text-anchor':'middle', 'font-size':11, fill:'#666'}, 'Angle (deg)'),
+    svgElement('text', {x:10, y:H/2, 'text-anchor':'middle', 'font-size':11, fill:'#666', transform:`rotate(-90,10,${H/2})`}, 'AF (dB)'),
+  );
+}
+
+function renderRISHeatmap(r) {
+  const div = document.getElementById('risViz');
+  const hm = document.getElementById('risHeatmap');
+  div.style.display = 'block';
+  div.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+  const nRows = r.n_rows, nCols = r.n_cols;
+  const phases = r.phases_deg;
+  const cellSz = Math.max(4, Math.min(20, Math.floor(400 / Math.max(nRows, nCols))));
+
+  function phaseColor(deg) {
+    // Map -180..+180 to hue 240..0 (blue..red)
+    const t = (deg + 180) / 360;
+    const h = (1 - t) * 240;
+    return `hsl(${h.toFixed(0)},80%,55%)`;
+  }
+
+  const heatmap = svgElement('svg', {width:nCols * cellSz, height:nRows * cellSz});
+  for (let r2 = 0; r2 < nRows; r2++) {
+    for (let c = 0; c < nCols; c++) {
+      const deg = phases[r2][c];
+      const cell = svgElement('rect', {
+        x:c * cellSz,
+        y:r2 * cellSz,
+        width:cellSz,
+        height:cellSz,
+        fill:phaseColor(deg),
+      });
+      cell.appendChild(svgElement('title', {}, `${deg.toFixed(1)}°`));
+      heatmap.appendChild(cell);
+    }
+  }
+  hm.replaceChildren(heatmap);
+}
+
+document.addEventListener('metaclaw:rf-result', (event) => {
+  const r = event.detail;
+  document.getElementById('beamViz').style.display = 'none';
+  document.getElementById('risViz').style.display = 'none';
+  if (r.angles_deg && r.AF_dB) renderBeamPattern(r);
+  if (r.element_indices && r.phases_deg) renderRISHeatmap(r);
+});
+document.addEventListener('metaclaw:rf-clear', () => {
+  document.getElementById('beamViz').style.display = 'none';
+  document.getElementById('risViz').style.display = 'none';
+});
+
+// Touchstone parser
+document.getElementById('parseTs').addEventListener('click', async () => {
+  const content = document.getElementById('tsContent').value.trim();
+  const filename = document.getElementById('tsFilename').value.trim() || 'test.s1p';
+  const resultDiv = document.getElementById('tsResult');
+  if (!content) { showError(resultDiv, 'Paste Touchstone data first.'); return; }
+  resultDiv.replaceChildren(textElement('p', 'Parsing…'));
+  try {
+    const resp = await fetch('/api/touchstone', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/yaml'},
+      body: globalThis.MetaClawYaml.serialize({content, filename}),
+    });
+    const data = globalThis.MetaClawYaml.parse(await resp.text());
+    if (data.success) {
+      resultDiv.replaceChildren(textElement('pre', globalThis.MetaClawYaml.serialize(data.result, null, 2)));
+    } else {
+      showError(resultDiv, data.error);
+    }
+  } catch (e) {
+    showError(resultDiv, `Error: ${e.message}`);
+  }
+});
+
+})();
+</script>
+<footer class="mh-copyright"><span>©2026 MetaHz.ai. All rights reserved.</span><a href="https://metahz.ai/license">Copyright &amp; license</a></footer>
+</body>
+</html>

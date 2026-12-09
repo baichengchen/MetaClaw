@@ -1,0 +1,137 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: rflens_5ghz
+profile_schema_version: '1.0.0'
+label: RFlens 5 GHz
+engine: hfss
+status: planned
+paper_title: 'RFlens: Reconfigurable Intelligent Surface as a Flat Lens'
+description: PIN-diode transmitarray RIS at 5.5 GHz for indoor WiFi coverage steering. C-shaped slot patch unit cell on F4B substrate with FR4 spacer. MetaClaw automates phase profile design and coverage heatmap verification.
+paper_file: rflens_mobicom2022.pdf
+hfss_pattern: patch_array
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: floquet_two_port
+  rflens_5ghz_params:
+    cell_period_mm: 24.0
+    patch_length_mm: 14.0
+    patch_width_mm: 9.8
+    slot_type: C_shaped
+    via_diameter_mm: 0.8
+    active_element: PIN_diode_SMP1340
+  mock_response:
+    q_factor: 50
+    loss: 0.015
+defaults:
+  cell_width: 24.0
+  cell_height: 24.0
+  substrate_er: 2.65
+  substrate_loss_tangent: 0.002
+  substrate_thickness: 3.0
+  frequency_ghz: 5.5
+  substrate_material: F4B
+  metal_material: copper
+metaclaw_hooks:
+  phase_design: ris_phase_profile()
+  verification: compute_coverage_map()
+  export: digital_twin_export()
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 24.0
+    height_mm: 24.0
+  layers:
+    - name: ground
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+    - name: lower_substrate
+      role: dielectric
+      material: F4B
+      thickness_mm: 3.0
+      eps_r: 2.65
+      loss_tangent: 0.002
+    - name: spacer
+      role: dielectric
+      material: FR4
+      thickness_mm: 0.1
+      eps_r: 4.2
+      loss_tangent: 0.015
+    - name: upper_substrate
+      role: dielectric
+      material: F4B
+      thickness_mm: 3.0
+      eps_r: 2.65
+      loss_tangent: 0.002
+    - name: patch
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+  pattern: patch
+  pattern_params:
+    patch_length_mm: 14.0
+    patch_width_mm: 9.8
+    slot_type: C_shaped
+    via_diameter_mm: 0.8
+    active_element: PIN_diode_SMP1340
+  boundaries:
+    xy: periodic
+    z_min: pec
+    z_top: open
+  ports:
+    - type: floquet
+      location: both
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 5.5
+  outputs:
+    - S11
+    - S12
+    - S21
+    - S22
+  design_flags:
+    transmissive: true
+    ground_plane: true
+    is_unit_cell: true
+    reconfigurable: true
+  application_context:
+    task_type: coverage
+    objective: Indoor WiFi coverage steering using RIS transmitarray
+  modality:
+    primary: wifi
+    data_sources:
+      - VNA_trace
+  control_loop:
+    closed_loop: false
+    control_target: PIN diode states
+    update_policy: static
+  fabrication:
+    process: pcb
+    fabricated: true
+    tolerance_mm: 0.1
+  measurement:
+    artifact_types:
+      - vna_trace
+    instrument_types:
+      - VNA
+    measured: true
+  deployment:
+    environment_type: indoor_room
+    mounting_surface: wall
+    real_world_validated: true
+  provenance:
+    paper_source: RFlens_MobiCom2022
+    simulation_tool: HFSS
+    fabricated: true
+    measured: true
+simulation:
+  force_two_port: true
+  report_terms:
+    - S11
+    - S12
+    - S21
+    - S22
+implemented: false
+ui_enabled: false

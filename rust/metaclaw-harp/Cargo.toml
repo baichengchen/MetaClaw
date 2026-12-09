@@ -1,0 +1,135 @@
+[package]
+name = "metaclaw-harp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[[bin]]
+name = "metaclaw-floquet-worker"
+path = "src/bin/metaclaw-floquet-worker.rs"
+required-features = ["std"]
+
+[[bin]]
+name = "metaclaw-whole-device-worker"
+path = "src/bin/metaclaw-whole-device-worker.rs"
+required-features = ["std"]
+
+[[bin]]
+name = "metaclaw-finite-window-worker"
+path = "src/bin/metaclaw-finite-window-worker.rs"
+required-features = ["std"]
+
+[[bin]]
+name = "metaclaw-finite-window-native-worker"
+path = "src/bin/metaclaw-finite-window-native-worker.rs"
+required-features = ["std"]
+
+[[bin]]
+name = "metaclaw-finite-window-family-worker"
+path = "src/bin/metaclaw-finite-window-family-worker.rs"
+required-features = ["std"]
+
+[[bin]]
+name = "metaclaw-two-port-worker"
+path = "src/bin/metaclaw-two-port-worker.rs"
+required-features = ["std"]
+
+[[bin]]
+name = "metaclaw-layout-em-worker"
+path = "src/bin/metaclaw-layout-em-worker.rs"
+required-features = ["std"]
+
+[[bin]]
+name = "metaclaw-periodic-cell-worker"
+path = "src/bin/metaclaw-periodic-cell-worker.rs"
+required-features = ["std"]
+
+[[bin]]
+name = "metaclaw-network-tool"
+path = "src/bin/metaclaw-network-tool.rs"
+required-features = ["std"]
+
+[[bin]]
+name = "metaclaw-port-resample"
+path = "src/bin/metaclaw-port-resample.rs"
+required-features = ["std"]
+
+[[bin]]
+name = "metaclaw-scene-multiport-worker"
+path = "src/bin/metaclaw-scene-multiport-worker.rs"
+required-features = ["canonical-cuda"]
+
+[[bin]]
+name = "metaclaw-eigenmode-worker"
+path = "src/bin/metaclaw-eigenmode-worker.rs"
+required-features = ["std"]
+
+[features]
+resident-observation = ["canonical-cuda"]
+resident-persistent = ["resident-observation", "metaclaw-cuda-driver/resident-persistent"]
+default = ["std"]
+canonical-cuda = ["std", "dep:metaclaw-cuda-driver"]
+resident-test-hooks = ["canonical-cuda", "metaclaw-cuda-driver/resident-test-hooks"]
+std = ["dep:serde", "dep:serde_json", "dep:nalgebra", "dep:rustfft", "dep:zip", "dep:sha2"]
+
+[dependencies]
+serde = { workspace = true, optional = true }
+metaclaw-cuda-driver = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+nalgebra = { workspace = true, optional = true }
+rustfft = { workspace = true, optional = true }
+zip = { workspace = true, optional = true }
+sha2 = { workspace = true, optional = true }
+
+# Used only by the layout worker binary's processor-group placement (PG-1);
+# the library keeps #![forbid(unsafe_code)].
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Wdk_System_SystemServices", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_System_WindowsProgramming"] }
+
+[dev-dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true
+
+[[example]]
+name = "temporal_cuda64"
+required-features = ["canonical-cuda"]
+
+[[example]]
+name = "temporal_cuda_scaling64"
+required-features = ["canonical-cuda"]
+
+[[example]]
+name = "temporal_contiguous64"
+required-features = ["canonical-cuda"]
+
+[[example]]
+name = "temporal_partition_admission64"
+required-features = ["canonical-cuda"]
+
+[[example]]
+name = "temporal_contiguous48"
+required-features = ["canonical-cuda"]
+
+[[example]]
+name = "temporal_contiguous_sm86_local5090"
+required-features = ["canonical-cuda"]
+
+[[example]]
+name = "resident_warmup24"
+required-features = ["canonical-cuda"]
+
+[[example]]
+name = "resident_observation24"
+required-features = ["resident-observation"]
+
+[[example]]
+name = "resident_persistent24"
+required-features = ["resident-persistent"]
+
+[[example]]
+name = "resident_persistent_failures24"
+required-features = ["resident-persistent", "resident-test-hooks"]

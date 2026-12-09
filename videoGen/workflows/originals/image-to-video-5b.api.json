@@ -1,0 +1,127 @@
+{
+  "_meta": {
+    "name": "image-to-video-5b",
+    "description": "Wan 2.2 TI2V-5B image-to-video. API-format graph derived from ComfyUI's official template video_wan2_2_5B_ti2v (node ids preserved). Values marked in projects/*/project.json override the placeholders below at submit time via scripts/run_demo.py.",
+    "model_zoo_id": "wan2.2-ti2v-5b",
+    "custom_nodes_required": [],
+    "core_nodes": ["UNETLoader", "CLIPLoader", "VAELoader", "ModelSamplingSD3", "CLIPTextEncode", "LoadImage", "Wan22ImageToVideoLatent", "KSampler", "VAEDecode", "CreateVideo", "SaveVideo"],
+    "executed_on_target_hardware": true,
+    "measured": {
+      "take": "projects/robot-demo/takes/shot-001-20260905-160622.json",
+      "machine": "NVIDIA GeForce RTX 5090 32 GB, ComfyUI 0.34.0, torch 2.13.0+cu130",
+      "settings": "1280x704, 121 frames, 20 steps, cfg 5, uni_pc/simple, shift 8, fp16 model + fp8 text encoder",
+      "submit_to_done_s": 327.7,
+      "first_step_s": 99.9,
+      "steady_state_s_per_step": 6.3,
+      "note": "cold first run; no distillation LoRA, no caching. Upper bound, not a benchmark."
+    }
+  },
+  "37": {
+    "class_type": "UNETLoader",
+    "_meta": {"title": "Load Diffusion Model"},
+    "inputs": {
+      "unet_name": "wan2.2_ti2v_5B_fp16.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "38": {
+    "class_type": "CLIPLoader",
+    "_meta": {"title": "Load CLIP"},
+    "inputs": {
+      "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "type": "wan"
+    }
+  },
+  "39": {
+    "class_type": "VAELoader",
+    "_meta": {"title": "Load VAE"},
+    "inputs": {
+      "vae_name": "wan2.2_vae.safetensors"
+    }
+  },
+  "48": {
+    "class_type": "ModelSamplingSD3",
+    "_meta": {"title": "ModelSamplingSD3"},
+    "inputs": {
+      "model": ["37", 0],
+      "shift": 8
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {"title": "Positive Prompt"},
+    "inputs": {
+      "clip": ["38", 0],
+      "text": "__POSITIVE_PROMPT__"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {"title": "Negative Prompt"},
+    "inputs": {
+      "clip": ["38", 0],
+      "text": "__NEGATIVE_PROMPT__"
+    }
+  },
+  "56": {
+    "class_type": "LoadImage",
+    "_meta": {"title": "Load Image"},
+    "inputs": {
+      "image": "__REFERENCE_IMAGE__"
+    }
+  },
+  "55": {
+    "class_type": "Wan22ImageToVideoLatent",
+    "_meta": {"title": "Wan22ImageToVideoLatent"},
+    "inputs": {
+      "vae": ["39", 0],
+      "width": 1280,
+      "height": 704,
+      "length": 121,
+      "batch_size": 1,
+      "start_image": ["56", 0]
+    }
+  },
+  "3": {
+    "class_type": "KSampler",
+    "_meta": {"title": "KSampler"},
+    "inputs": {
+      "model": ["48", 0],
+      "seed": 0,
+      "steps": 20,
+      "cfg": 5,
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "latent_image": ["55", 0],
+      "denoise": 1
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "_meta": {"title": "VAE Decode"},
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["39", 0]
+    }
+  },
+  "57": {
+    "class_type": "CreateVideo",
+    "_meta": {"title": "Create Video"},
+    "inputs": {
+      "images": ["8", 0],
+      "fps": 24
+    }
+  },
+  "58": {
+    "class_type": "SaveVideo",
+    "_meta": {"title": "Save Video"},
+    "inputs": {
+      "video": ["57", 0],
+      "filename_prefix": "__FILENAME_PREFIX__",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

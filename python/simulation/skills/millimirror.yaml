@@ -1,0 +1,118 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: millimirror
+profile_schema_version: '1.0.0'
+label: MilliMirror
+engine: hfss
+status: production
+paper_title: 'MilliMirror: 3D Printed Reflecting Surface for Millimeter-Wave Coverage'
+description: Metal-backed 3D-printed dielectric cuboid reflective metasurface at 60 GHz (57-71 GHz WiGig band).
+paper_file: millimirror.pdf
+hfss_pattern: passive_cuboid
+hfss:
+  variables: {}
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+    transmissive: false
+    ground_plane: true
+    layers:
+      - repeat: 1
+        z_base: cuboidPositionZ
+        substrate:
+          name: Substrate
+          origin:
+            - cuboidPositionX
+            - cuboidPositionY
+            - cuboidPositionZ
+          sizes:
+            - cuboidSizeX
+            - cuboidSizeY
+            - cuboidSizeZ
+          material: '{substrate_material}'
+        metal_sides: []
+        primitives: []
+  ports:
+    mode: floquet_two_port
+    port1_deembed:
+      reference: cuboid_top
+      offset_mm: 0.0
+  mock_response:
+    q_factor: 48
+    loss: 0.018
+defaults:
+  cell_width: 2.5
+  cell_height: 2.5
+  substrate_er: 2.55
+  substrate_loss_tangent: 0.0
+  substrate_thickness: 1.0
+  frequency_ghz: 60.0
+  substrate_material: HP PA 12
+  substrate_material_note: Paper uses HP PA 12 and models it as approximately lossless; loss tangent 0.0 is an explicit idealization, not a measured Df.
+  metal_material: copper
+  metal_material_note: '15 um copper ground plane backing.'
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 2.5
+    height_mm: 2.5
+  layers:
+    - name: ground
+      role: metal
+      material: copper
+      thickness_mm: 0.015
+    - name: substrate
+      role: dielectric
+      material: HP PA 12
+      thickness_mm: 1.0
+      eps_r: 2.55
+      loss_tangent: 0.0
+      parametric:
+        field: thickness_mm
+        min: 0.5
+        max: 2.0
+  pattern: none
+  pattern_params: {}
+  boundaries:
+    xy: periodic
+    z_min: pec
+    z_top: open
+  ports:
+    - type: floquet
+      location: top
+      deembed_mm: 0.0
+      deembed_ref: cuboid_top
+  frequency:
+    center_ghz: 60.0
+    start_ghz: 57.0
+    stop_ghz: 71.0
+    sweep_points: 141
+    sweep_type: Interpolating
+  outputs:
+    - S11
+  design_flags:
+    transmissive: false
+    ground_plane: true
+    is_unit_cell: true
+  provenance:
+    paper_source: papers/millimirror.pdf
+    simulation_tool: Ansys HFSS via PyAEDT
+    reviewer_notes: Source-backed passive-cuboid profile reviewed for deterministic HFSS lowering. The paper calls the dielectric approximately lossless; loss_tangent=0.0 is an explicit modeling idealization, not a measured material value.
+    known_failure_modes:
+      - Loss-sensitive predictions require measured HP PA 12 dielectric loss data at the operating band.
+simulation:
+  force_two_port: true
+  report_terms:
+    - S11
+engines:
+  - hfss
+  - witwin
+witwin:
+  pattern: passive_cuboid
+  solver: analytical_tlm
+  solver_note: Transmission-line model for grounded dielectric slab. Full-wave witwin.maxwell solver will replace this once available.
+alternate_engine_blockers:
+  openems: No reviewed copper-loss and Floquet-periodic projection is implemented; PEC side walls are not an equivalent substitute.
+  sionna: No reviewed native RIS geometry/material translator is implemented; a free-space TX/RX scene is not equivalent to the requested surface.
+implemented: true
+ui_enabled: true
+author_verified: true

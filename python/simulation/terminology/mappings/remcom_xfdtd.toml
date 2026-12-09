@@ -1,0 +1,151 @@
+schema_version = "1.0"
+mapping_version = "1.0.0"
+
+[solver]
+id = "remcom_xfdtd"
+name = "Remcom XFdtd"
+vendor = "Remcom"
+product = "XFdtd"
+aliases = ["XFdtd", "XF", "Remcom"]
+domains = ["electromagnetics"]
+methods = ["finite_difference_time_domain"]
+native_formats = ["XFdtd project", "XStream script", "CSV"]
+product_versions = []
+api_versions = ["XStream"]
+version_policy = "latest_compatible"
+docs_url = "https://www.remcom.com/xfdtd-3d-em-simulation-software"
+
+[[terms]]
+canonical = "workflow.project"
+native = "Project"
+scope = "project"
+
+[[terms]]
+canonical = "workflow.model"
+native = "Simulation Project"
+scope = "model"
+
+[[terms]]
+canonical = "formulation.time_domain"
+native = "Transient"
+aliases = ["Time Domain"]
+
+[[terms]]
+canonical = "numerical_method.finite_difference_time_domain"
+native = "FDTD"
+aliases = ["Finite-Difference Time-Domain"]
+
+[[terms]]
+canonical = "geometry.primitive.box"
+native = "Brick"
+aliases = ["Box"]
+
+[[terms]]
+canonical = "geometry.primitive.sphere"
+native = "Sphere"
+
+[[terms]]
+canonical = "geometry.primitive.cylinder"
+native = "Cylinder"
+
+[[terms]]
+canonical = "geometry.primitive.plane"
+native = "Sheet"
+equivalence = "narrower"
+notes = "A sheet is one planar geometry representation in XFdtd."
+
+[[terms]]
+canonical = "geometry.import"
+native = "CAD Import"
+aliases = ["Import CAD"]
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permittivity"
+native = "Relative Permittivity"
+aliases = ["Permittivity", "Dielectric Constant"]
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permeability"
+native = "Relative Permeability"
+aliases = ["Permeability"]
+
+[[terms]]
+canonical = "material.electromagnetic.electric_conductivity"
+native = "Electric Conductivity"
+aliases = ["Conductivity"]
+
+[[terms]]
+canonical = "material.electromagnetic.loss_tangent"
+native = "Electric Loss Tangent"
+aliases = ["Loss Tangent"]
+
+[[terms]]
+canonical = "excitation.plane_wave"
+native = "Plane Wave"
+aliases = ["Incident Plane Wave"]
+
+[[terms]]
+canonical = "excitation.current_source"
+native = "Current Source"
+
+[[terms]]
+canonical = "excitation.frequency"
+native = "Waveform"
+scope = "excitation"
+equivalence = "broader"
+notes = "XFdtd time-domain waveform settings determine spectral content rather than a single solve frequency."
+
+[[terms]]
+canonical = "domain.absorbing_layer"
+native = "PML"
+aliases = ["Perfectly Matched Layer"]
+
+[[terms]]
+canonical = "boundary.perfect_electric_conductor"
+native = "PEC"
+aliases = ["Perfect Electric Conductor"]
+
+[[terms]]
+canonical = "mesh.global_max_element_length"
+native = "Cell Size"
+aliases = ["Grid Cell Size"]
+equivalence = "approximate"
+notes = "FDTD cell size constrains grid spacing; it is not a finite-element maximum edge length."
+
+[[terms]]
+canonical = "sensor.field_monitor"
+native = "Field Sensor"
+aliases = ["Field Monitor"]
+
+[[terms]]
+canonical = "sensor.frequency"
+native = "Frequency Sensor"
+aliases = ["Frequency Monitor"]
+
+[[terms]]
+canonical = "result.near_field"
+native = "Near Field"
+
+[[terms]]
+canonical = "result.far_field"
+native = "Far Zone"
+aliases = ["Far Field"]
+
+[[terms]]
+canonical = "result.electric_field"
+native = "Electric Field"
+aliases = ["E Field"]
+
+[[terms]]
+canonical = "result.s_parameters"
+native = "S-Parameters"
+aliases = ["S Parameters"]
+
+[[terms]]
+canonical = "execution.solve"
+native = "Run Calculation"
+aliases = ["Run Simulation"]
+
+[[terms]]
+canonical = "execution.export_results"
+native = "Export Results"

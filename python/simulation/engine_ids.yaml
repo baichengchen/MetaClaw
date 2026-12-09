@@ -1,0 +1,14 @@
+schema: metaclaw.simulation-engine-ids/1.0
+engines:
+  - hfss
+  - tmm
+  - witwin
+  - openems
+  - sionna
+  - llm_hfss
+  - hfss_simir
+  - comsol
+  - remcom_wireless_insite
+  - remcom_xfdtd
+  - nuhertz_filtersolutions
+  - harp_v1

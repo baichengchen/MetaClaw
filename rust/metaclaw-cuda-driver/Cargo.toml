@@ -1,0 +1,18 @@
+[package]
+name = "metaclaw-cuda-driver"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[features]
+resident-persistent = []
+resident-test-hooks = []
+
+[dependencies]
+metaclaw-contracts.workspace = true
+libloading.workspace = true
+serde.workspace = true
+
+[lints]
+workspace = true

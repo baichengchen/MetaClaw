@@ -1,0 +1,81 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: hfss_far_field_realized_gain
+label: HFSS Far Field - Realized Gain Pattern
+engine: hfss_simir
+status: production
+maturity: production
+author_verified: true
+description: Translate and preflight a bundled 5.8 GHz periodic patch case with an exact source-mode RealizedGainTotal radiation-pattern CSV contract.
+simir_fixture:
+  path: fixtures/hfss_far_field_realized_gain.simir.json
+  path_base: python/simulation
+  schema_name: metaclaw.simir
+  schema_version: '0.1'
+  simir_id: fixture_hfss_far_field_realized_gain
+  sha256: e6d7ce8a7d81ff9380e0e0e694b57273dd7691c7b18af955d1ab10ebb6bd6769
+defaults:
+  simir_path: fixtures/hfss_far_field_realized_gain.simir.json
+  allow_launch: false
+  allow_mesh_policy_warnings: false
+  mesh_policy_review_note: ''
+output_contract:
+  kind: far_field
+  format: csv
+  quantity: RealizedGainTotal
+  quantity_semantics: source_mode_realized_gain_including_mismatch
+  unit: linear_gain
+  frequency:
+    value: 5.8
+    unit: GHz
+  source_context: excitation_floquet_top:1
+  setup_sweep: LastAdaptive
+  sphere_name: MetaClaw_Infinite_Sphere
+  sphere_definition: Theta-Phi
+  primary_sweep: Phi
+  secondary_sweep: Theta
+  theta:
+    start: 0
+    stop: 180
+    step: 5
+    unit: deg
+    sample_count: 37
+  phi:
+    start: 0
+    stop: 355
+    step: 5
+    unit: deg
+    sample_count: 72
+  point_count: 2664
+  expected_output_file: MetaClaw_Far_Field_Realized_Gain.csv
+model_contract:
+  geometry_nodes:
+    - node_substrate
+    - node_patch
+  material_bindings:
+    node_substrate: mat_fr4
+    node_patch: mat_copper
+  excitation: excitation_floquet_top
+  boundaries:
+    - boundary_periodic_xy
+    - boundary_radiation_top
+  study: study_hfss_far_field_realized_gain
+execution_contract:
+  default_mode: preflight_only
+  live_launch_requires:
+    allow_launch: true
+    immutable_preflight_evidence: true
+    runtime:
+      python: '3.11.7'
+      pyaedt: '1.0.1'
+      pythonnet: '3.1.0'
+      aedt: '2024.2'
+      transport: grpc_plaintext_loopback
+    fresh_license_features:
+      - electronics_desktop
+      - elec_solve_hfss
+    input_runner_hash_binding: true
+    process_and_listener_ownership: true
+implemented: true
+ui_enabled: true
+verification_scope: schema_adapter_and_generated_runner_preflight_only_live_solver_convergence_gain_normalization_and_result_semantics_unverified
+notes: The profile binds exact geometry, materials, Floquet source mode, periodic/radiation context, setup frequency, infinite sphere, angle grid, report expression, and output filename. Default use is no-launch preflight. RealizedGainTotal is source-normalized and is not interchangeable with GainTotal, DirectivityTotal, or a field magnitude. A live claim still requires the exact runtime/license/ownership gates plus independent source normalization, convergence, CSV semantics, and scientific validation.

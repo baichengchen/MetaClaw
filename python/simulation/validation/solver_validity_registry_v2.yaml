@@ -1,0 +1,152 @@
+schema: metaclaw.solver-validity-domain-registry/2.0
+registry_id: metaclaw-em-l4-core
+registry_version: '2.0.0'
+scope: declared solver applicability and pairwise comparison policy; not evidence that either solver is physically correct
+solvers:
+  - solver_id: hfss_fem_rcs/2026.1
+    family: frequency_domain_full_wave_fem
+    supported_quantities:
+      - monostatic_rcs_dbsm
+      - resonant_frequency_hz
+    validity:
+      - path: physics
+        operator: equals
+        value: electromagnetics
+      - path: linear_time_invariant
+        operator: equals
+        value: true
+    required_evidence:
+      - canonical_model_sha256
+      - native_artifact_sha256
+      - numerical_certificate_sha256
+  - solver_id: openems_fdtd/0.0.37
+    family: time_domain_full_wave_fdtd
+    supported_quantities:
+      - resonant_frequency_hz
+      - s_parameter
+    validity:
+      - path: physics
+        operator: equals
+        value: electromagnetics
+      - path: linear_time_invariant
+        operator: equals
+        value: true
+    required_evidence:
+      - canonical_model_sha256
+      - native_artifact_sha256
+      - numerical_certificate_sha256
+  - solver_id: witwin_ray_rcs/1.0
+    family: high_frequency_ray_approximation
+    supported_quantities:
+      - monostatic_rcs_dbsm
+    validity:
+      - path: physics
+        operator: equals
+        value: electromagnetics
+      - path: linear_time_invariant
+        operator: equals
+        value: true
+      - path: regime
+        operator: equals
+        value: electrically_large
+      - path: single_bounce_dominant
+        operator: equals
+        value: true
+    required_evidence:
+      - canonical_model_sha256
+      - native_artifact_sha256
+      - calibration_record_sha256
+  - solver_id: analytic_pec_sphere_mie/1.0
+    family: analytic_reference
+    supported_quantities:
+      - monostatic_rcs_dbsm
+    validity:
+      - path: physics
+        operator: equals
+        value: electromagnetics
+      - path: shape
+        operator: equals
+        value: sphere
+      - path: target_material
+        operator: equals
+        value: pec
+      - path: exterior_medium
+        operator: equals
+        value: homogeneous_free_space
+    required_evidence:
+      - analytic_input_sha256
+      - implementation_sha256
+pair_rules:
+  - rule_id: hfss-witwin-monostatic-rcs/1.0
+    solver_ids:
+      - hfss_fem_rcs/2026.1
+      - witwin_ray_rcs/1.0
+    quantity: monostatic_rcs_dbsm
+    unit: dBsm
+    validity:
+      - path: far_field
+        operator: equals
+        value: true
+      - path: target_material
+        operator: equals
+        value: pec
+      - path: rcs_definition
+        operator: equals
+        value: monostatic_total
+      - path: polarization_basis
+        operator: equals
+        value: matched_linear
+      - path: angle_convention
+        operator: equals
+        value: theta_from_positive_z_deg
+    calibration:
+      required: true
+      kind: additive_offset
+      source_solver_id: witwin_ray_rcs/1.0
+      target_solver_id: hfss_fem_rcs/2026.1
+    agreement:
+      metric: absolute
+      tolerance: 1.5
+    evidence_status: policy_fixture_not_empirically_validated
+  - rule_id: hfss-openems-cavity-resonance/1.0
+    solver_ids:
+      - hfss_fem_rcs/2026.1
+      - openems_fdtd/0.0.37
+    quantity: resonant_frequency_hz
+    unit: Hz
+    validity:
+      - path: boundary_class
+        operator: equals
+        value: closed_pec_cavity
+      - path: mode_identity_bound
+        operator: equals
+        value: true
+    calibration:
+      required: false
+    agreement:
+      metric: relative
+      tolerance: 0.02
+    evidence_status: policy_fixture_not_empirically_validated
+  - rule_id: hfss-analytic-pec-sphere-rcs/1.0
+    solver_ids:
+      - analytic_pec_sphere_mie/1.0
+      - hfss_fem_rcs/2026.1
+    quantity: monostatic_rcs_dbsm
+    unit: dBsm
+    validity:
+      - path: far_field
+        operator: equals
+        value: true
+      - path: rcs_definition
+        operator: equals
+        value: monostatic_total
+      - path: polarization_basis
+        operator: equals
+        value: matched_linear
+    calibration:
+      required: false
+    agreement:
+      metric: absolute
+      tolerance: 0.5
+    evidence_status: policy_fixture_not_empirically_validated
+binding_encoding: metaclaw.canonical-data-binding/2

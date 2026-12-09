@@ -1,0 +1,107 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: rf_latching_retroreflector_button
+profile_schema_version: '1.0.0'
+label: RoS Circular RF Latching Button
+title: RoS-inspired circular RF latching button with Van Atta top
+paper_title: 'RoS: Passive Smart Surface for Roadside-to-Vehicle Communication'
+paper_file: Nolan_Qian_SIGCOMM21_RoS.pdf
+source_type: local paper/design-rule
+description: Design-rule entry derived from the RoS passive smart surface and Van Atta retrodirective reflector principle for a 60 GHz circular dual-state latching button.
+engine: hfss
+status: concept
+hfss_pattern: rf_latching_button
+keywords:
+  - RoS
+  - retro-reflector
+  - retro reflector
+  - '60 GHz'
+  - Van Atta
+  - retrodirective
+  - passive smart surface
+  - metasurface
+  - latching switch
+  - latching button
+  - button
+  - range spectrum
+  - RCS
+  - HFSS
+tags:
+  - RoS
+  - retro-reflector
+  - '60GHz'
+  - Van Atta
+  - retrodirective
+  - passive smart surface
+  - metasurface
+  - latching switch
+  - button
+  - HFSS
+formulas:
+  - name: free_space_wavelength
+    expression: lambda = c / f
+    description: Free-space wavelength for the operating frequency.
+  - name: sixty_ghz_wavelength
+    expression: lambda_60GHz ~= 5 mm
+    description: At 60 GHz, the free-space wavelength is approximately 5 mm.
+  - name: monostatic_round_trip_phase_shift
+    expression: delta_phi = 4*pi*delta_z/lambda
+    description: A line-of-sight plunger displacement produces a monostatic round-trip phase shift.
+  - name: range_shift
+    expression: delta_range ~= delta_z
+    description: The observed range peak follows the button travel distance for a monostatic radar.
+  - name: van_atta_patch_pairing
+    expression: paired symmetric top patch elements approximate Van Atta-style retroreflection
+    description: Symmetric patch pairs on the button cap represent the RoS/Van Atta retrodirective surface principle.
+  - name: spatial_rcs_signature
+    expression: retroreflective patch spatial layout changes RCS/range-spectrum signatures
+    description: RoS uses spatial layout of retroreflective elements to encode radar-readable signatures; the circular button uses this principle for two mechanical states.
+design_rules:
+  - Use shape="button" for the CAD API and specialize the button geometry as a circular/cylindrical latching push button when latching/retro-reflective metadata is present.
+  - Use a round top press cap on a cylindrical plunger inside a cylindrical housing.
+  - Keep the plunger travel axis aligned with radar line of sight.
+  - Represent latched and unlatched states as two z positions separated by the travel distance.
+  - Use visible paired/symmetric raised patches on the round plunger top to represent the RoS/Van Atta-inspired retroreflective surface.
+  - Spatial layout of top retroreflective patches should create distinct RCS/range-spectrum signatures.
+  - Compare latched and unlatched state responses by phase/range or range-spectrum signature.
+derived_parameters:
+  frequency_ghz: 60.0
+  wavelength_mm: 4.9965
+  travel_distance_mm: 1.25
+  z_unlatched_mm: 0.0
+  z_latched_mm: 1.25
+  top_patch_pairs: 4
+  patch_array_rows: 3
+  patch_array_cols: 3
+simulation_intent:
+  summary: Compare latched and unlatched radar response for a 60 GHz RoS-inspired circular retro-reflective latching button.
+  states:
+    - unlatched
+    - latched
+  observables:
+    - phase signature
+    - range signature
+    - range-spectrum peak shift
+defaults:
+  frequency_ghz: 60.0
+  cell_width: 5.0
+  cell_height: 5.0
+  substrate_er: 2.57
+  substrate_thickness: 1.0
+  substrate_material: PLA
+  metal_material: copper
+canonical:
+  physics_domain: rf_multiphysics
+  application_context:
+    task_type: dual_state_latching_button
+    objective: Classify latched/unlatched button state from 60 GHz radar return.
+  frequency:
+    center_ghz: 60.0
+  modality:
+    primary: mmwave
+  provenance:
+    paper_source: papers/Nolan_Qian_SIGCOMM21_RoS.pdf
+    source_type: local paper/design-rule
+    derived_concept_note: The RoS paper provides the passive smart surface, Van Atta retrodirective reflector, spatial/RCS-spectrum coding, and radar-readable surface principles. The circular latching button is a MetaClaw-derived design from those principles, not a direct paper design.
+implemented: false
+ui_enabled: false
+author_verified: true

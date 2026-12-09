@@ -1,0 +1,11 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: hfss_simir
+label: HFSS validated SimIR runner
+engine: hfss_simir
+description: Translate a caller-supplied SimIR document and run the generated PyAEDT preflight before any explicitly authorized HFSS solve.
+defaults: {}
+implemented: true
+ui_enabled: true
+maturity: experimental
+verification_scope: runtime_and_artifact_evidence_not_solver_certification
+notes: Requires simir_path=<absolute .json path>. Preflight is the default; allow_launch=true is required for a live attempt. If generated-runner preflight reports mesh-policy recommendations, allow_mesh_policy_warnings=true also requires a bounded mesh_policy_review_note that is hash-bound in the live report. PyAEDT API completion, the external dual-feature license gate, and artifact hashes are retained, while convergence, solver certification, and result semantics remain independently unverified.

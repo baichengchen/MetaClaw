@@ -1,0 +1,224 @@
+schema_version = "1.0"
+mapping_version = "1.0.0"
+
+[solver]
+id = "openems"
+name = "openEMS"
+vendor = "openEMS Project"
+product = "openEMS with CSXCAD"
+aliases = ["OpenEMS", "openEMS", "CSXCAD"]
+domains = ["electromagnetics"]
+methods = ["finite_difference_time_domain"]
+native_formats = ["CSX XML", "Octave", "Python", "HDF5", "Touchstone"]
+product_versions = ["0.0.35"]
+api_versions = ["Python API 0.0.35"]
+version_policy = "documented_versions_only"
+docs_url = "https://docs.openems.de/python/openEMS/openEMS.html"
+
+[[terms]]
+canonical = "workflow.model"
+native = "ContinuousStructure"
+aliases = ["CSX"]
+scope = "csxcad"
+
+[[terms]]
+canonical = "workflow.setup"
+native = "FDTD"
+aliases = ["openEMS object"]
+scope = "openems"
+
+[[terms]]
+canonical = "formulation.time_domain"
+native = "Time-Domain Simulation"
+aliases = ["Transient"]
+
+[[terms]]
+canonical = "numerical_method.finite_difference_time_domain"
+native = "FDTD"
+aliases = ["Finite-Difference Time-Domain"]
+scope = "method"
+
+[[terms]]
+canonical = "geometry.primitive.box"
+native = "AddBox"
+aliases = ["Box"]
+native_path = "CSXCAD.CSX.AddBox"
+
+[[terms]]
+canonical = "geometry.primitive.sphere"
+native = "AddSphere"
+aliases = ["Sphere"]
+native_path = "CSXCAD.CSX.AddSphere"
+
+[[terms]]
+canonical = "geometry.primitive.cylinder"
+native = "AddCylinder"
+aliases = ["Cylinder"]
+native_path = "CSXCAD.CSX.AddCylinder"
+
+[[terms]]
+canonical = "geometry.primitive.plane"
+native = "AddPolygon"
+aliases = ["Polygon"]
+native_path = "CSXCAD.CSX.AddPolygon"
+equivalence = "broader"
+notes = "A CSXCAD polygon can represent a planar sheet but can also be extruded."
+
+[[terms]]
+canonical = "geometry.import"
+native = "ReadFromXML"
+aliases = ["CSX XML"]
+equivalence = "narrower"
+notes = "This loads CSXCAD-native geometry; other CAD formats require separate conversion."
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permittivity"
+native = "epsilon"
+aliases = ["Epsilon", "Relative Permittivity"]
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permeability"
+native = "mue"
+aliases = ["Mue", "Relative Permeability"]
+
+[[terms]]
+canonical = "material.electromagnetic.electric_conductivity"
+native = "kappa"
+aliases = ["Kappa", "Conductivity"]
+
+[[terms]]
+canonical = "material.electromagnetic.loss_tangent"
+native = "tan_delta"
+aliases = ["Loss Tangent"]
+
+[[terms]]
+canonical = "excitation.frequency"
+native = "SetGaussExcite"
+aliases = ["f0", "fc"]
+native_path = "FDTD.SetGaussExcite"
+equivalence = "broader"
+notes = "Gaussian excitation uses center and cutoff bandwidth parameters rather than one monochromatic frequency."
+
+[[terms]]
+canonical = "excitation.plane_wave"
+native = "AddExcitation"
+aliases = ["Plane Wave Excitation"]
+equivalence = "broader"
+
+[[terms]]
+canonical = "interface.port.lumped"
+native = "AddLumpedPort"
+native_path = "FDTD.AddLumpedPort"
+equivalence = "broader"
+notes = "AddLumpedPort can create and excite the port in one call; use the excite flag to preserve source semantics."
+
+[[terms]]
+canonical = "interface.port.wave"
+native = "AddWaveGuidePort"
+aliases = ["AddRectWaveGuidePort", "AddMSLPort"]
+native_path = "FDTD.AddWaveGuidePort"
+equivalence = "broader"
+notes = "The APIs cover several distinct waveguide and microstrip port constructions."
+
+[[terms]]
+canonical = "excitation.port_mode"
+native = "excite"
+scope = "port_argument"
+equivalence = "approximate"
+notes = "The boolean excite argument activates a separately parameterized port source."
+
+[[terms]]
+canonical = "domain.absorbing_layer"
+native = "PML_8"
+aliases = ["PML-8", "PML"]
+native_path = "FDTD.SetBoundaryCond"
+equivalence = "narrower"
+notes = "PML_8 selects an eight-cell PML on one side of the grid."
+
+[[terms]]
+canonical = "boundary.open"
+native = "MUR"
+aliases = ["Mur absorbing boundary"]
+native_path = "FDTD.SetBoundaryCond"
+equivalence = "narrower"
+
+[[terms]]
+canonical = "boundary.perfect_electric_conductor"
+native = "PEC"
+native_path = "FDTD.SetBoundaryCond"
+
+[[terms]]
+canonical = "boundary.perfect_magnetic_conductor"
+native = "PMC"
+native_path = "FDTD.SetBoundaryCond"
+
+[[terms]]
+canonical = "boundary.periodic"
+native = "PBC"
+aliases = ["Periodic Boundary Condition"]
+native_path = "FDTD.SetBoundaryCond"
+
+[[terms]]
+canonical = "mesh.global_max_element_length"
+native = "Grid Delta"
+aliases = ["SetLines", "mesh step"]
+native_path = "CSX.GetGrid().SetLines"
+equivalence = "approximate"
+notes = "FDTD grid line spacing is not a finite-element maximum edge length; units and all three axes are required."
+
+[[terms]]
+canonical = "mesh.adaptive.convergence_threshold"
+native = "EndCriteria"
+native_path = "openEMS(EndCriteria=...)"
+equivalence = "approximate"
+notes = "EndCriteria is residual-energy decay, not adaptive mesh response change."
+
+[[terms]]
+canonical = "sensor.field_monitor"
+native = "AddDump"
+aliases = ["Field Dump", "AddProbe"]
+
+[[terms]]
+canonical = "sensor.port_monitor"
+native = "calcPort"
+aliases = ["Port Probe"]
+
+[[terms]]
+canonical = "sensor.frequency"
+native = "frequency"
+scope = "DFT_or_NF2FF"
+
+[[terms]]
+canonical = "result.s_parameters"
+native = "S-Parameters"
+aliases = ["uf_ref", "uf_inc"]
+
+[[terms]]
+canonical = "result.near_field"
+native = "Field Dump"
+
+[[terms]]
+canonical = "result.far_field"
+native = "CreateNF2FFBox"
+aliases = ["NF2FF"]
+native_path = "FDTD.CreateNF2FFBox"
+
+[[terms]]
+canonical = "result.electric_field"
+native = "E-Field Dump"
+aliases = ["Et"]
+
+[[terms]]
+canonical = "execution.solve"
+native = "Run"
+native_path = "FDTD.Run"
+
+[[terms]]
+canonical = "execution.cpu_cores"
+native = "numThreads"
+native_path = "FDTD.Run(numThreads=...)"
+
+[[terms]]
+canonical = "execution.export_results"
+native = "Write Results"
+aliases = ["Touchstone Export"]

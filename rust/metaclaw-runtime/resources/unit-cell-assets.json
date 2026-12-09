@@ -1,0 +1,16 @@
+[
+  "static/yaml-data.js",
+  "static/unit-cell-runtime.js",
+  "static/local-runtime-auth.js",
+  "static/metahz-theme.css",
+  "static/metahz-runtime-theme.css",
+  "static/metaclaw-nav.css",
+  "static/metaclaw-nav.js",
+  "static/three/three.min.js",
+  "static/three/OrbitControls.js",
+  "static/three/TransformControls.js",
+  "static/modeler-draft.js",
+  "static/native-design-workflow.js",
+  "static/unit-cell-campaign.js",
+  "static/simulation-handoff.js"
+]

@@ -1,0 +1,45 @@
+//! Rust implementations of the existing explicitly scoped lens models.
+//! No scalar result is a Maxwell or independently qualified focusing result.
+#![forbid(unsafe_code)]
+pub mod hemisphere;
+pub mod outputs;
+pub mod distant;
+pub mod distant_screen;
+pub mod distant_model;
+pub mod distant_measurement;
+pub mod distant_result;
+pub mod distant_collimation;
+pub mod distant_focus;
+pub mod distant_focus_cases;
+pub mod distant_focus_verify;
+pub mod distant_focus_validation;
+pub mod numpy_rng;
+pub mod distant_outputs;
+pub mod distant_validation;
+pub mod planar_basis;
+pub mod planar_candidate;
+pub mod planar_contract;
+pub mod planar_evaluation;
+pub mod planar_fields;
+pub mod planar_geometry;
+pub mod planar_material;
+pub mod planar_mesh;
+pub mod planar_metrics;
+pub mod planar_outputs;
+pub mod planar_propagation;
+pub mod planar_realization;
+pub mod planar_result;
+pub mod planar_search;
+pub mod planar_weights;
+pub mod pngf_lattice;
+pub mod pngf_dense;
+pub mod pngf_fft;
+pub mod pngf_fft_fields;
+pub mod pngf_fields;
+pub mod pngf_result;
+pub mod pngf_voxel;
+pub mod radome_contract;
+pub mod radome;
+pub mod radome_design;
+pub mod radome_result;
+pub mod radome_search;

@@ -1,0 +1,29 @@
+[package]
+name = "metaclaw-studio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+metaclaw-amplifier.workspace = true
+metaclaw-rfdesign.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml_ng.workspace = true
+metaclaw-contracts.workspace = true
+metaclaw-ado.workspace = true
+metaclaw-lens.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+js-sys = "=0.3.106"
+web-sys = { workspace = true, features = ["Navigator", "Permissions", "PermissionStatus", "PermissionState", "Window", "Document", "Element", "HtmlElement", "HtmlInputElement", "HtmlSelectElement", "HtmlTextAreaElement", "Event", "BeforeUnloadEvent", "EventTarget", "MouseEvent", "KeyboardEvent", "Storage", "Request", "RequestInit", "RequestMode", "RequestCredentials", "RequestRedirect", "RequestCache", "Response", "Headers", "Location", "AbortController", "AbortSignal", "Url", "UrlSearchParams", "IdbFactory", "IdbOpenDbRequest", "IdbDatabase", "IdbTransaction", "IdbTransactionMode", "IdbObjectStore", "IdbRequest", "DomException", "Blob", "Crypto", "HtmlCanvasElement", "WebGl2RenderingContext", "WebGlProgram", "WebGlShader", "WebGlBuffer", "WebGlUniformLocation", "WebGlVertexArrayObject", "WheelEvent", "Node", "NodeList", "UiEvent"] }
+
+[lints]
+workspace = true
+

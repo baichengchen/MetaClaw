@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/static/yaml-data.js" nonce="{{ csp_nonce }}"></script>
+<link rel="stylesheet" href="/static/metahz-theme.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script nonce="{{ csp_nonce }}" src="/static/control-auth.js"></script>
+<title>MetaClaw — Fabrication Export</title>
+<style nonce="{{ csp_nonce }}">
+:root{--bg:#f7f8fa;--card:#fff;--primary:#7c4dff;--primary-dark:#651fff;--text:#212121;--dim:#757575;--border:#e0e0e0;--green:#2e7d32;--amber:#f57f17;--red:#c62828;--blue:#1565c0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.topbar{background:#1a1a2e;color:#fff;padding:10px 24px;display:flex;align-items:center;gap:16px;font-size:13px}
+.topbar a{color:#b39ddb;text-decoration:none;font-weight:500}.topbar a:hover{color:#fff}
+.topbar .brand{font-weight:700;font-size:16px;color:#7c4dff;margin-right:auto}
+.container{max-width:960px;margin:32px auto;padding:0 24px}
+h1{font-size:24px;margin-bottom:8px}
+.subtitle{color:var(--dim);font-size:14px;margin-bottom:24px}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:24px}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:all 0.15s}
+.skill-card:hover{border-color:var(--primary);box-shadow:0 2px 8px rgba(124,77,255,0.15)}
+.skill-card.selected{border-color:var(--primary);background:#ede7f6}
+.skill-card .key{font-weight:700;font-size:14px;margin-bottom:4px}
+.skill-card .meta{font-size:11px;color:var(--dim)}
+.skill-card .pattern{display:inline-block;background:#ede7f6;color:#4a148c;padding:1px 8px;border-radius:4px;font-size:11px;font-weight:600;margin-top:6px}
+.skill-card .freq{display:inline-block;background:#e3f2fd;color:#1565c0;padding:1px 8px;border-radius:4px;font-size:11px;font-weight:600;margin-top:6px;margin-left:4px}
+.export-panel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px;margin-bottom:24px}
+.export-panel h2{font-size:18px;margin-bottom:16px}
+.format-btns{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.format-btn{padding:10px 20px;border:2px solid var(--border);border-radius:8px;background:var(--card);cursor:pointer;font-size:14px;font-weight:600;transition:all 0.15s}
+.format-btn:hover{border-color:var(--primary)}
+.format-btn.active{border-color:var(--primary);background:var(--primary);color:#fff}
+.export-btn{background:var(--primary);color:#fff;border:none;padding:12px 32px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.15s}
+.export-btn:hover{background:var(--primary-dark)}
+.export-btn:disabled{background:#bdbdbd;cursor:not-allowed}
+.results{margin-top:20px}
+.results .file-item{background:#f5f5f5;border-radius:6px;padding:10px 14px;margin-bottom:8px;font-size:13px;font-family:monospace;display:flex;align-items:center;gap:10px}
+.results .file-item .icon{font-size:18px}
+.results .file-item .path{flex:1;word-break:break-all}
+.geometry-info{background:#f3e5f5;border-radius:8px;padding:14px;margin-top:16px;font-size:13px}
+.geometry-info b{color:#4a148c}
+.spinner{display:inline-block;width:18px;height:18px;border:2px solid #ccc;border-top-color:var(--primary);border-radius:50%;animation:spin 0.6s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<link rel="stylesheet" href="/static/metahz-runtime-theme.css">
+</head>
+<body class="mh-runtime mh-page-fabrication">
+<link rel="stylesheet" href="../static/metaclaw-nav.css">
+<div id="mcnav-root"></div>
+<script nonce="{{ csp_nonce }}" src="../static/metaclaw-nav.js"></script>
+<div class="container">
+  <h1>Fabrication Export</h1>
+  <p class="subtitle">Generate manufacturing-ready DXF, Gerber RS-274X, and STL files from MetaClaw skill designs.</p>
+
+  <h2 style="font-size:16px;margin-bottom:12px;">1. Select a skill design</h2>
+  <div class="skill-grid" id="skillGrid">
+    <div style="color:var(--dim);padding:20px;text-align:center;">Loading skills…</div>
+  </div>
+
+  <div class="export-panel">
+    <h2>2. Choose export format</h2>
+    <div class="format-btns">
+      <button class="format-btn active" data-fmt="all">📦 All Formats</button>
+      <button class="format-btn" data-fmt="dxf">📐 DXF (2D)</button>
+      <button class="format-btn" data-fmt="gerber">🔌 Gerber (PCB)</button>
+      <button class="format-btn" data-fmt="stl">🧊 STL (3D Print)</button>
+    </div>
+    <button class="export-btn" id="exportBtn" disabled>Export</button>
+    <span id="exportStatus" style="margin-left:12px;color:var(--dim);font-size:13px;"></span>
+
+    <div class="results" id="results" style="display:none;">
+      <h3 style="font-size:15px;margin-bottom:10px;color:var(--green);">✓ Export Complete</h3>
+      <div id="fileList"></div>
+      <div id="geometryInfo" class="geometry-info"></div>
+    </div>
+  </div>
+</div>
+
+<script nonce="{{ csp_nonce }}">
+let selectedSkill = null;
+let selectedFormat = 'all';
+const PAGE_REQUEST_TIMEOUT_MS = 10000;
+
+async function requestJsonWithTimeout(url, options) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), PAGE_REQUEST_TIMEOUT_MS);
+  try {
+    const response = await fetch(url, {...(options || {}), signal: controller.signal});
+    const data = globalThis.MetaClawYaml.parse(await response.text());
+    if (!response.ok || data.success === false) {
+      throw new Error(data.error || `HTTP ${response.status}`);
+    }
+    return data;
+  } catch (error) {
+    if (error && error.name === 'AbortError') {
+      throw new Error('MetaClaw did not respond within 10 seconds.');
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function textElement(tagName, className, text) {
+  const element = document.createElement(tagName);
+  if (className) element.className = className;
+  element.textContent = String(text ?? '');
+  return element;
+}
+
+function showStatus(message, {error = false, loading = false} = {}) {
+  const status = document.getElementById('exportStatus');
+  const content = document.createDocumentFragment();
+  if (loading) content.appendChild(textElement('span', 'spinner', ''));
+  const text = document.createTextNode(String(message ?? ''));
+  if (error) {
+    const errorText = document.createElement('span');
+    errorText.style.color = 'var(--red)';
+    errorText.appendChild(text);
+    content.appendChild(errorText);
+  } else {
+    content.appendChild(text);
+  }
+  status.replaceChildren(content);
+}
+
+function appendGeometryField(container, label, value) {
+  const heading = document.createElement('b');
+  heading.textContent = label + ':';
+  container.append(heading, document.createTextNode(` ${String(value)} · `));
+}
+
+async function loadSkills() {
+  const grid = document.getElementById('skillGrid');
+  try {
+    const data = await requestJsonWithTimeout('/api/skills');
+    const candidates = Array.isArray(data.skills) ? data.skills : Array.isArray(data) ? data : [];
+    const skills = candidates.filter(s => {
+      const c = s.canonical || s.canonical_ir || {};
+      return c.unit_cell && c.layers && c.layers.length > 0;
+    });
+    if (skills.length === 0) {
+      const empty = textElement('div', '', 'No fabrication-ready skills found.');
+      empty.style.color = 'var(--dim)';
+      grid.replaceChildren(empty);
+      return;
+    }
+    grid.replaceChildren();
+    skills.forEach(s => {
+      const c = s.canonical || s.canonical_ir || {};
+      const uc = c.unit_cell || {};
+      const freq = c.frequency || {};
+      const card = document.createElement('div');
+      card.className = 'skill-card';
+      card.dataset.key = s.key || s.skill_key || '';
+      card.appendChild(textElement('div', 'key', s.label || s.key || 'Unnamed'));
+      card.appendChild(textElement(
+        'div',
+        'meta',
+        `${uc.width_mm || '?'}×${uc.height_mm || '?'} mm · ${(c.layers || []).length} layers`,
+      ));
+      card.appendChild(textElement('span', 'pattern', c.pattern || 'none'));
+      if (freq.center_ghz) {
+        card.appendChild(textElement('span', 'freq', `${freq.center_ghz} GHz`));
+      }
+      card.addEventListener('click', () => selectSkill(card, s));
+      grid.appendChild(card);
+    });
+  } catch (e) {
+    const error = textElement('div', '', `Error loading skills: ${e.message}`);
+    error.style.color = 'var(--red)';
+    grid.replaceChildren(error);
+  }
+}
+
+function selectSkill(card, skill) {
+  document.querySelectorAll('.skill-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedSkill = skill;
+  document.getElementById('exportBtn').disabled = false;
+}
+
+function selectFormat(fmt, btn) {
+  selectedFormat = fmt;
+  document.querySelectorAll('.format-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+async function runExport() {
+  if (!selectedSkill) return;
+  const btn = document.getElementById('exportBtn');
+  const results = document.getElementById('results');
+  btn.disabled = true;
+  showStatus('Exporting…', {loading: true});
+  results.style.display = 'none';
+
+  try {
+    const key = selectedSkill.key || selectedSkill.skill_key;
+    const body = { skill_key: key, format: selectedFormat };
+    const data = await requestJsonWithTimeout('/api/fabrication-export', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/yaml'},
+      body: globalThis.MetaClawYaml.serialize(body),
+    });
+    if (!data.success) {
+      showStatus(`Error: ${data.error || 'Export failed.'}`, {error: true});
+      btn.disabled = false;
+      return;
+    }
+    showStatus('');
+    results.style.display = 'block';
+
+    const fileList = document.getElementById('fileList');
+    fileList.replaceChildren();
+    const files = data.files || {};
+    const icons = {dxf_all:'📐',dxf_top:'📐',gerber:'🔌',stl:'🧊'};
+    for (const [ftype, fpath] of Object.entries(files)) {
+      const paths = Array.isArray(fpath) ? fpath : [fpath];
+      paths.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'file-item';
+        div.append(
+          textElement('span', 'icon', icons[ftype] || '📄'),
+          textElement('span', 'path', p),
+        );
+        fileList.appendChild(div);
+      });
+    }
+
+    const geo = data.geometry || {};
+    const geometryInfo = document.getElementById('geometryInfo');
+    const geometryContent = document.createDocumentFragment();
+    appendGeometryField(geometryContent, 'Cell', `${geo.cell_w_mm}×${geo.cell_h_mm} mm`);
+    appendGeometryField(geometryContent, 'Height', `${geo.total_height_mm} mm`);
+    appendGeometryField(geometryContent, 'Pattern', geo.pattern);
+    appendGeometryField(geometryContent, 'Layers', geo.n_layers);
+    if (geo.has_vias) appendGeometryField(geometryContent, 'Via', `⌀${geo.via_diameter_mm} mm`);
+    geometryContent.appendChild(textElement('b', '', geo.transmissive ? 'Transmissive' : 'Reflective'));
+    geometryInfo.replaceChildren(geometryContent);
+  } catch (e) {
+    showStatus(`Error: ${e.message}`, {error: true});
+  }
+  btn.disabled = false;
+}
+
+const allowedExportFormats = new Set(['all', 'dxf', 'gerber', 'stl']);
+document.querySelector('.format-btns').addEventListener('click', (event) => {
+  const button = event.target.closest('.format-btn[data-fmt]');
+  if (!button || !allowedExportFormats.has(button.dataset.fmt)) return;
+  selectFormat(button.dataset.fmt, button);
+});
+document.getElementById('exportBtn').addEventListener('click', runExport);
+
+loadSkills();
+</script>
+<footer class="mh-copyright"><span>©2026 MetaHz.ai. All rights reserved.</span><a href="https://metahz.ai/license">Copyright &amp; license</a></footer>
+</body>
+</html>

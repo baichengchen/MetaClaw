@@ -1,0 +1,178 @@
+{
+  "schema": "metahz.rfic-circuit-t1-campaign/1",
+  "contract_revision": "rfic-circuit-t1-v1",
+  "fidelity_tier": "T1_compact_circuit",
+  "study": {
+    "topology_id": "ihp_academy_input_match_ce_fixture60_v1",
+    "fixture_builder": "study60.proposal_fixture",
+    "device": {
+      "model": "npn13G2",
+      "Nx": 10,
+      "model_revision": "ihp-vbic-academy-part2-20260921-v1",
+      "self_heating": true,
+      "temperature_C": 27
+    }
+  },
+  "model_boundary": {
+    "electrical_basis": "pdk_compact_transistor_with_ideal_rlc_fixtures",
+    "passive_q": {
+      "value": 13,
+      "reference_frequency_Hz": 60000000000,
+      "source": "declared_assumption"
+    },
+    "fixed_fixtures": {
+      "R1_ohm": 5000.0,
+      "C13_F": 1e-13,
+      "L8_H": 1e-06,
+      "C12_F": 1e-06,
+      "RE_ohm": 0.2,
+      "LE_H": 2e-12,
+      "RSUB_ohm": 10.0
+    },
+    "passive_em": "not_extracted",
+    "physical_layout": "none",
+    "drive": "small_signal_only"
+  },
+  "frequencies": {
+    "band_Hz": [
+      58000000000,
+      59000000000,
+      60000000000,
+      61000000000,
+      62000000000
+    ],
+    "guard_Hz": [
+      1000000000,
+      5000000000,
+      10000000000,
+      20000000000,
+      30000000000,
+      40000000000,
+      50000000000,
+      55000000000,
+      65000000000
+    ],
+    "reference_ohm": [
+      50.0,
+      50.0
+    ],
+    "convention": "RMS_exp_positive_j_omega_t"
+  },
+  "controls": [
+    {
+      "name": "cq_ff",
+      "unit": "fF",
+      "scale": 10,
+      "minimum": 250,
+      "maximum": 600,
+      "step": 5,
+      "baseline": 450
+    },
+    {
+      "name": "lq_ph",
+      "unit": "pH",
+      "scale": 10,
+      "minimum": 500,
+      "maximum": 1300,
+      "step": 10,
+      "baseline": 960
+    },
+    {
+      "name": "vcc_v",
+      "unit": "V",
+      "scale": 1000,
+      "minimum": 1200,
+      "maximum": 1500,
+      "step": 10,
+      "baseline": 1500
+    },
+    {
+      "name": "vbias_v",
+      "unit": "V",
+      "scale": 1000,
+      "minimum": 1050,
+      "maximum": 1150,
+      "step": 5,
+      "baseline": 1100
+    }
+  ],
+  "targets": {
+    "spec": {
+      "gain_min_dB": 10.0,
+      "s11_max_dB": -10.0,
+      "s22_max_dB": -10.0,
+      "mu_min": 1.05,
+      "mu_prime_min": 1.05,
+      "dc_power_max_W": 0.04,
+      "normalization": {
+        "gain_dB": 1.0,
+        "reflection_dB": 1.0,
+        "mu": 0.05,
+        "DC_power_W": 0.04
+      }
+    },
+    "metadata": {
+      "status": "requested_not_admitted",
+      "guard_rule": "fixture_conditional_screen"
+    }
+  },
+  "baseline_indices": {
+    "cq_ff": 40,
+    "lq_ph": 46,
+    "vcc_v": 30,
+    "vbias_v": 10
+  },
+  "perturbation_indices": {
+    "cq_ff": 50,
+    "lq_ph": 46,
+    "vcc_v": 30,
+    "vbias_v": 10
+  },
+  "search": {
+    "maximum_rounds": 6,
+    "minimum_live_rounds": 6,
+    "stagnation_rounds": 6,
+    "improvement_resolution": 0.01,
+    "maximum_finalists": 1,
+    "attempts_per_round": 6,
+    "step_choices": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "search_order": "exact_lexicographic_rank"
+  },
+  "native": {
+    "family": "t1_trial",
+    "attempt_limit": 38,
+    "per_trial_timeout_seconds": 120,
+    "per_launch_artifact_bytes": 33554432,
+    "aggregate_artifact_bytes": 2147483648,
+    "launch_headroom_bytes": 67108864,
+    "consecutive_nonconvergence_limit": 3,
+    "ram_bytes": 1073741824,
+    "threads": 2
+  },
+  "limits": {
+    "wall_clock_seconds": 10800,
+    "commit_margin_seconds": 120,
+    "model_minimum_remaining_seconds": 90,
+    "native_minimum_remaining_seconds": 120
+  },
+  "tolerances": {
+    "violation_tie": 0.02,
+    "feasible_gain_tie_dB": 0.05,
+    "pdc_tie_W": 0.0001,
+    "replay": "exact",
+    "fresh_rerun_relative_S": 1e-06,
+    "fresh_rerun_rank_relative": 1e-06,
+    "smoke_reproduction_relative_S": 1e-06,
+    "baseline_determinism_relative_S": 1e-12
+  },
+  "model_compute": {
+    "service": "ollama",
+    "owner": "external",
+    "governed_by_allocation": false
+  }
+}

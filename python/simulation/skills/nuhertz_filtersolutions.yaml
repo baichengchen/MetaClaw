@@ -1,0 +1,24 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+profile_schema_version: '1.0.0'
+key: nuhertz_filtersolutions
+label: Ansys Nuhertz FilterSolutions lumped filter design entry
+engine: nuhertz_filtersolutions
+description: Validates a lumped filter design specification and retains it as a design-entry artifact for Ansys Nuhertz FilterSolutions 2024 R2. Headless FilterSolutions execution is impossible on this release, so solve always fails closed with a structured error; no synthesis, response, or export result is ever claimed.
+status: planned
+implemented: false
+ui_enabled: false
+maturity: design_entry_only
+verification_scope: design_spec_validation_and_ftr_design_entry_only
+defaults:
+  filter_class: band_pass
+  response_type: chebyshev_i
+  order: 5
+  passband_ripple_db: 0.05
+  center_frequency_hz: 2400000000.0
+  bandwidth_hz: 200000000.0
+  source_impedance_ohm: 50.0
+  load_impedance_ohm: 50.0
+  allow_launch: false
+immutable_defaults:
+  - allow_launch
+notes: 'Planned (non-launchable) by executable reality, not by intent: FilterSolutions 2024 R2 ships no FilterSolutionsAPI.dll (that DLL first ships with AEDT 2025 R1, and pyaedt''s filtersolutions_core/dll_interface.py hard-gates below 2025 R1), exposes no COM server (its ProgIDs are .ftr file associations without CLSIDs), and has no CLI (GUI-subsystem binary). This engine key therefore only validates and retains design specs. For .ftr design-entry file generation and the documented human GUI export path, use the repo skill skills/ansys-nuhertz-filtersolutions (scripts/nuhertz_case.py write-ftr). For executable filter synthesis use python/simulation/filterlib. Status may be promoted only after an AEDT 2025 R1+ install passes that skill''s preflight.'

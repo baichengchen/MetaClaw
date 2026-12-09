@@ -1,0 +1,105 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: metagen_77ghz
+profile_schema_version: '1.0.0'
+label: MetaGen 77 GHz
+engine: hfss
+status: planned
+paper_title: 'MetaGen: Generative Metasurface Design with Diffusion Models'
+description: 'Diffusion-model-generated manufacturable metasurface patterns at 77 GHz, conditioned on target S-parameter profiles. Rogers RT/duroid 5880 substrate. MetaClaw closes the loop: diffusion-generated geometry feeds directly into simulation, then fabrication and measurement.'
+paper_file: metagen_mobisys2025.pdf
+hfss_pattern: patch_array
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: reflection_top
+  metagen_params:
+    cell_period_mm: 2.0
+    pattern_source: diffusion_generated
+    conditioning: target_S11_phase_profile
+    n_samples: 1000
+  mock_response:
+    q_factor: 48
+    loss: 0.011
+defaults:
+  cell_width: 2.0
+  cell_height: 2.0
+  substrate_er: 2.2
+  substrate_thickness: 0.787
+  frequency_ghz: 77.0
+  substrate_material: Rogers RT/duroid 5880
+  metal_material: copper
+metaclaw_hooks:
+  generative_geometry: diffusion_generate_geometry()
+  sim_to_fabricate: sim_to_fabricate_loop()
+  measurement_closeout: measure_and_validate()
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 2.0
+    height_mm: 2.0
+  layers:
+    - name: ground
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+    - name: substrate
+      role: dielectric
+      material: Rogers RT/duroid 5880
+      thickness_mm: 0.787
+      eps_r: 2.2
+    - name: resonator
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+  pattern: patch
+  pattern_params:
+    pattern_source: diffusion_generated
+    conditioning: target_S11_phase_profile
+    n_samples: 1000
+  boundaries:
+    xy: periodic
+    z_min: pec
+    z_top: open
+  ports:
+    - type: floquet
+      location: top
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 77.0
+    span_ghz: 10.0
+    sweep_points: 101
+    sweep_type: Interpolating
+  outputs:
+    - S11
+    - phase_S11
+  design_flags:
+    transmissive: false
+    ground_plane: true
+    is_unit_cell: true
+  application_context:
+    task_type: beamforming
+    objective: Diffusion-model-generated manufacturable metasurface patterns for 77 GHz beamforming
+  model_stack:
+    family: diffusion
+    training_mode: offline
+    deployment_target: edge_server
+    synthetic_data: true
+  fabrication:
+    process: pcb
+    fabricated: true
+    manufacturable: true
+  provenance:
+    paper_source: MetaGen_MobiSys2025
+    simulation_tool: HFSS
+    known_failure_modes:
+      - non-manufacturable patterns at high frequencies
+      - long inference time
+simulation:
+  force_two_port: false
+  report_terms:
+    - S11
+    - phase_S11
+implemented: false
+ui_enabled: false

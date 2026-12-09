@@ -1,0 +1,33 @@
+[package]
+name = "metaclaw-runtime"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[features]
+default = []
+flexible-printed = ["metaclaw-rfdesign/flexible-superlu"]
+
+[dependencies]
+base64.workspace = true
+metaclaw-amplifier.workspace = true
+metaclaw-contracts.workspace = true
+metaclaw-remote.workspace = true
+metaclaw-lens.workspace = true
+metaclaw-ado.workspace = true
+metaclaw-rfdesign.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+metaclaw-studio.workspace = true
+metaclaw-harp = { workspace = true, features = ["std"] }
+serde_yaml_ng.workspace = true
+tiny_http.workspace = true
+getrandom.workspace = true
+zip.workspace = true
+rusqlite.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true
+

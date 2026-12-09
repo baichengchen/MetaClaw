@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metaclaw-core"
+version = "0.0.1"
+description = "Solver-neutral, no-launch MetaClaw file contracts and AEDT project editing"
+readme = { file = "metaclaw_core/README.md", content-type = "text/markdown" }
+requires-python = ">=3.11"
+license = { text = "MetaHz Community License 1.0 or a separate education/commercial agreement; see LICENSE" }
+keywords = ["metaclaw", "aedt", "electromagnetics", "project-editing"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Typing :: Typed"
+]
+dependencies = []
+
+[project.scripts]
+metaclaw-aedt-edit = "metaclaw_core.aedt_edit.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["metaclaw_core", "metaclaw_core.*"]
+exclude = ["metaclaw_core.*.tests", "metaclaw_core.*.tests.*"]
+
+[tool.setuptools.package-data]
+metaclaw_core = ["py.typed"]
+"metaclaw_core.ado.bounded_campaign" = ["templates/agents_timestamp_instruction.md"]
+"metaclaw_core.rfic_control" = ["formal/ControlMapping.lean"]
+"metaclaw_core.materials" = ["catalogue.json"]

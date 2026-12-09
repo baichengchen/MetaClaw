@@ -1,0 +1,247 @@
+schema_version = "1.0"
+mapping_version = "1.0.1"
+
+[solver]
+id = "feko"
+name = "Altair Feko"
+vendor = "Altair"
+product = "Feko"
+aliases = ["FEKO", "CADFEKO", "POSTFEKO"]
+domains = ["electromagnetics"]
+methods = ["method_of_moments", "multilevel_fast_multipole", "finite_element", "finite_difference_time_domain", "physical_optics", "uniform_theory_diffraction"]
+native_formats = ["cfx", "pre", "out", "bof", "ffe", "Lua"]
+product_versions = ["2025", "2026"]
+api_versions = ["Lua API 2025", "Lua API 2026"]
+version_policy = "documented_versions_only"
+docs_url = "https://help.altair.com/feko/topics/feko/user_guide/solver_solution_methods/solver_method_general_feko_c.htm"
+
+[[terms]]
+canonical = "workflow.project"
+native = "CADFEKO Model"
+aliases = ["Model"]
+scope = "cadfeko"
+
+[[terms]]
+canonical = "workflow.study"
+native = "Configuration"
+scope = "solution_configuration"
+
+[[terms]]
+canonical = "workflow.setup"
+native = "Solution Settings"
+scope = "configuration"
+
+[[terms]]
+canonical = "formulation.frequency_domain"
+native = "Frequency"
+scope = "configuration"
+equivalence = "narrower"
+notes = "A Feko frequency configuration is one concrete frequency-domain formulation."
+
+[[terms]]
+canonical = "formulation.time_domain"
+native = "Time Analysis"
+scope = "configuration"
+
+[[terms]]
+canonical = "formulation.characteristic_mode"
+native = "Characteristic Mode Analysis"
+aliases = ["CMA"]
+equivalence = "exact"
+notes = "Characteristic current modes use a weighted eigenvalue problem derived from the MoM impedance matrix; this is distinct from a resonant eigenfrequency solve."
+source_url = "https://help.altair.com/feko/topics/feko/lua_scripts/script_characteristic_mode_analysis_synthesis_and_design/script_cma_definition_feko_c.htm"
+
+[[terms]]
+canonical = "numerical_method.method_of_moments"
+native = "Method of Moments"
+aliases = ["MoM"]
+
+[[terms]]
+canonical = "numerical_method.multilevel_fast_multipole"
+native = "Multilevel Fast Multipole Method"
+aliases = ["MLFMM"]
+
+[[terms]]
+canonical = "numerical_method.finite_element"
+native = "Finite Element Method"
+aliases = ["FEM"]
+
+[[terms]]
+canonical = "numerical_method.finite_difference_time_domain"
+native = "Finite-Difference Time-Domain"
+aliases = ["FDTD"]
+
+[[terms]]
+canonical = "numerical_method.physical_optics"
+native = "Physical Optics"
+aliases = ["PO", "Large Element PO", "LE-PO"]
+
+[[terms]]
+canonical = "numerical_method.ray_tracing.uniform_theory_diffraction"
+native = "Uniform Theory of Diffraction"
+aliases = ["UTD"]
+
+[[terms]]
+canonical = "geometry.primitive.box"
+native = "Cuboid"
+aliases = ["Box"]
+
+[[terms]]
+canonical = "geometry.primitive.sphere"
+native = "Sphere"
+
+[[terms]]
+canonical = "geometry.primitive.cylinder"
+native = "Cylinder"
+
+[[terms]]
+canonical = "geometry.primitive.plane"
+native = "Rectangle"
+equivalence = "narrower"
+notes = "A rectangle is one planar-face primitive in CADFEKO."
+
+[[terms]]
+canonical = "geometry.import"
+native = "Import Geometry"
+aliases = ["CAD Import"]
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permittivity"
+native = "Relative Permittivity"
+aliases = ["Dielectric Constant"]
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permeability"
+native = "Relative Permeability"
+
+[[terms]]
+canonical = "material.electromagnetic.electric_conductivity"
+native = "Conductivity"
+
+[[terms]]
+canonical = "material.electromagnetic.loss_tangent"
+native = "Dielectric Loss Tangent"
+aliases = ["Loss Tangent"]
+
+[[terms]]
+canonical = "study.frequency.solve"
+native = "Single Frequency"
+aliases = ["Frequency"]
+scope = "configuration"
+
+[[terms]]
+canonical = "study.frequency.start"
+native = "Start Frequency"
+scope = "continuous_frequency_range"
+
+[[terms]]
+canonical = "study.frequency.stop"
+native = "End Frequency"
+aliases = ["Stop Frequency"]
+scope = "continuous_frequency_range"
+
+[[terms]]
+canonical = "study.frequency.points"
+native = "Number of Frequencies"
+aliases = ["Frequency Samples"]
+scope = "continuous_frequency_range"
+
+[[terms]]
+canonical = "interface.port.wave"
+native = "Waveguide Port"
+
+[[terms]]
+canonical = "interface.port.wave"
+native = "FEM Modal Port"
+scope = "fem_region"
+equivalence = "narrower"
+preferred = false
+notes = "A FEM modal port is a solver-region-specific wave port."
+
+[[terms]]
+canonical = "interface.port.lumped"
+native = "Edge Port"
+aliases = ["Wire Port"]
+equivalence = "approximate"
+notes = "Feko edge and wire ports are circuit interfaces, but their topology is more specific than a generic lumped port."
+
+[[terms]]
+canonical = "excitation.port_mode"
+native = "FEM Modal Source"
+aliases = ["Waveguide Source", "Voltage Source"]
+equivalence = "broader"
+notes = "These are distinct Feko sources attached to compatible ports; preserve the native source type."
+
+[[terms]]
+canonical = "excitation.plane_wave"
+native = "Plane Wave"
+
+[[terms]]
+canonical = "excitation.current_source"
+native = "Impressed Current Source"
+aliases = ["Current Source"]
+
+[[terms]]
+canonical = "boundary.perfect_electric_conductor"
+native = "Perfect Electric Conductor"
+aliases = ["PEC"]
+
+[[terms]]
+canonical = "boundary.perfect_magnetic_conductor"
+native = "Perfect Magnetic Conductor"
+aliases = ["PMC"]
+
+[[terms]]
+canonical = "boundary.periodic"
+native = "Periodic Boundary Condition"
+aliases = ["PBC"]
+
+[[terms]]
+canonical = "domain.absorbing_layer"
+native = "Perfectly Matched Layer"
+aliases = ["PML"]
+scope = "fem_or_fdtd_region"
+
+[[terms]]
+canonical = "mesh.global_max_element_length"
+native = "Maximum Edge Length"
+aliases = ["Mesh Size"]
+
+[[terms]]
+canonical = "result.s_parameters"
+native = "S-Parameters"
+
+[[terms]]
+canonical = "result.near_field"
+native = "Near Field"
+aliases = ["Near Field Request"]
+
+[[terms]]
+canonical = "result.far_field"
+native = "Far Field"
+aliases = ["Far Field Request"]
+
+[[terms]]
+canonical = "result.realized_gain"
+native = "Realised Gain"
+aliases = ["Realized Gain"]
+
+[[terms]]
+canonical = "result.electric_field"
+native = "Electric Field"
+
+[[terms]]
+canonical = "execution.build_model"
+native = "CADFEKO"
+scope = "application"
+equivalence = "broader"
+
+[[terms]]
+canonical = "execution.solve"
+native = "RUNFEKO"
+aliases = ["Run Solver"]
+
+[[terms]]
+canonical = "execution.export_results"
+native = "POSTFEKO Export"
+aliases = ["Export"]

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/static/yaml-data.js" nonce="{{ csp_nonce }}"></script>
+<link rel="stylesheet" href="/static/metahz-theme.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metasurface Designer · Metasurface Design Studio</title>
+<script nonce="{{ csp_nonce }}" src="/static/control-auth.js"></script>
+<link rel="stylesheet" href="/static/scene-house.css">
+<link rel="stylesheet" href="/static/metahz-runtime-theme.css">
+</head>
+<body class="mh-runtime mh-page-scene">
+<link rel="stylesheet" href="../static/metaclaw-nav.css">
+<div id="mcnav-root"></div>
+<script nonce="{{ csp_nonce }}" src="../static/metaclaw-nav.js"></script>
+<main class="house-workspace">
+<header class="house-header">
+<div><p class="eyebrow">Metasurface Studio / Metasurface Designer</p><h1 id="caseTitle">Three-bedroom home</h1><p id="caseSubtitle" class="house-subtitle">One bathroom. A router in the living area. A surface that redirects the signal.</p></div>
+</header>
+<label class="case-picker">Example<select id="sceneCase"><option value="house_reference">Indoor · three-bedroom home</option><option value="city_reference">Outdoor · 4 × 4 city blocks</option></select></label>
+<div class="house-layout">
+<section class="scene-stage" aria-label="Interactive three-dimensional coverage scene">
+<div class="scene-toolbar">
+<div class="button-group" aria-label="Camera view"><button id="viewPerspective" type="button" aria-pressed="true">3D view</button><button id="viewPlan" type="button" aria-pressed="false">Floor plan</button></div>
+<label class="inline-control">Walls <select id="wallMode"><option value="cutaway">Cutaway</option><option value="full">Full height</option><option value="hidden">Hidden</option></select></label>
+<button id="resetCamera" type="button">Reset view</button><label class="check-control"><input id="showLabels" type="checkbox" checked> Room labels</label>
+</div>
+<div id="houseViewport" class="house-viewport">
+<canvas id="houseCanvas" aria-label="3D home with three bedrooms, a bathroom, router, UE and metasurface. Drag to rotate, scroll to zoom, right-drag to pan." tabindex="0"></canvas>
+<div id="sceneLoading" class="scene-loading" role="status">Building the house…</div>
+<div class="scene-dimensions"><strong id="houseDimensions">14 × 9.2 m</strong><span id="houseHeight">2.7 m full wall height</span></div>
+<div class="scene-legend" aria-label="Scene legend"><span><i class="dot router"></i><span id="legendTx">Router</span></span><span><i class="dot ue"></i><span id="legendUe">Bathroom UE</span></span><span><i class="dot surface"></i>Metasurface</span></div>
+<div class="viewport-hint">Drag to rotate · Scroll to zoom · Right-drag to pan</div>
+</div>
+<div class="path-summary">
+<div class="path-stat baseline"><span class="path-label">WITHOUT METASURFACE</span><strong id="baselineBounces">Checking geometry…</strong><span id="baselineDetail">Ordinary wall reflections</span></div>
+<div class="path-stat aided"><span class="path-label">WITH METASURFACE</span><strong id="metasurfaceBounces">Checking geometry…</strong><span id="metasurfaceDetail">Router → surface → bathroom UE</span></div>
+<p id="pathEvidenceLabel" class="evidence-label">Geometry preview · not solved</p>
+</div>
+</section>
+<aside class="house-inspector" aria-label="Scene and validation controls">
+<section class="inspector-section">
+<div class="section-heading"><span class="section-number">01</span><h2 id="sceneHeading">The house</h2></div>
+<p id="sceneDescription">Open-plan kitchen, dining and living.</p>
+<dl class="scene-facts"><div><dt>Floor area</dt><dd id="floorArea">128.8 m²</dd></div><div><dt>Signal frequency</dt><dd id="frequency">60 GHz</dd></div><div><dt>Walls / openings</dt><dd id="geometryFact">Full-height walls, real door gaps</dd></div></dl>
+<label class="field">Operating frequency<select id="operatingFrequency"><option value="60000000000" selected>60 GHz</option><option value="5800000000">5.8 GHz</option></select></label>
+<details><summary>Layout and scale assumptions</summary><p id="layoutAssumptions">Bedrooms replace the stair area of the reference plan.</p><ul id="sceneAssumptions"></ul></details>
+</section>
+<section class="inspector-section">
+<div class="section-heading"><span class="section-number">02</span><h2>Placement</h2></div>
+<div class="placement-list">
+<button id="focusRouter" class="placement" type="button"><i class="dot router"></i><span><strong id="txName">Router</strong><small id="txLocation">Middle right · living area</small></span><code id="routerPosition">—</code></button>
+<button id="focusUe" class="placement" type="button"><i class="dot ue"></i><span><strong>User equipment</strong><small id="ueLocation">Inside the bathroom</small></span><code id="uePosition">—</code></button>
+<button id="focusRis" class="placement" type="button"><i class="dot surface"></i><span><strong>Metasurface</strong></span><code id="risPosition">—</code></button>
+</div>
+<div id="selectedObject" class="selection-note" role="status">The bathroom wall blocks the direct router-to-UE path.</div>
+<div class="ris-editor">
+<button id="editRis" type="button" aria-pressed="false">Move RIS in 3D</button>
+<div class="ris-coordinate-fields">
+<label>X (m)<input id="risX" type="number" step="0.01" value="8.5" inputmode="decimal"></label>
+<label>Y (m)<input id="risY" type="number" step="0.01" value="0.12" inputmode="decimal"></label>
+<label>Z (m)<input id="risZ" type="number" step="0.01" value="1.2" inputmode="decimal"></label>
+<label>Facing (°)<input id="risYaw" type="number" step="1" min="-360" max="360" value="90" inputmode="decimal" title="0° = east, 90° = north"></label>
+</div>
+<div class="ris-edit-actions"><button id="applyRis" type="button">Apply position</button><button id="resetRis" type="button">Reset placement</button></div>
+<p id="risDragHint" class="small-note" hidden>Drag the axes to move</p>
+<div id="placementValidity" class="placement-validity" role="status"></div>
+</div>
+<label class="field">Signal routes<select id="pathMode"><option value="both">Compare both routes</option><option value="baseline">Without metasurface</option><option value="metasurface">With metasurface</option><option value="none">Hide routes</option></select></label>
+<label class="field">Receiver power samples<select id="coverageMode" disabled><option value="off">Off</option><option value="baseline">Without metasurface</option><option value="metasurface">With metasurface</option></select></label>
+<div id="coverageLegend" class="coverage-legend" hidden><span class="power-gradient" aria-hidden="true"></span><span id="coverageRange"></span><span>Discrete solver samples; grey means no resolved path.</span></div>
+</section>
+<section class="inspector-section array-section">
+<div class="section-heading"><span class="section-number">03</span><h2>From unit cell to array</h2></div>
+<div class="array-info"><strong id="arrayDimensions">32 × 32 cells</strong><span id="arraySize">0.08 × 0.08 m panel</span></div>
+<p id="arraySpacing" class="small-note"></p>
+<div class="phase-preview"><canvas id="phaseCanvas" aria-label="Calculated cell phases, zero to two pi"></canvas><div><strong>Calculated cell phases</strong><p id="phaseAngles" class="small-note"></p><p id="phaseState" class="small-note"></p><p id="phaseRealization" class="small-note" role="status"></p><span class="phase-scale">0 → 2π · phase colour scale</span></div></div>
+<details><summary>How phases are computed</summary><p>φ = k[(d<sub>TX,cell</sub> + d<sub>cell,UE</sub>) − (d<sub>TX,centre</sub> + d<sub>centre,UE</sub>)]. Each cell compensates its path length to focus on the UE. The solve also calculates a global phase offset against the baseline channel.</p></details>
+<button id="downloadPhase" type="button">Download phase design</button>
+<p><a class="text-link" href="/3d">Open Unit Cell Designer →</a></p>
+</section>
+<section class="inspector-section solver-section">
+<div class="section-heading"><span class="section-number">04</span><h2>Validate coverage</h2></div>
+<label class="field">Baseline mechanism<select id="baselineModel"><option value="native_specular_v1" selected>Native specular reflections</option><option value="wall_penetration_v1">Analytical wall penetration · WiTwin house only</option></select></label>
+<label class="field">Reflection depth<select id="reflectionDepth"><option value="1">Up to 1 reflection</option><option value="2" selected>Up to 2 reflections (reference)</option><option value="3">Up to 3 reflections</option></select></label>
+<p id="mechanismSummary" class="small-note"></p>
+<label class="field">Coverage solver<select id="coverageSolver" disabled><option value="sionna">Sionna RT</option><option value="witwin-rayd">WiTwin RayD</option></select></label>
+<div id="houseSolverStatus" class="solver-status" role="status">Checking coverage solvers…</div>
+<div class="solve-buttons"><button id="runHouse" class="primary" type="button" disabled>Run Sionna RT comparison</button><button id="cancelHouse" type="button" disabled>Cancel</button></div>
+<button id="checkHouseSolver" class="text-button" type="button">Check connection</button>
+<div id="houseProgress" class="progress-message" role="status" aria-live="polite"></div>
+<dl id="houseResults" class="native-results" hidden><div><dt>UE without surface</dt><dd id="nativeBaseline">—</dd></div><div><dt>UE with surface</dt><dd id="nativeMetasurface">—</dd></div><div class="result-gain"><dt>Change at the UE</dt><dd id="nativeGain">—</dd></div></dl>
+<p id="nativeBest" class="small-note" hidden></p><details id="nativeGridDetails" hidden><summary>Details</summary><div id="nativeGridSummary" class="small-note"></div></details>
+<button id="downloadHouse" type="button" disabled>Download solver result</button>
+<details><summary>What this validation covers</summary><p>The selected coverage solver evaluates the declared scene and array. Paths and powers are tied to that solver and submitted configuration. Room measurements, material calibration and unit-cell response validation remain separate.</p><p>Sionna traces a native ideal RIS. WiTwin Channel / RayD traces the baseline and line-of-sight legs, then combines them with an ideal analytical aperture. This is explicitly a hybrid surface model, not native programmable-RIS support.</p></details>
+</section>
+</aside>
+</div>
+</main>
+<script nonce="{{ csp_nonce }}" src="/static/three/three.min.js"></script>
+<script nonce="{{ csp_nonce }}" src="/static/three/OrbitControls.js"></script>
+<script nonce="{{ csp_nonce }}" src="/static/three/TransformControls.js"></script>
+<script nonce="{{ csp_nonce }}" src="/static/scene-coverage-source.js"></script>
+<script nonce="{{ csp_nonce }}" src="/static/scene-house-configuration.js"></script>
+<script nonce="{{ csp_nonce }}" src="/static/scene-house-viewer.js"></script>
+<script nonce="{{ csp_nonce }}" src="/static/scene-house-phase.js"></script>
+<script nonce="{{ csp_nonce }}" src="/static/scene-house-contract.js"></script>
+<script nonce="{{ csp_nonce }}" src="/static/scene-house-penetration.js"></script>
+<script nonce="{{ csp_nonce }}" src="/static/scene-witwin-contract.js"></script>
+<script nonce="{{ csp_nonce }}" src="/static/scene-house-solvers.js"></script>
+<script nonce="{{ csp_nonce }}" src="/static/scene-house.js"></script>
+<script nonce="{{ csp_nonce }}" src="/static/simulation-handoff.js"></script>
+<footer class="mh-copyright"><span>©2026 MetaHz.ai. All rights reserved.</span><a href="https://metahz.ai/license">Copyright &amp; license</a></footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: llama
+profile_schema_version: '1.0.0'
+label: LLAMA
+engine: hfss
+status: planned
+paper_title: Pushing the Physical Limits of IoT Devices with Programmable Metasurfaces
+description: '4-layer QWP-BFS polarization rotator metasurface at 2.4 GHz using meander-line microstrip patterns on FR4.'
+paper_file: LLAMA.pdf
+hfss_pattern: meander_line
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: floquet_two_port
+  mock_response:
+    q_factor: 45
+    loss: 0.02
+defaults:
+  cell_width: 32.0
+  cell_height: 32.0
+  substrate_er: 4.4
+  substrate_loss_tangent: 0.02
+  substrate_thickness: 0.6
+  frequency_ghz: 2.4
+  substrate_material: FR4_epoxy
+  metal_material: copper
+  note: QWP layers use 32x32mm cells with 12mm substrate; BFS layers use 46x46mm cells with 0.6mm substrate. This JSON uses BFS cell as default.
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 32.0
+    height_mm: 32.0
+  layers:
+    - name: ground
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+    - name: substrate
+      role: dielectric
+      material: FR4
+      thickness_mm: 0.6
+      eps_r: 4.4
+      loss_tangent: 0.02
+    - name: meander_metal
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+  pattern: meander
+  pattern_params: {}
+  boundaries:
+    xy: periodic
+    z_min: pec
+    z_top: open
+  ports:
+    - type: floquet
+      location: both
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 2.4
+  outputs:
+    - S11
+    - S12
+    - S21
+    - S22
+  design_flags:
+    transmissive: true
+    ground_plane: true
+    is_unit_cell: true
+    polarization_rotating: true
+simulation:
+  force_two_port: true
+  report_terms:
+    - S11
+    - S12
+    - S21
+    - S22
+implemented: false
+ui_enabled: false

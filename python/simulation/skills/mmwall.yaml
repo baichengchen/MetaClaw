@@ -1,0 +1,85 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: mmwall
+profile_schema_version: '1.0.0'
+label: mmWall
+engine: hfss
+status: placeholder
+paper_title: 'mmWall: A Steerable, Transflective Metamaterial Surface for NextG mmWave Networks'
+description: Huygens metasurface with co-located magnetic (1-gap ring) and electric (2-gap ring + center strip) circular meta-atoms on Rogers 4003C at 24.5 GHz.
+paper_file: mmwall.pdf
+hfss_pattern: split_ring_resonator
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: floquet_two_port
+  mmwall_params:
+    magnetic_radius_mm: 0.7907
+    magnetic_gap_mm: 0.2794
+    magnetic_trace_width_mm: 0.3048
+    electric_radius_mm: 0.8831
+    electric_gap_mm: 0.1016
+    electric_trace_width_mm: 0.3048
+  mock_response:
+    q_factor: 52
+    loss: 0.013
+  geometry_note: 'Paper uses Huygens design: magnetic meta-atom (single-gap circular ring) on front, electric meta-atom (double-gap ring + center strip) on back. Current SRR pattern is a placeholder approximation.'
+defaults:
+  cell_width: 2.55
+  cell_height: 3.6
+  substrate_er: 3.55
+  substrate_loss_tangent: 0.0027
+  substrate_thickness: 0.305
+  frequency_ghz: 24.5
+  substrate_material: Rogers RO4003C
+  substrate_material_note: Paper uses Rogers 4003C (er=3.55, tand=0.0027).
+  metal_material: copper
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 2.55
+    height_mm: 3.6
+  layers:
+    - name: substrate
+      role: dielectric
+      material: Rogers RO4003C
+      thickness_mm: 0.305
+      eps_r: 3.55
+      loss_tangent: 0.0027
+  pattern: huygens
+  pattern_params:
+    magnetic_radius_mm: 0.7907
+    magnetic_gap_mm: 0.2794
+    magnetic_trace_width_mm: 0.3048
+    electric_radius_mm: 0.8831
+    electric_gap_mm: 0.1016
+    electric_trace_width_mm: 0.3048
+  boundaries:
+    xy: periodic
+    z_min: open
+    z_top: open
+  ports:
+    - type: floquet
+      location: both
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 24.5
+  outputs:
+    - S11
+    - S12
+    - S21
+    - S22
+  design_flags:
+    transmissive: true
+    ground_plane: false
+    is_unit_cell: true
+simulation:
+  force_two_port: true
+  report_terms:
+    - S11
+    - S12
+    - S21
+    - S22
+implemented: false
+ui_enabled: false

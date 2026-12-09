@@ -1,0 +1,1417 @@
+schema: metaclaw.flask-route-ownership/1
+scope: Exact canonical Flask surface from app.py and route_catalog.ROUTE_HELPER_MODULES. Each registration is explicitly owned; no prefix or implicit fallback. Auxiliary solver/media/overlay service inventories remain separate.
+owners:
+  runtime_composition:
+    component: simulation_runtime
+    responsibility: Maintain the explicitly enumerated existing Flask page/control/domain registrations and their module/handler bindings. Domain behavior remains owned by the referenced implementation; this assignment does not claim a current UI caller.
+    source_references:
+      - python/simulation/README.md
+      - python/simulation/app.py
+      - python/simulation/route_catalog.py
+  research_index:
+    component: simulation_runtime
+    responsibility: Maintain the challenge-index file contract and retained authenticated index read/search integrations alongside the canonical Papers UI.
+    source_references:
+      - python/simulation/challenge_miner.py
+      - python/simulation/batch_extract_papers.py
+      - python/simulation/app.py:api_challenge_index
+      - python/simulation/app.py:api_paper_search
+  canonical_paper_records:
+    component: simulation_runtime
+    responsibility: Maintain canonical paper extraction, deployment grounding and measurement-attachment record APIs; distinguish extraction/metadata from qualified executable skills.
+    source_references:
+      - python/simulation/paper_extractor.py
+      - python/simulation/paper_grounding.py
+  twin_record_export:
+    component: simulation_runtime
+    responsibility: Maintain scene-IR to twin-record conversion and optional explicit record export, including direct Python/CLI and retained authenticated HTTP access.
+    source_references:
+      - python/simulation/twin_export.py
+      - python/simulation/app.py:api_twin_export
+  hfss_artifact_compatibility:
+    component: simulation_runtime
+    responsibility: Maintain legacy authenticated artifact-state read/clear and review-scaffold interfaces without restoring retired Classic controls or treating scaffolds as approved evidence.
+    source_references:
+      - python/simulation/app.py:_hfss_artifact_state_payload
+      - python/simulation/app.py:_clear_hfss_artifact_state
+      - python/simulation/app.py:_hfss_mesh_policy_review_note_scaffold
+  whatsapp_session_maintenance:
+    component: simulation_runtime
+    responsibility: Maintain explicit saved-session reset for the optional legacy WhatsApp bridge; disconnect and logout remain different operations.
+    source_references:
+      - python/simulation/whatsapp_bridge.py:WhatsAppBridge.logout
+      - python/simulation/app.py:api_whatsapp_logout
+  unit_cell_retained_readers:
+    component: unit_cell_labels
+    responsibility: Maintain authenticated read-only retained unit-cell inventory and result views. These routes never allocate a seat, submit a solver job or qualify native evidence.
+    source_references:
+      - python/simulation/unit_cell_campaign_routes.py
+      - python/metaclaw_hfss/unit_cell_labels/README.md
+  filter_designer_transport:
+    component: filter_designer
+    responsibility: Maintain the fourteen explicitly enumerated filter-designer transport bindings to the existing typed service, including owner-scoped jobs and exports. Solver readiness and physical qualification remain separate.
+    source_references:
+      - python/simulation/app.py
+      - python/simulation/filterlib/designer/README.md
+  rfic_array_transport:
+    component: rfic_array_design
+    responsibility: Maintain the twenty-nine explicitly enumerated RFIC-array transport bindings, revision and owner isolation, ticketed lifecycle and result views. Registration is not evidence of native readiness or RF qualification.
+    source_references:
+      - python/simulation/rfic_routes.py
+      - python/simulation/rfic_array_service.py
+      - python/metaclaw_core/rfdesign/README.md
+routes:
+  - method: GET
+    rule: /api/rfic/jobs
+    module: rfic_routes
+    handler: rfic_jobs
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/jobs/<run_id>
+    module: rfic_routes
+    handler: rfic_status
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/jobs/<run_id>/artifacts/<name>
+    module: rfic_routes
+    handler: rfic_artifact
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/jobs/<run_id>/result
+    module: rfic_routes
+    handler: rfic_result
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/readiness
+    module: rfic_routes
+    handler: rfic_readiness
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/jobs
+    module: rfic_routes
+    handler: rfic_submit
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/jobs/<run_id>/cancel
+    module: rfic_routes
+    handler: rfic_cancel
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /
+    module: app
+    handler: index
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /3d
+    module: app
+    handler: page_3d
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/antenna/live/<path:path>
+    module: antenna_proxy
+    handler: api_antenna_live
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/challenge-index
+    module: app
+    handler: api_challenge_index
+    owner: research_index
+    disposition: retained_authenticated_integration
+  - method: GET
+    rule: /api/configurator/pairing
+    module: configurator_bridge
+    handler: api_configurator_pairing
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/console-log
+    module: app
+    handler: api_console_log
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/debug-log
+    module: app
+    handler: api_debug_log
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/design-iteration/state
+    module: app
+    handler: api_design_iteration_state
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/designs/native-s11/<job_id>
+    module: design_workflows
+    handler: api_design_native_s11
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/engine-health
+    module: app
+    handler: api_engine_health
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/fabrication/state
+    module: app
+    handler: api_fabrication_state
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/filter/hfss-status/<job_id>
+    module: app
+    handler: api_filter_hfss_status
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/filter/hydra-r3d/<artifact_id>
+    module: app
+    handler: api_filter_hydra_r3d_get
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/filter/nuhertz/status
+    module: app
+    handler: api_filter_nuhertz_status
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/filter/studio/jobs
+    module: app
+    handler: api_filter_studio_jobs
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/filter/studio/jobs/<job_id>
+    module: app
+    handler: api_filter_studio_job
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/filter/studio/jobs/<job_id>/export
+    module: app
+    handler: api_filter_studio_job_export
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/filter/studio/presets
+    module: app
+    handler: api_filter_studio_presets
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/hello
+    module: configurator_bridge
+    handler: api_hello
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/hfss-artifacts/review-note-scaffold
+    module: app
+    handler: api_hfss_artifacts_review_note_scaffold
+    owner: hfss_artifact_compatibility
+    disposition: retained_compatibility
+  - method: GET
+    rule: /api/hfss-artifacts/state
+    module: app
+    handler: api_hfss_artifacts_state
+    owner: hfss_artifact_compatibility
+    disposition: retained_compatibility
+  - method: GET
+    rule: /api/job/<job_id>
+    module: app
+    handler: api_job
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/llm/ollama/models
+    module: app
+    handler: api_ollama_models
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/mobile-bridge/status
+    module: app
+    handler: api_mobile_bridge_status
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/runtime/providers
+    module: app
+    handler: api_runtime_providers
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/runtime/remote-llm
+    module: app
+    handler: api_runtime_remote_llm
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/runtime/setup
+    module: app
+    handler: api_runtime_setup
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/scene/native-ris/<path:subpath>
+    module: app
+    handler: scene_native_ris
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/skills
+    module: app
+    handler: api_skills
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/state
+    module: app
+    handler: api_state
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/terminology/catalog
+    module: app
+    handler: api_terminology_catalog
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/terminology/search
+    module: app
+    handler: api_terminology_search
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/terminology/verify
+    module: app
+    handler: api_terminology_verify
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/whatsapp/qr.png
+    module: app
+    handler: api_whatsapp_qr_png
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/whatsapp/status
+    module: app
+    handler: api_whatsapp_status
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /calc
+    module: app
+    handler: page_calc
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /challenges
+    module: app
+    handler: page_challenges
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /configurator
+    module: app
+    handler: page_configurator
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /fabrication
+    module: app
+    handler: page_fabrication
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /favicon.ico
+    module: app
+    handler: favicon
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /filter
+    module: app
+    handler: page_filter
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /gallery
+    module: app
+    handler: page_gallery
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /learning-studio/papers
+    module: app
+    handler: page_learning_studio_papers
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /metasurface
+    module: app
+    handler: page_metasurface
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /papers-search
+    module: app
+    handler: page_papers_search
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /papers/<path:filename>
+    module: app
+    handler: paper_asset
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /scene
+    module: app
+    handler: page_scene
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /smith
+    module: app
+    handler: page_smith
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /terminology
+    module: app
+    handler: page_terminology
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/action
+    module: app
+    handler: api_action
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/antenna/live/<path:path>
+    module: antenna_proxy
+    handler: api_antenna_live
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/attach-measurements
+    module: app
+    handler: api_attach_measurements
+    owner: canonical_paper_records
+    disposition: retained_authenticated_integration
+  - method: POST
+    rule: /api/calc
+    module: app
+    handler: api_calc
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/canonical/v2/capabilities
+    module: canonical_gateway
+    handler: capabilities
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/canonical/v2/capability-assess
+    module: canonical_gateway
+    handler: capability_assess
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/canonical/v2/construct-skill
+    module: canonical_gateway
+    handler: construct_skill
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/canonical/v2/preflight
+    module: canonical_gateway
+    handler: preflight
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/canonical/v2/project-generate
+    module: canonical_gateway
+    handler: project_generate
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/canonical/v2/results-inspect
+    module: canonical_gateway
+    handler: results_inspect
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/canonical/v2/solve
+    module: canonical_gateway
+    handler: solve
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/challenge-index/rebuild
+    module: app
+    handler: api_rebuild_challenge_index
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/command
+    module: app
+    handler: api_command
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/configurator/pair
+    module: configurator_bridge
+    handler: api_configurator_pair
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/configurator/unpair
+    module: configurator_bridge
+    handler: api_configurator_unpair
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/design-iteration/run
+    module: app
+    handler: api_design_iteration_run
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/designs/unit-cell
+    module: design_workflows
+    handler: api_design_unit_cell
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/extract-paper
+    module: app
+    handler: api_extract_paper
+    owner: canonical_paper_records
+    disposition: retained_authenticated_integration
+  - method: POST
+    rule: /api/fabrication-export
+    module: app
+    handler: api_fabrication_export_files
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/fabrication/export
+    module: app
+    handler: api_fabrication_export
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/fabrication/print
+    module: app
+    handler: api_fabrication_print
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/canonical-hfss
+    module: design_workflows
+    handler: api_filter_canonical_hfss
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/design
+    module: app
+    handler: api_filter_design
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/export
+    module: app
+    handler: api_filter_export
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/hydra-r3d/<artifact_id>/validate-construction
+    module: app
+    handler: api_filter_hydra_r3d_validate_construction
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/hydra-r3d/generate
+    module: app
+    handler: api_filter_hydra_r3d_generate
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/studio/evaluate
+    module: app
+    handler: api_filter_studio_evaluate
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/studio/jobs
+    module: app
+    handler: api_filter_studio_jobs_start
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/studio/jobs/<job_id>/stop
+    module: app
+    handler: api_filter_studio_job_stop
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/validate-hfss
+    module: app
+    handler: api_filter_validate_hfss
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/generate_cad
+    module: app
+    handler: api_generate_cad
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/geometry
+    module: app
+    handler: api_geometry
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/hfss-artifacts/clear
+    module: app
+    handler: api_hfss_artifacts_clear
+    owner: hfss_artifact_compatibility
+    disposition: retained_compatibility
+  - method: POST
+    rule: /api/llm/ollama/models
+    module: app
+    handler: api_select_ollama_model
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/mobile-bridge/pairing-code
+    module: app
+    handler: api_mobile_bridge_pairing_code
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/multiphysics-generate
+    module: app
+    handler: api_multiphysics_generate
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/paper-search
+    module: app
+    handler: api_paper_search
+    owner: research_index
+    disposition: retained_authenticated_integration
+  - method: POST
+    rule: /api/paper-to-twin
+    module: app
+    handler: api_paper_to_twin
+    owner: canonical_paper_records
+    disposition: retained_authenticated_integration
+  - method: POST
+    rule: /api/runtime/providers
+    module: app
+    handler: api_runtime_providers
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/runtime/remote-llm
+    module: app
+    handler: api_runtime_remote_llm
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/runtime/setup
+    module: app
+    handler: api_runtime_setup
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/scene
+    module: app
+    handler: api_scene
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/scene/native-ris/<path:subpath>
+    module: app
+    handler: scene_native_ris
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/shutdown
+    module: app
+    handler: api_shutdown
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/simir/accept-material-repair
+    module: app
+    handler: api_simir_accept_material_repair
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/simir/accept-repair
+    module: app
+    handler: api_simir_accept_repair
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/simir/apply-material-repair
+    module: app
+    handler: api_simir_apply_material_repair
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/simir/apply-terminal-repair
+    module: app
+    handler: api_simir_apply_terminal_repair
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/simulations/plan
+    module: app
+    handler: api_simulation_plan
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/simulations/run
+    module: app
+    handler: api_simulation_run
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/terminology/translate
+    module: app
+    handler: api_terminology_translate
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/touchstone
+    module: app
+    handler: api_touchstone
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/twin-export
+    module: app
+    handler: api_twin_export
+    owner: twin_record_export
+    disposition: retained_authenticated_integration
+  - method: POST
+    rule: /api/whatsapp/connect
+    module: app
+    handler: api_whatsapp_connect
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/whatsapp/disconnect
+    module: app
+    handler: api_whatsapp_disconnect
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/whatsapp/logout
+    module: app
+    handler: api_whatsapp_logout
+    owner: whatsapp_session_maintenance
+    disposition: retained_compatibility
+  - method: GET
+    rule: /api/rfic/amplifier/jobs
+    module: rfic_routes
+    handler: rfic_amplifier_jobs
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/amplifier/jobs/<run_id>
+    module: rfic_routes
+    handler: rfic_amplifier_status
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/amplifier/jobs/<run_id>/artifacts/<name>
+    module: rfic_routes
+    handler: rfic_amplifier_artifact
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/amplifier/jobs/<run_id>/result
+    module: rfic_routes
+    handler: rfic_amplifier_result
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/amplifier/model
+    module: rfic_routes
+    handler: rfic_amplifier_model
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/amplifier/readiness
+    module: rfic_routes
+    handler: rfic_amplifier_readiness
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/amplifier/jobs
+    module: rfic_routes
+    handler: rfic_amplifier_submit
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/amplifier/jobs/<run_id>/cancel
+    module: rfic_routes
+    handler: rfic_amplifier_cancel
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/amplifier/model
+    module: rfic_routes
+    handler: rfic_amplifier_resolve
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/amplifier/candidate
+    module: rfic_routes
+    handler: rfic_amplifier_candidate
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/lens/capabilities
+    module: lens_routes
+    handler: lens_capabilities
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/lens/jobs
+    module: lens_routes
+    handler: lens_jobs
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/lens/jobs
+    module: lens_routes
+    handler: lens_submit
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/lens/jobs/<run_id>
+    module: lens_routes
+    handler: lens_status
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/lens/jobs/<run_id>/artifacts/<name>
+    module: lens_routes
+    handler: lens_artifact
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/lens/jobs/<run_id>/cancel
+    module: lens_routes
+    handler: lens_cancel
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/lens/jobs/<run_id>/result
+    module: lens_routes
+    handler: lens_result
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/inverse/campaign
+    module: rfic_routes
+    handler: rfic_inverse_campaign
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/inverse/campaign
+    module: rfic_routes
+    handler: rfic_inverse_resolve
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/inverse/campaign/<campaign_id>
+    module: rfic_routes
+    handler: rfic_inverse_campaign_restore
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/inverse/jobs
+    module: rfic_routes
+    handler: rfic_inverse_jobs
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/inverse/jobs
+    module: rfic_routes
+    handler: rfic_inverse_submit
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/inverse/jobs/<run_id>
+    module: rfic_routes
+    handler: rfic_inverse_status
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/inverse/jobs/<run_id>/artifacts/<name>
+    module: rfic_routes
+    handler: rfic_inverse_artifact
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/inverse/jobs/<run_id>/cancel
+    module: rfic_routes
+    handler: rfic_inverse_cancel
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/inverse/jobs/<run_id>/evaluations/<evaluation_id>
+    module: rfic_routes
+    handler: rfic_inverse_evaluation
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/inverse/jobs/<run_id>/result
+    module: rfic_routes
+    handler: rfic_inverse_result
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/inverse/jobs/<run_id>/resume
+    module: rfic_routes
+    handler: rfic_inverse_resume
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/inverse/readiness
+    module: rfic_routes
+    handler: rfic_inverse_readiness
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/circuit-t1/readiness
+    module: rfic_routes
+    handler: rfic_circuit_t1_readiness
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/circuit-t1/campaigns
+    module: rfic_routes
+    handler: rfic_circuit_t1_campaigns
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/circuit-t1/campaigns
+    module: rfic_routes
+    handler: rfic_circuit_t1_create
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/circuit-t1/campaigns/<pair_id>
+    module: rfic_routes
+    handler: rfic_circuit_t1_campaign
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/circuit-t1/jobs
+    module: rfic_routes
+    handler: rfic_circuit_t1_jobs
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/circuit-t1/jobs
+    module: rfic_routes
+    handler: rfic_circuit_t1_submit
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/circuit-t1/jobs/<run_id>
+    module: rfic_routes
+    handler: rfic_circuit_t1_status
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/circuit-t1/jobs/<run_id>/cancel
+    module: rfic_routes
+    handler: rfic_circuit_t1_cancel
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/circuit-t1/jobs/<run_id>/result
+    module: rfic_routes
+    handler: rfic_circuit_t1_result
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/circuit-t1/comparisons/<pair_id>
+    module: rfic_routes
+    handler: rfic_circuit_t1_comparison
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/unit-cell/retained-runs
+    module: unit_cell_campaign_routes
+    handler: unit_cell_retained_runs
+    owner: unit_cell_retained_readers
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/unit-cell/retained-runs/<run_id>
+    module: unit_cell_campaign_routes
+    handler: unit_cell_retained_run
+    owner: unit_cell_retained_readers
+    disposition: runtime_surface
+  - method: GET
+    rule: /_next/<path:asset>
+    module: app
+    handler: private_workbench_chunk
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /antenna
+    module: app
+    handler: page_private_antenna
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /antenna.txt
+    module: app
+    handler: private_antenna_payload
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /antenna/
+    module: app
+    handler: page_private_antenna
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /dashboard/static/<path:asset>
+    module: app
+    handler: private_workbench_shared_asset
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /favicon.svg
+    module: app
+    handler: private_workbench_icon
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /frontend-release.yaml
+    module: app
+    handler: private_workbench_release
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /models/<path:asset>
+    module: app
+    handler: private_workbench_model
+    owner: runtime_composition
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/filter/designer/capabilities
+    module: app
+    handler: api_filter_designer_capabilities
+    owner: filter_designer_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/filter/designer/jobs
+    module: app
+    handler: api_filter_designer_jobs
+    owner: filter_designer_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/filter/designer/jobs/<job_id>
+    module: app
+    handler: api_filter_designer_job
+    owner: filter_designer_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/filter/designer/runs
+    module: app
+    handler: api_filter_designer_runs
+    owner: filter_designer_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/filter/designer/runs/<run_id>
+    module: app
+    handler: api_filter_designer_run
+    owner: filter_designer_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/designs/<design_id>
+    module: rfic_routes
+    handler: array_design
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/designs/<design_id>/component-campaigns
+    module: rfic_routes
+    handler: array_component_campaigns
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/designs/<design_id>/learning-filters
+    module: rfic_routes
+    handler: array_learning_filter_jobs
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/designs/<design_id>/learning-physical
+    module: rfic_routes
+    handler: array_learning_jobs
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/designs/<design_id>/learning-physical/<geometry_job_id>/evaluations
+    module: rfic_routes
+    handler: array_learning_evaluations
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/designs/<design_id>/process-extractions
+    module: rfic_routes
+    handler: array_process_extractions
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/designs/<design_id>/process-geometries
+    module: rfic_routes
+    handler: array_process_geometries
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/designs/<design_id>/results
+    module: rfic_routes
+    handler: array_results
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/designs/<design_id>/revisions/<revision_id>
+    module: rfic_routes
+    handler: array_revision
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/exports/<export_id>
+    module: rfic_routes
+    handler: array_exported
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/jobs
+    module: rfic_routes
+    handler: array_jobs
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/jobs/<run_id>
+    module: rfic_routes
+    handler: array_job
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/jobs/<run_id>/result
+    module: rfic_routes
+    handler: array_job_result
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/process-geometries/<run_id>
+    module: rfic_routes
+    handler: array_process_geometry
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/process-geometries/<run_id>/routing-audit
+    module: rfic_routes
+    handler: array_process_routing_audit
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: GET
+    rule: /api/rfic/array4x4/readiness
+    module: rfic_routes
+    handler: array_readiness
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/designer/candidates
+    module: app
+    handler: api_filter_designer_candidates
+    owner: filter_designer_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/designer/edit
+    module: app
+    handler: api_filter_designer_edit
+    owner: filter_designer_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/designer/evaluate
+    module: app
+    handler: api_filter_designer_evaluate
+    owner: filter_designer_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/designer/export
+    module: app
+    handler: api_filter_designer_export
+    owner: filter_designer_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/designer/interpret
+    module: app
+    handler: api_filter_designer_interpret
+    owner: filter_designer_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/designer/jobs/<job_id>/cancel
+    module: app
+    handler: api_filter_designer_job_cancel
+    owner: filter_designer_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/designer/layout
+    module: app
+    handler: api_filter_designer_layout
+    owner: filter_designer_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/designer/optimize
+    module: app
+    handler: api_filter_designer_optimize
+    owner: filter_designer_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/filter/designer/synthesize
+    module: app
+    handler: api_filter_designer_synthesize
+    owner: filter_designer_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/array4x4/component-campaigns/<run_id>/adopt
+    module: rfic_routes
+    handler: array_component_adopt
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/array4x4/component-campaigns/<run_id>/resume
+    module: rfic_routes
+    handler: array_component_resume
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/array4x4/designs/<design_id>/beam-evaluations
+    module: rfic_routes
+    handler: array_beam
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/array4x4/designs/<design_id>/component-campaigns
+    module: rfic_routes
+    handler: array_component_submit
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/array4x4/designs/<design_id>/exports
+    module: rfic_routes
+    handler: array_export
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/array4x4/designs/<design_id>/learning-filters
+    module: rfic_routes
+    handler: array_learning_filter_submit
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/array4x4/designs/<design_id>/learning-physical
+    module: rfic_routes
+    handler: array_learning_submit
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/array4x4/designs/<design_id>/learning-physical/<geometry_job_id>/evaluations
+    module: rfic_routes
+    handler: array_learning_evaluation_submit
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/array4x4/designs/<design_id>/process-extractions
+    module: rfic_routes
+    handler: array_process_extraction_submit
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/array4x4/designs/<design_id>/process-geometries
+    module: rfic_routes
+    handler: array_process_submit
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/array4x4/designs/<design_id>/transactions
+    module: rfic_routes
+    handler: array_transaction
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/array4x4/jobs/<run_id>/cancel
+    module: rfic_routes
+    handler: array_job_cancel
+    owner: rfic_array_transport
+    disposition: runtime_surface
+  - method: POST
+    rule: /api/rfic/array4x4/process-geometries/<run_id>/bind
+    module: rfic_routes
+    handler: array_process_bind
+    owner: rfic_array_transport
+    disposition: runtime_surface
+retained_api_details:
+  GET /api/challenge-index:
+    purpose: Read the existing challenge-index JSON and summary for local integrations.
+    retention_reason: Retain the index-read contract independently from the canonical research-library browser UI.
+    caller_evidence:
+      status: no_current_http_caller_discovered
+      references: []
+      known_related_use: challenge_miner CLI produces the index and batch_extract_papers consumes the file, not this HTTP GET.
+      remaining_limit: Explicit maintenance/retention assignment, not newly discovered HTTP use or runtime verification. External downstream clients are not enumerated.
+    behavior: Loads the runtime challenge index; response success/summary describe index availability, not paper scientific validation.
+    source_references:
+      - python/simulation/app.py:api_challenge_index
+      - python/simulation/challenge_miner.py:main
+      - python/simulation/batch_extract_papers.py:_load_challenge_index
+  GET /api/hfss-artifacts/review-note-scaffold:
+    purpose: Return a mesh-policy review-note scaffold for the selected or requested manifest.
+    retention_reason: Retain the evidence-review compatibility API; a scaffold is not a completed reviewer approval.
+    caller_evidence:
+      status: no_current_http_caller_discovered
+      references: []
+      known_related_use: The same helper participates in internal mesh-review validation; that internal call is not an HTTP consumer.
+      remaining_limit: Explicit maintenance/retention assignment, not newly discovered HTTP use or runtime verification. External downstream clients are not enumerated.
+    behavior: Produces a review scaffold and source binding from the manifest; existing path/evidence policies remain in force. No solver is launched.
+    source_references:
+      - python/simulation/app.py:api_hfss_artifacts_review_note_scaffold
+      - python/simulation/app.py:_hfss_mesh_policy_review_note_scaffold
+  GET /api/hfss-artifacts/state:
+    purpose: Inspect the legacy HFSS artifact-selection/readiness state.
+    retention_reason: Retain compatibility for explicit maintenance/evidence clients; do not restore the removed Classic UI or infer an active standalone caller.
+    caller_evidence:
+      status: no_current_http_caller_discovered
+      references: []
+      known_related_use: The shared helper is used by current runtime state projection; historical static checks reference retired Classic source.
+      remaining_limit: Explicit maintenance/retention assignment, not newly discovered HTTP use or runtime verification. External downstream clients are not enumerated.
+    behavior: Read-only state projection. Available artifacts or passing gates do not establish a fresh native result.
+    source_references:
+      - python/simulation/app.py:api_hfss_artifacts_state
+      - python/simulation/app.py:_hfss_artifact_state_payload
+  POST /api/attach-measurements:
+    purpose: Attach supplied measurement references and optional comparison metadata to a canonical record.
+    retention_reason: Retain the canonical-record API for explicitly configured integration clients; no maintained current browser caller is asserted.
+    caller_evidence:
+      status: no_current_http_caller_discovered
+      references: []
+      known_related_use: paper_grounding.attach_measurement_artifacts is the implementation; direct function capability is not an HTTP caller.
+      remaining_limit: Explicit maintenance/retention assignment, not newly discovered HTTP use or runtime verification. External downstream clients are not enumerated.
+    behavior: Accepts record/canonical plus artifacts/artifact_paths and optional base_dir/simulation_summary. Returns augmented record/comparison metadata; not measurement validation or permission to publish artifacts.
+    source_references:
+      - python/simulation/app.py:api_attach_measurements
+      - python/simulation/paper_grounding.py:attach_measurement_artifacts
+  POST /api/extract-paper:
+    purpose: Extract canonical paper IR or prepare a review-only skill draft from permitted PDF/text input.
+    retention_reason: Preserve explicit integration access to extraction without reconnecting it automatically to the Papers UI or executing the draft.
+    caller_evidence:
+      status: no_current_http_caller_discovered
+      references: []
+      known_related_use: paper_extractor CLI calls extract_from_pdf/extract_and_validate/create_skill_draft directly; this does not prove HTTP use.
+      remaining_limit: Explicit maintenance/retention assignment, not newly discovered HTTP use or runtime verification. External downstream clients are not enumerated.
+    behavior: May invoke the configured model and create a draft when skill_key is supplied; PDF paths remain restricted to the configured papers root. Validation errors remain distinct from execution readiness.
+    source_references:
+      - python/simulation/app.py:api_extract_paper
+      - python/simulation/paper_extractor.py:extract_from_pdf
+      - python/simulation/paper_extractor.py:create_skill_draft
+  POST /api/hfss-artifacts/clear:
+    purpose: Explicitly clear legacy selected HFSS artifact state.
+    retention_reason: Retain the distinct maintenance operation rather than deleting state-management capability because no browser button currently calls it.
+    caller_evidence:
+      status: no_current_http_caller_discovered
+      references: []
+      known_related_use: The clear helper is registered and referenced by historical capability checks; no current clear HTTP caller was found.
+      remaining_limit: Explicit maintenance/retention assignment, not newly discovered HTTP use or runtime verification. External downstream clients are not enumerated.
+    behavior: Mutates retained artifact-selection state; invocation must remain explicit and authenticated. Ownership validation never invokes it.
+    source_references:
+      - python/simulation/app.py:api_hfss_artifacts_clear
+      - python/simulation/app.py:_clear_hfss_artifact_state
+  POST /api/paper-search:
+    purpose: Search/rank the existing challenge-index records with bounded query/category/relevance inputs.
+    retention_reason: Retain the JSON integration contract; the current Papers browser uses its separate research-library controller.
+    caller_evidence:
+      status: no_current_http_caller_discovered
+      references: []
+      known_related_use: The registered deterministic search implementation uses the challenge-index loader; no current external ranking client was discovered.
+      remaining_limit: Explicit maintenance/retention assignment, not newly discovered HTTP use or runtime verification. External downstream clients are not enumerated.
+    behavior: Validates JSON/query/category/min_relevance and returns bounded deterministic results. A route response is not a paper extraction or engineering claim.
+    source_references:
+      - python/simulation/app.py:api_paper_search
+      - python/simulation/app.py:_load_challenge_papers
+  POST /api/paper-to-twin:
+    purpose: Convert a supplied canonical paper record and deployment hints into twin metadata.
+    retention_reason: Retain the canonical-record grounding contract despite retirement of the old Digital Twin browser page.
+    caller_evidence:
+      status: no_current_http_caller_discovered
+      references: []
+      known_related_use: paper_grounding.paper_to_twin_record is a direct reusable function; no current HTTP client was discovered.
+      remaining_limit: Explicit maintenance/retention assignment, not newly discovered HTTP use or runtime verification. External downstream clients are not enumerated.
+    behavior: Returns deployment-aware metadata from provided records/hints. Does not launch a native solver or qualify placement/fabrication.
+    source_references:
+      - python/simulation/app.py:api_paper_to_twin
+      - python/simulation/paper_grounding.py:paper_to_twin_record
+  POST /api/twin-export:
+    purpose: Build a twin record from scene IR and optional registered skill records; optionally save it.
+    retention_reason: Retain unique record/export functionality for authenticated integration clients as well as the separate Python/CLI entrypoint.
+    caller_evidence:
+      status: no_current_http_caller_discovered
+      references: []
+      known_related_use: twin_export Python examples and CLI call build_twin_record directly; current scene UI does not call this HTTP route.
+      remaining_limit: Explicit maintenance/retention assignment, not newly discovered HTTP use or runtime verification. External downstream clients are not enumerated.
+    behavior: Accepts ops/scene_ir, bounded skill_keys and optional save; save writes under the runtime export/twins location. Metadata/export is not solver execution.
+    source_references:
+      - python/simulation/app.py:api_twin_export
+      - python/simulation/twin_export.py:build_twin_record
+      - python/simulation/twin_export.py:main
+  POST /api/whatsapp/logout:
+    purpose: Disconnect the optional WhatsApp bridge and remove its saved session so reconnection requires a fresh QR scan.
+    retention_reason: Retain explicit legacy session-reset maintenance; ordinary disconnect intentionally does not mean logout.
+    caller_evidence:
+      status: no_current_http_caller_discovered
+      references: []
+      known_related_use: Dashboard connects/disconnects and CLI starts its separate channel surface; neither is evidence of a current saved-session-reset HTTP caller.
+      remaining_limit: Explicit maintenance/retention assignment, not newly discovered HTTP use or runtime verification. External downstream clients are not enumerated.
+    behavior: Destructive saved-session reset via WhatsAppBridge.logout. No live settings, credentials or session are read or modified by the ownership check/tests.
+    source_references:
+      - python/simulation/app.py:api_whatsapp_logout
+      - python/simulation/whatsapp_bridge.py:WhatsAppBridge.logout
+claim_limits:
+  - Ownership is an explicit maintenance and compatibility decision, not evidence of a current HTTP caller.
+  - Authenticated integration does not mean unauthenticated public Internet access; existing pairing, principal and authorization behavior is unchanged.
+  - The check parses source only; it never imports the app, invokes handlers, inspects credentials or settings, launches workers or computes digests.
+  - This manifest covers the canonical Flask catalog, not auxiliary services or native/physical qualification.
+

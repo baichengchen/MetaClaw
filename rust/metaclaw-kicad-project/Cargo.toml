@@ -1,0 +1,25 @@
+[package]
+name = "metaclaw-kicad-project"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "A KiCad project as a set of files: discovery of schematics, board, libraries and rules, zip import and export, workspaces of several boards."
+
+[features]
+default = []
+# File-system helpers (read a folder into entries, write entries to a folder) for the command-line tool and tests.
+std-fs = []
+
+[dependencies]
+metaclaw-kicad.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+# The tests use the folder helpers.
+metaclaw-kicad-project = { path = ".", features = ["std-fs"] }
+# An independent JSON reader to check the project-file writer.
+serde_json.workspace = true
+
+[lints]
+workspace = true

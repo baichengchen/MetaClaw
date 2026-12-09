@@ -1,0 +1,76 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: nrsurface
+profile_schema_version: '1.0.0'
+label: NR-Surface
+engine: hfss
+status: planned
+paper_title: 'NR-Surface: NextG-ready μW-reconfigurable mmWave Metasurface'
+description: NR-compliant real-time reconfigurable varactor-based reflective metasurface at 24 GHz on Rogers RO4003C for 5G beam management.
+paper_file: nrsurface.pdf
+hfss_pattern: patch_array
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: floquet_two_port
+  mock_response:
+    q_factor: 50
+    loss: 0.015
+defaults:
+  cell_width: 6.25
+  cell_height: 6.25
+  substrate_er: 3.55
+  substrate_loss_tangent: 0.0027
+  substrate_thickness: 0.813
+  frequency_ghz: 24.0
+  substrate_material: Rogers RO4003C
+  substrate_material_note: Paper uses Rogers RO4003C (er=3.55, tand=0.0027).
+  metal_material: copper
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 6.25
+    height_mm: 6.25
+  layers:
+    - name: ground
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+    - name: substrate
+      role: dielectric
+      material: Rogers RO4003C
+      thickness_mm: 0.813
+      eps_r: 3.55
+      loss_tangent: 0.0027
+  pattern: patch
+  pattern_params: {}
+  boundaries:
+    xy: periodic
+    z_min: pec
+    z_top: open
+  ports:
+    - type: floquet
+      location: top
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 24.0
+  outputs:
+    - S11
+    - S12
+    - S21
+    - S22
+  design_flags:
+    transmissive: false
+    ground_plane: true
+    is_unit_cell: true
+    reconfigurable: true
+simulation:
+  force_two_port: true
+  report_terms:
+    - S11
+    - S12
+    - S21
+    - S22
+implemented: false
+ui_enabled: false

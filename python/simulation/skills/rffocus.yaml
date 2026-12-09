@@ -1,0 +1,75 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: rffocus
+profile_schema_version: '1.0.0'
+label: RFocus
+engine: hfss
+status: planned
+paper_title: 'RFocus: Practical Beamforming for Small Devices'
+description: Large-scale passive reflecting surface with 3720 binary RF-switch elements for WiFi signal focusing at 2.4 GHz.
+paper_file: rffocus.pdf
+hfss_pattern: passive_cuboid
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: floquet_two_port
+  mock_response:
+    q_factor: 48
+    loss: 0.018
+defaults:
+  cell_width: 62.5
+  cell_height: 12.5
+  substrate_er: 4.4
+  substrate_thickness: 1.6
+  frequency_ghz: 2.4
+  substrate_material: FR4_epoxy
+  metal_material: copper
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 62.5
+    height_mm: 12.5
+  layers:
+    - name: ground
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+    - name: substrate
+      role: dielectric
+      material: FR4
+      thickness_mm: 1.6
+      eps_r: 4.4
+  pattern: strip
+  pattern_params: {}
+  boundaries:
+    xy: periodic
+    z_min: pec
+    z_top: open
+  ports:
+    - type: floquet
+      location: top
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 2.4
+  outputs:
+    - S11
+    - S12
+    - S21
+    - S22
+  design_flags:
+    transmissive: false
+    ground_plane: true
+    is_unit_cell: false
+    reconfigurable: true
+simulation:
+  force_two_port: true
+  report_terms:
+    - S11
+    - S12
+    - S21
+    - S22
+implemented: false
+not_unit_cell: true
+note: RFocus uses RF-switch-connected rectangular metal strips (binary on/off dipole pairs). Active switching element cannot be modeled as a passive HFSS unit cell. Substrate params are unverified assumptions (paper does not specify material/er).
+ui_enabled: false

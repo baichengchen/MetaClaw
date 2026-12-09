@@ -1,0 +1,47 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: hfss_canonical_farfield
+label: HFSS canonical far-field source
+engine: hfss
+execution_interface: canonical_control_plane
+canonical_compiler:
+  schema_version: metaclaw.canonical-skill-compiler/1.0
+  compiler_id: hfss_canonical_farfield_v1
+  solver: hfss
+  projection_profile: hfss_v242_canonical_source_v1
+  output_domain: far_field
+  compiler_manifest_sha256: '95bd700c7b23d5c5284b8bee84a6cffabbdfa7fa2b442542c2767ffde62a1907'
+  parameters:
+    frequency_ghz:
+      type: number
+      default: 5.8
+      minimum: 0.001
+      maximum: 1000000.0
+      canonical_unit: GHz
+    substrate_er:
+      type: number
+      default: 2.2
+      minimum: 1.0
+      maximum: 100000.0
+      canonical_unit: '1'
+    substrate_loss_tangent:
+      type: number
+      default: 0.001
+      minimum: 0.0
+      maximum: 1.0
+      canonical_unit: '1'
+description: Compile a reviewed solver-neutral dielectric scattering case and emit hash-bound PyAEDT source for a total realized-gain angular pattern.
+defaults:
+  frequency_ghz: 5.8
+  substrate_er: 2.2
+  substrate_loss_tangent: 0.001
+implemented: true
+ui_enabled: false
+maturity: production_preflight
+verification_scope: trusted_canonical_compiler_exact_projector_and_inert_pyaedt_source_only_no_aedt_launch_or_scientific_validation
+output_contract:
+  kind: far_field
+  quantity: realized_gain
+  coordinate_system: project_theta_phi
+  spatial_sampling: explicit_linear_theta_phi_grid
+  scientific_result_parser_available: false
+notes: Use through the canonical control-plane DAG. The compiler fixes source normalization and angular semantics; project generation remains no-launch source emission. Native AEDT execution and result certification are separate gates.

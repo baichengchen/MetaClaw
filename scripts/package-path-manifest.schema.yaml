@@ -1,0 +1,209 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: metaclaw.package-source-path-manifest/2.0
+title: MetaClaw package source path manifest
+type: object
+additionalProperties: false
+required:
+  - schema
+  - schema_document
+  - generator
+  - metadata
+  - distribution
+  - source_root
+  - selection
+  - packages
+  - console_scripts
+  - paths
+  - path_count
+  - wheel_path_count
+  - path_inventory_sha256
+  - claims
+  - claim_limits
+properties:
+  schema:
+    const: metaclaw.package-source-path-manifest/2.0
+  schema_document:
+    const: scripts/package-path-manifest.schema.yaml
+  generator:
+    const: scripts/package_path_manifest.py
+  metadata:
+    type: object
+    additionalProperties: false
+    required:
+      - path
+      - sha256
+    properties:
+      path:
+        const: python/pyproject.toml
+      sha256:
+        type: string
+        pattern: '^[0-9a-f]{64}$'
+  distribution:
+    type: object
+    additionalProperties: false
+    required:
+      - name
+      - requires_python
+      - version
+    properties:
+      name:
+        type: string
+        minLength: 1
+        maxLength: 512
+      requires_python:
+        type: string
+        minLength: 1
+        maxLength: 512
+      version:
+        type: string
+        minLength: 1
+        maxLength: 512
+  source_root:
+    const: python
+  selection:
+    type: object
+    additionalProperties: false
+    required:
+      - exclude
+      - include
+      - include_package_data
+      - package_data
+      - where
+    properties:
+      exclude:
+        $ref: '#/$defs/nonEmptyBoundedStrings'
+      include:
+        $ref: '#/$defs/nonEmptyBoundedStrings'
+      include_package_data:
+        const: false
+      package_data:
+        type: array
+        maxItems: 128
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - package
+            - patterns
+          properties:
+            package:
+              type: string
+              pattern: '^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*$'
+            patterns:
+              $ref: '#/$defs/nonEmptyBoundedStrings'
+      where:
+        $ref: '#/$defs/nonEmptyBoundedStrings'
+  packages:
+    type: array
+    minItems: 1
+    maxItems: 128
+    items:
+      type: string
+      pattern: '^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*$'
+  console_scripts:
+    type: array
+    maxItems: 64
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - module_path
+        - name
+        - target
+      properties:
+        module_path:
+          $ref: '#/$defs/portablePath'
+        name:
+          type: string
+          pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$'
+        target:
+          type: string
+          minLength: 3
+          maxLength: 512
+  paths:
+    type: array
+    minItems: 1
+    maxItems: 512
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - archive_path
+        - path
+        - role
+        - size_bytes
+      properties:
+        archive_path:
+          oneOf:
+            - $ref: '#/$defs/portablePath'
+            - type: 'null'
+        path:
+          $ref: '#/$defs/portablePath'
+        role:
+          enum:
+            - build_metadata
+            - distribution_readme
+            - package_data
+            - python_module
+        size_bytes:
+          type: integer
+          minimum: 1
+          maximum: 4194304
+  path_count:
+    type: integer
+    minimum: 1
+    maximum: 512
+  wheel_path_count:
+    type: integer
+    minimum: 1
+    maximum: 512
+  path_inventory_sha256:
+    type: string
+    pattern: '^[0-9a-f]{64}$'
+  claims:
+    type: object
+    additionalProperties: false
+    required:
+      - console_script_modules_resolved
+      - package_source_selection_verified
+      - package_imported
+      - solver_launched
+      - wheel_built
+      - wheel_contents_verified
+    properties:
+      console_script_modules_resolved:
+        const: true
+      package_source_selection_verified:
+        const: true
+      package_imported:
+        const: false
+      solver_launched:
+        const: false
+      wheel_built:
+        const: false
+      wheel_contents_verified:
+        const: false
+  claim_limits:
+    type: array
+    prefixItems:
+      - const: The manifest verifies static package metadata, selected source paths, and console-script module resolution only.
+      - const: The inventory digest commits source paths, roles, archive mappings, and recorded byte counts; it does not hash or attest source contents.
+      - const: It does not build or inspect a wheel, install the package, import project modules, or attest publishability.
+      - const: It does not launch AEDT or any solver and provides no runtime, convergence, or scientific-result evidence.
+    items: false
+    minItems: 4
+    maxItems: 4
+$defs:
+  portablePath:
+    type: string
+    minLength: 1
+    maxLength: 1024
+    pattern: ^(?!/)(?!.*(?:^|/)\.\.(?:/|$))(?!.*\\).+$
+  nonEmptyBoundedStrings:
+    type: array
+    minItems: 1
+    maxItems: 64
+    items:
+      type: string
+      minLength: 1
+      maxLength: 512

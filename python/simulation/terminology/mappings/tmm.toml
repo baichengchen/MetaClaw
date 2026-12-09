@@ -1,0 +1,96 @@
+schema_version = "1.0"
+mapping_version = "1.0.0"
+
+[solver]
+id = "tmm"
+name = "MetaClaw TMM"
+vendor = "MetaClaw"
+product = "MetaClaw Transfer-Matrix Optimizer"
+aliases = ["Transfer-Matrix Method", "TMM Optimizer"]
+domains = ["one-dimensional layered electromagnetics"]
+methods = ["transfer_matrix"]
+native_formats = ["MetaClaw TMM JSON", "NumPy", "CSV"]
+product_versions = ["repository schema 1"]
+api_versions = ["OptimizationConfig"]
+version_policy = "repository_pinned"
+docs_url = "https://github.com/baichengchen/MetaClaw/blob/main/python/tmm/config.py"
+
+[[terms]]
+canonical = "workflow.model"
+native = "OptimizationConfig"
+native_path = "config.OptimizationConfig"
+
+[[terms]]
+canonical = "workflow.setup"
+native = "GlobalConfig"
+native_path = "config.GlobalConfig"
+
+[[terms]]
+canonical = "formulation.frequency_domain"
+native = "frequency sweep"
+aliases = ["broadband TMM"]
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permittivity"
+native = "e1"
+scope = "material_endpoint_1"
+native_path = "MaterialProperty.e1"
+equivalence = "approximate"
+notes = "e1 and e2 are endpoint properties used by MetaClaw's anisotropic infill mixing model, not a complete scalar material definition."
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permittivity"
+native = "e2"
+scope = "material_endpoint_2"
+native_path = "MaterialProperty.e2"
+preferred = false
+equivalence = "approximate"
+notes = "e1 and e2 are endpoint properties used by MetaClaw's anisotropic infill mixing model, not a complete scalar material definition."
+
+[[terms]]
+canonical = "material.electromagnetic.loss_tangent"
+native = "loss_tangent"
+native_path = "MaterialProperty.loss_tangent"
+
+[[terms]]
+canonical = "study.frequency.start"
+native = "freq_start"
+native_path = "GlobalConfig.freq_start"
+
+[[terms]]
+canonical = "study.frequency.stop"
+native = "freq_stop"
+native_path = "GlobalConfig.freq_stop"
+
+[[terms]]
+canonical = "study.frequency.step"
+native = "freq_step"
+native_path = "GlobalConfig.freq_step"
+
+[[terms]]
+canonical = "study.frequency.solve"
+native = "target_freq_idx"
+aliases = ["target frequency"]
+native_path = "GlobalConfig.target_freq_idx"
+equivalence = "approximate"
+notes = "The native value is an index into the configured sweep, not a frequency quantity."
+
+[[terms]]
+canonical = "result.s_parameters"
+native = "compute_s_parameters"
+aliases = ["S11", "S12", "S21", "S22"]
+native_path = "TMMOptimizer.compute_s_parameters"
+
+[[terms]]
+canonical = "execution.solve"
+native = "optimize"
+aliases = ["run optimization"]
+native_path = "TMMOptimizer.optimize"
+equivalence = "broader"
+notes = "The engine solves the layered model repeatedly while optimizing infill and thickness."
+
+[[terms]]
+canonical = "execution.export_results"
+native = "save_results"
+native_path = "TMMOptimizer.save_results"
+

@@ -1,0 +1,15 @@
+.env
+.env.*
+sshInfo.txt
+*.pem
+*.key
+node_modules/
+target/
+dist/
+build/
+.venv/
+__pycache__/
+.pytest_cache/
+.metaclaw/
+tmp/
+output/

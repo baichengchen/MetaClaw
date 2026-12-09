@@ -1,0 +1,25 @@
+[package]
+name = "metaclaw-fem"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Rust H(curl) finite elements, meshing and solvers (HARP-033); NGSolve/Netgen are oracles only"
+
+[features]
+default = ["harp-lu"]
+harp-lu = ["dep:metaclaw-harp"]
+
+[dependencies]
+num-complex = { workspace = true }
+nalgebra = { workspace = true }
+num-bigint = "=0.4.8"
+num-traits = "=0.2.19"
+rayon = "=1.12.0"
+serde = { workspace = true }
+serde_json = { workspace = true }
+zip = { workspace = true }
+metaclaw-harp = { workspace = true, optional = true, features = ["std"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,99 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: pmsat
+profile_schema_version: '1.0.0'
+label: PMSat
+engine: hfss
+status: planned
+paper_title: 'PMSat: Optimizing Passive Metasurface for Low Earth Orbit Satellite Communication'
+description: Dual-band transmissive cross-slot meta-atom for LEO satellite uplink (29-30 GHz) and downlink (19-20 GHz).
+paper_file: pmsat.pdf
+hfss_pattern: pmsat_dual_band
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: floquet_two_port
+  pmsat_params:
+    num_layers: 4
+    air_gap_mm: 2.5
+    downlink_L1_mm: 3.6
+    downlink_k: 3
+    uplink_L2_mm: 1.6
+    uplink_LU_mm: 0.25
+    decoupling_angle_deg: 0
+    sweep_start_ghz: 18.0
+    sweep_stop_ghz: 32.0
+    sweep_step_ghz: 0.5
+  mock_response:
+    q_factor: 55
+    loss: 0.012
+defaults:
+  cell_width: 5.3
+  cell_height: 5.3
+  substrate_er: 2.2
+  substrate_loss_tangent: 0.001
+  substrate_thickness: 0.254
+  frequency_ghz: 24.5
+  substrate_material: Rogers RT/duroid 5880 (tm)
+  metal_material: copper
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 5.3
+    height_mm: 5.3
+  layers:
+    - name: substrate
+      role: dielectric
+      material: Rogers RT/duroid 5880
+      thickness_mm: 0.254
+      eps_r: 2.2
+      loss_tangent: 0.001
+      repeat: 4
+    - name: air_gap
+      role: air_gap
+      material: air
+      thickness_mm: 2.5
+      eps_r: 1.0
+  pattern: cross_slot
+  pattern_params:
+    num_layers: 4
+    air_gap_mm: 2.5
+    downlink_L1_mm: 3.6
+    downlink_k: 3
+    uplink_L2_mm: 1.6
+    uplink_LU_mm: 0.25
+    decoupling_angle_deg: 0
+  boundaries:
+    xy: periodic
+    z_min: open
+    z_top: open
+  ports:
+    - type: floquet
+      location: both
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 24.5
+    start_ghz: 18.0
+    stop_ghz: 32.0
+    step_ghz: 0.5
+    sweep_points: 29
+    sweep_type: Discrete
+  outputs:
+    - S11
+    - S12
+    - S21
+    - S22
+  design_flags:
+    transmissive: true
+    ground_plane: false
+    is_unit_cell: true
+simulation:
+  force_two_port: true
+  report_terms:
+    - S11
+    - S12
+    - S21
+    - S22
+implemented: false
+ui_enabled: false

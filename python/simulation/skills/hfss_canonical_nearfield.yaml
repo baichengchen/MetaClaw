@@ -1,0 +1,47 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: hfss_canonical_nearfield
+label: HFSS canonical near-field source
+engine: hfss
+execution_interface: canonical_control_plane
+canonical_compiler:
+  schema_version: metaclaw.canonical-skill-compiler/1.0
+  compiler_id: hfss_canonical_nearfield_v1
+  solver: hfss
+  projection_profile: hfss_v242_canonical_source_v1
+  output_domain: near_field
+  compiler_manifest_sha256: '0aa7174c4c1ac725c117d13d8c98317c0b20c64418872ceec9f191f208f38777'
+  parameters:
+    frequency_ghz:
+      type: number
+      default: 5.8
+      minimum: 0.001
+      maximum: 1000000.0
+      canonical_unit: GHz
+    substrate_er:
+      type: number
+      default: 2.2
+      minimum: 1.0
+      maximum: 100000.0
+      canonical_unit: '1'
+    substrate_loss_tangent:
+      type: number
+      default: 0.001
+      minimum: 0.0
+      maximum: 1.0
+      canonical_unit: '1'
+description: Compile a reviewed solver-neutral dielectric scattering case and emit hash-bound PyAEDT source for an explicit Cartesian E-field grid.
+defaults:
+  frequency_ghz: 5.8
+  substrate_er: 2.2
+  substrate_loss_tangent: 0.001
+implemented: true
+ui_enabled: false
+maturity: production_preflight
+verification_scope: trusted_canonical_compiler_exact_projector_and_inert_pyaedt_source_only_no_aedt_launch_or_scientific_validation
+output_contract:
+  kind: near_field
+  quantity: ComplexMag_E
+  coordinate_system: project_cartesian
+  spatial_sampling: explicit_uniform_cartesian_grid
+  scientific_result_parser_available: false
+notes: Use through the canonical control-plane DAG. Free-form text selects this compiler but cannot author geometry, materials, paths, code, mesh policy, or launch authorization. Project generation emits inert source only; AEDT materialization, solve, convergence, and field correctness remain separately gated.

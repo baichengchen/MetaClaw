@@ -1,0 +1,1398 @@
+{
+  "artifactPins": {
+    "tmp/windows-installer-20260908/archive_lean_hfss_pilot.py": "378b551b5956f804e00859c699b9c4295afbaeb70e550b98005de5bc66ed329e",
+    "tmp/windows-installer-20260908/hfss-dependency-closure-audit.json": "50df37bc4e6462d88d9b4b885f493cbe84f60a05d36eb81e6cfa928948251425",
+    "tmp/windows-installer-20260908/lean-hfss-canonical-v1/pip-resolver-report.json": "f2e2398a489a5078ad504eec851becedc4069862a46d39cf30b4a43fee5d366c",
+    "tmp/windows-installer-20260908/lean-hfss-canonical-v1/resolver-receipt.json": "30ef9a1ed7cf53af283e04926068a111ee3ac942c74f2150ec7cd83d8807ce01",
+    "tmp/windows-installer-20260908/lean-hfss-pilot-v1/archive-receipt.json": "e6de12cb1aa803a297331f47d4c8a0f2a727da075ab81e8a14f13dcff2782976",
+    "tmp/windows-installer-20260908/lean-hfss-pilot-v1/input.json": "ffd648d32f837bf9c7fa38dc23202fed9f601c2b6b11d8575ca70f75adc9428e",
+    "tmp/windows-installer-20260908/lean-hfss-pilot-v1/managed-runtime-descriptor.json": "3037da361b599eeefbe3259b40978d49695e490f83b64d7c24460b3c6c0f56d9",
+    "tmp/windows-installer-20260908/lean-hfss-pilot-v1/qualification-report-v2.json": "41603beeb7d2bb73466cc8054a4374024ebe80ba056104f670ea2d405dd9f32a",
+    "tmp/windows-installer-20260908/prepare_lean_hfss_pilot.py": "54e9feafef3606266a8c0e223917b9586caa66c34c11dab32b6f0f356250be66",
+    "tmp/windows-installer-20260908/probe_lean_hfss_pilot_v2.py": "51d5286a1a4cc46a12c56cb81e4875b8411675128ea195a2b23483fe182ffd9f"
+  },
+  "candidateCanonicalSupplyChain": {
+    "installedNothing": true,
+    "packages": {
+      "annotated-doc": "0.0.5",
+      "annotated-types": "0.8.0",
+      "ansys-api-edb": "0.3.2",
+      "ansys-edb-core": "0.3.3",
+      "ansys-tools-common": "0.5.1",
+      "attrs": "26.1.0",
+      "certifi": "2026.7.22",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.0",
+      "click": "8.4.2",
+      "clr-loader": "0.3.1",
+      "colorama": "0.4.6",
+      "contourpy": "1.3.3",
+      "cycler": "0.12.1",
+      "defusedxml": "0.7.1",
+      "fonttools": "4.63.0",
+      "grpcio": "1.83.0",
+      "idna": "3.18",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kiwisolver": "1.5.0",
+      "markdown-it-py": "4.2.0",
+      "matplotlib": "3.11.1",
+      "mdurl": "0.1.2",
+      "numpy": "2.4.6",
+      "packaging": "26.3",
+      "pandas": "3.0.5",
+      "pillow": "12.3.0",
+      "platformdirs": "4.11.2",
+      "protobuf": "6.33.6",
+      "psutil": "7.2.2",
+      "pyaedt": "1.0.1",
+      "pycparser": "3.0",
+      "pydantic": "2.13.4",
+      "pydantic-core": "2.46.4",
+      "pyedb": "0.81.0",
+      "pygments": "2.20.0",
+      "pyparsing": "3.3.2",
+      "python-dateutil": "2.9.0.post0",
+      "pythonnet": "3.1.0",
+      "pyyaml": "6.0.3",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rpds-py": "2026.6.3",
+      "scipy": "1.17.1",
+      "scooby": "0.11.2",
+      "shellingham": "1.5.4",
+      "six": "1.17.0",
+      "toml": "0.10.2",
+      "tomli-w": "1.2.0",
+      "typer": "0.27.1",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.4",
+      "tzdata": "2026.3",
+      "urllib3": "2.7.0",
+      "xmltodict": "1.0.4"
+    },
+    "passed": true,
+    "pins": {
+      "python/simulation/locks/metaclaw-python-hfss-win-py311.cdx.json": "1c0706b55b2005db3e4eb35906e37e439a01ea5e84008242b60c8cee9d7a5769",
+      "python/simulation/locks/requirements-hfss-win-py311.lock": "382b324d066b80c4932b1f81838c3062474329693f256b87fe794161f0366385",
+      "python/simulation/requirements-hfss-runtime.txt": "7817610b8f3e50c7e5f3860d0294f9172ec1bd60a58a22baf98f8560cf965828"
+    },
+    "resolverReportSha256": "f2e2398a489a5078ad504eec851becedc4069862a46d39cf30b4a43fee5d366c",
+    "schema": "metaclaw.lean-hfss-resolver-receipt/1",
+    "seconds": 12.328478700015694,
+    "sourceHelperSha256": "95a0a58f72ccc95531fcbc948c7c7fb512b259478247a9ba7465a9e05f0ef7fa"
+  },
+  "classification": "isolated_dependency_and_canonical_preparation_qualification",
+  "dependencyOnlyReductionAtOldCompression": {
+    "compressedMemberBytes": 264284448,
+    "rawBytes": 783195562,
+    "removedDistributions": [
+      {
+        "compressedBytes": 139057304,
+        "files": 12063,
+        "name": "torch",
+        "uncompressedBytes": 466216050,
+        "version": "2.13.0"
+      },
+      {
+        "compressedBytes": 48122409,
+        "files": 48,
+        "name": "opencv-python-headless",
+        "uncompressedBytes": 117603329,
+        "version": "5.0.0.93"
+      },
+      {
+        "compressedBytes": 15469677,
+        "files": 1999,
+        "name": "botocore",
+        "uncompressedBytes": 20133415,
+        "version": "1.43.70"
+      },
+      {
+        "compressedBytes": 13515631,
+        "files": 2599,
+        "name": "transformers",
+        "uncompressedBytes": 47420259,
+        "version": "5.15.0"
+      },
+      {
+        "compressedBytes": 12645613,
+        "files": 306,
+        "name": "onnxruntime",
+        "uncompressedBytes": 33164927,
+        "version": "1.20.1"
+      },
+      {
+        "compressedBytes": 7309455,
+        "files": 1572,
+        "name": "sympy",
+        "uncompressedBytes": 26843676,
+        "version": "1.14.0"
+      },
+      {
+        "compressedBytes": 4248171,
+        "files": 9,
+        "name": "hf-xet",
+        "uncompressedBytes": 9805474,
+        "version": "1.6.0"
+      },
+      {
+        "compressedBytes": 3524157,
+        "files": 113,
+        "name": "cryptography",
+        "uncompressedBytes": 8751508,
+        "version": "44.0.1"
+      },
+      {
+        "compressedBytes": 3504296,
+        "files": 105,
+        "name": "h5py",
+        "uncompressedBytes": 7953129,
+        "version": "3.16.0"
+      },
+      {
+        "compressedBytes": 2979886,
+        "files": 29,
+        "name": "magika",
+        "uncompressedBytes": 3323706,
+        "version": "0.6.3"
+      },
+      {
+        "compressedBytes": 2896637,
+        "files": 31,
+        "name": "tokenizers",
+        "uncompressedBytes": 7651556,
+        "version": "0.22.2"
+      },
+      {
+        "compressedBytes": 2237058,
+        "files": 603,
+        "name": "networkx",
+        "uncompressedBytes": 7039402,
+        "version": "3.6.1"
+      },
+      {
+        "compressedBytes": 1318028,
+        "files": 18,
+        "name": "sentencepiece",
+        "uncompressedBytes": 2601417,
+        "version": "0.2.2"
+      },
+      {
+        "compressedBytes": 888996,
+        "files": 194,
+        "name": "huggingface-hub",
+        "uncompressedBytes": 3067167,
+        "version": "1.27.0"
+      },
+      {
+        "compressedBytes": 876784,
+        "files": 345,
+        "name": "setuptools",
+        "uncompressedBytes": 2774160,
+        "version": "84.0.0"
+      },
+      {
+        "compressedBytes": 855551,
+        "files": 255,
+        "name": "peft",
+        "uncompressedBytes": 2767622,
+        "version": "0.20.0"
+      },
+      {
+        "compressedBytes": 724350,
+        "files": 132,
+        "name": "scikit-rf",
+        "uncompressedBytes": 2625833,
+        "version": "2.0.1"
+      },
+      {
+        "compressedBytes": 613091,
+        "files": 94,
+        "name": "mpmath",
+        "uncompressedBytes": 1950467,
+        "version": "1.3.0"
+      },
+      {
+        "compressedBytes": 444151,
+        "files": 92,
+        "name": "accelerate",
+        "uncompressedBytes": 1532016,
+        "version": "1.14.0"
+      },
+      {
+        "compressedBytes": 372715,
+        "files": 17,
+        "name": "safetensors",
+        "uncompressedBytes": 848526,
+        "version": "0.8.0"
+      },
+      {
+        "compressedBytes": 321607,
+        "files": 12,
+        "name": "regex",
+        "uncompressedBytes": 1197137,
+        "version": "2026.7.19"
+      },
+      {
+        "compressedBytes": 252329,
+        "files": 65,
+        "name": "werkzeug",
+        "uncompressedBytes": 766556,
+        "version": "3.1.8"
+      },
+      {
+        "compressedBytes": 233022,
+        "files": 63,
+        "name": "fsspec",
+        "uncompressedBytes": 752676,
+        "version": "2026.7.0"
+      },
+      {
+        "compressedBytes": 166628,
+        "files": 64,
+        "name": "boto3",
+        "uncompressedBytes": 991022,
+        "version": "1.43.70"
+      },
+      {
+        "compressedBytes": 155603,
+        "files": 33,
+        "name": "jinja2",
+        "uncompressedBytes": 497101,
+        "version": "3.1.6"
+      },
+      {
+        "compressedBytes": 141136,
+        "files": 54,
+        "name": "anyio",
+        "uncompressedBytes": 512638,
+        "version": "4.14.2"
+      },
+      {
+        "compressedBytes": 126882,
+        "files": 23,
+        "name": "beautifulsoup4",
+        "uncompressedBytes": 406708,
+        "version": "4.15.0"
+      },
+      {
+        "compressedBytes": 115263,
+        "files": 33,
+        "name": "flask",
+        "uncompressedBytes": 345058,
+        "version": "3.1.3"
+      },
+      {
+        "compressedBytes": 112037,
+        "files": 28,
+        "name": "filelock",
+        "uncompressedBytes": 352050,
+        "version": "3.32.2"
+      },
+      {
+        "compressedBytes": 103936,
+        "files": 24,
+        "name": "s3transfer",
+        "uncompressedBytes": 341586,
+        "version": "0.19.2"
+      },
+      {
+        "compressedBytes": 96456,
+        "files": 24,
+        "name": "humanfriendly",
+        "uncompressedBytes": 298963,
+        "version": "10.0"
+      },
+      {
+        "compressedBytes": 89099,
+        "files": 57,
+        "name": "pyreadline3",
+        "uncompressedBytes": 302009,
+        "version": "3.5.6"
+      },
+      {
+        "compressedBytes": 85361,
+        "files": 41,
+        "name": "tqdm",
+        "uncompressedBytes": 233757,
+        "version": "4.70.0"
+      },
+      {
+        "compressedBytes": 85307,
+        "files": 38,
+        "name": "httpcore",
+        "uncompressedBytes": 288234,
+        "version": "1.0.9"
+      },
+      {
+        "compressedBytes": 81259,
+        "files": 31,
+        "name": "httpx",
+        "uncompressedBytes": 295593,
+        "version": "0.28.1"
+      },
+      {
+        "compressedBytes": 72026,
+        "files": 45,
+        "name": "markitdown",
+        "uncompressedBytes": 219461,
+        "version": "0.1.7"
+      },
+      {
+        "compressedBytes": 60298,
+        "files": 24,
+        "name": "waitress",
+        "uncompressedBytes": 171671,
+        "version": "3.0.2"
+      },
+      {
+        "compressedBytes": 51129,
+        "files": 16,
+        "name": "coloredlogs",
+        "uncompressedBytes": 151336,
+        "version": "15.0.1"
+      },
+      {
+        "compressedBytes": 45962,
+        "files": 41,
+        "name": "qrcode",
+        "uncompressedBytes": 135978,
+        "version": "8.2"
+      },
+      {
+        "compressedBytes": 41988,
+        "files": 14,
+        "name": "soupsieve",
+        "uncompressedBytes": 144431,
+        "version": "2.9.2"
+      },
+      {
+        "compressedBytes": 41109,
+        "files": 23,
+        "name": "python-utils",
+        "uncompressedBytes": 126987,
+        "version": "4.0.0"
+      },
+      {
+        "compressedBytes": 39368,
+        "files": 19,
+        "name": "h11",
+        "uncompressedBytes": 104126,
+        "version": "0.16.0"
+      },
+      {
+        "compressedBytes": 34958,
+        "files": 17,
+        "name": "numpy-stl",
+        "uncompressedBytes": 109443,
+        "version": "4.0.0"
+      },
+      {
+        "compressedBytes": 28608,
+        "files": 16,
+        "name": "flatbuffers",
+        "uncompressedBytes": 88196,
+        "version": "25.12.19"
+      },
+      {
+        "compressedBytes": 22559,
+        "files": 17,
+        "name": "python-dotenv",
+        "uncompressedBytes": 62183,
+        "version": "1.2.2"
+      },
+      {
+        "compressedBytes": 20770,
+        "files": 15,
+        "name": "jmespath",
+        "uncompressedBytes": 68720,
+        "version": "1.1.0"
+      },
+      {
+        "compressedBytes": 16555,
+        "files": 12,
+        "name": "markdownify",
+        "uncompressedBytes": 49349,
+        "version": "1.2.3"
+      },
+      {
+        "compressedBytes": 16261,
+        "files": 15,
+        "name": "itsdangerous",
+        "uncompressedBytes": 47059,
+        "version": "2.2.0"
+      },
+      {
+        "compressedBytes": 14504,
+        "files": 13,
+        "name": "markupsafe",
+        "uncompressedBytes": 37220,
+        "version": "3.0.3"
+      },
+      {
+        "compressedBytes": 8468,
+        "files": 10,
+        "name": "blinker",
+        "uncompressedBytes": 24675,
+        "version": "1.9.0"
+      }
+    ],
+    "removedPackages": 50,
+    "removedRecordOwnedFiles": 21511
+  },
+  "licenseCheckout": false,
+  "limits": [
+    "No production lock, installed profile, registration, service or native job changed for this pilot.",
+    "Exact canonical preparation intentionally excludes PyAEDT/native imports, matching the retained full-profile probe; native execution is a separate gate.",
+    "Validation timings are individual runs with different file counts and warm-cache conditions, not a statistical performance benchmark.",
+    "Total archive-size reduction combines dependency removal, fewer ZIP headers, a smaller complete inventory and a different compression level.",
+    "Candidate canonical lock/SBOM differs from pilot lock comments/provenance; exact 57 versions and wheel hashes are unchanged. Production profile must be newly sealed against it."
+  ],
+  "nativeExecution": false,
+  "oldProfile": {
+    "archiveBytes": 397977165,
+    "archiveSha256": "4be84a5567469ed743f76506bfb0ee53b56d292cc8fc9f262d77ed02a2d10471",
+    "compression": "DEFLATE level 1",
+    "fullInventoryValidationSeconds": 59.203010000055656,
+    "manifestSha256": "46d2afb2b6a4665d8fe5394f6845d51e736f896cd34adb0f15acf6eff3f6f76d",
+    "packages": 107,
+    "registrationUnchangedSha256": "953a69ec449881860a5197961ad2aaff310eba673ccd8bc5cf2f622882dfcb2c",
+    "validationReportSha256": "8840a35f04467569524bc104fff266820bbdec98087717f087ce2b2e481f4d4c"
+  },
+  "pilot": {
+    "allMemberHashesPassed": true,
+    "archive": {
+      "byte_count": 114307125,
+      "path": "metaclaw-hfss-python-3.11.7-pyaedt-1.0.1-lean-pilot.zip",
+      "sha256": "b508e2564c68b3d52a5f0f0b9ef72070a6fbf887597ac3b6df2b94f037bf52e8"
+    },
+    "archiveBuildSeconds": 45.574175799963996,
+    "canonicalProbeSeconds": 2.7501238000113517,
+    "cases": {
+      "filter": {
+        "compatible": true,
+        "nodes": 30,
+        "runnerSha256": "0de79319bf968f3f8c6b46b781af1ed16b67497e050069f8fb64864efb7a040d",
+        "sweepPoints": 9,
+        "translated": true
+      },
+      "unit_cell": {
+        "compatible": true,
+        "nodes": 7,
+        "runnerSha256": "0de79319bf968f3f8c6b46b781af1ed16b67497e050069f8fb64864efb7a040d",
+        "sweepPoints": 9,
+        "translated": true
+      }
+    },
+    "compression": "DEFLATE default compressor on each ZIP member; old archive used level 1",
+    "dependencyCheckSeconds": 0.5503978000488132,
+    "dependencyEdges": [
+      {
+        "from": "ansys-api-edb",
+        "requirement": "grpcio>=1.44",
+        "resolvedVersion": "1.83.0"
+      },
+      {
+        "from": "ansys-api-edb",
+        "requirement": "protobuf<7,>=3.19.3",
+        "resolvedVersion": "6.33.6"
+      },
+      {
+        "from": "ansys-edb-core",
+        "requirement": "ansys-api-edb==0.3.2",
+        "resolvedVersion": "0.3.2"
+      },
+      {
+        "from": "ansys-edb-core",
+        "requirement": "protobuf>=4.25.8,<7",
+        "resolvedVersion": "6.33.6"
+      },
+      {
+        "from": "ansys-edb-core",
+        "requirement": "grpcio>=1.44.0",
+        "resolvedVersion": "1.83.0"
+      },
+      {
+        "from": "ansys-edb-core",
+        "requirement": "ansys-tools-common>=0.3.1",
+        "resolvedVersion": "0.5.1"
+      },
+      {
+        "from": "ansys-tools-common",
+        "requirement": "click>=8.1.3",
+        "resolvedVersion": "8.4.2"
+      },
+      {
+        "from": "ansys-tools-common",
+        "requirement": "platformdirs>=3.6",
+        "resolvedVersion": "4.11.2"
+      },
+      {
+        "from": "ansys-tools-common",
+        "requirement": "requests>=2.32.4",
+        "resolvedVersion": "2.34.2"
+      },
+      {
+        "from": "ansys-tools-common",
+        "requirement": "scooby>=0.5.12",
+        "resolvedVersion": "0.11.2"
+      },
+      {
+        "from": "ansys-tools-common",
+        "requirement": "typing-extensions>=4.5",
+        "resolvedVersion": "4.16.0"
+      },
+      {
+        "from": "cffi",
+        "requirement": "pycparser; implementation_name != \"PyPy\"",
+        "resolvedVersion": "3.0"
+      },
+      {
+        "from": "click",
+        "requirement": "colorama; platform_system == 'Windows'",
+        "resolvedVersion": "0.4.6"
+      },
+      {
+        "from": "clr-loader",
+        "requirement": "cffi>=1.17",
+        "resolvedVersion": "2.1.1"
+      },
+      {
+        "from": "contourpy",
+        "requirement": "numpy>=1.25",
+        "resolvedVersion": "2.4.6"
+      },
+      {
+        "from": "grpcio",
+        "requirement": "typing-extensions~=4.12",
+        "resolvedVersion": "4.16.0"
+      },
+      {
+        "from": "jsonschema",
+        "requirement": "attrs>=22.2.0",
+        "resolvedVersion": "26.1.0"
+      },
+      {
+        "from": "jsonschema",
+        "requirement": "jsonschema-specifications>=2023.03.6",
+        "resolvedVersion": "2025.9.1"
+      },
+      {
+        "from": "jsonschema",
+        "requirement": "referencing>=0.28.4",
+        "resolvedVersion": "0.37.0"
+      },
+      {
+        "from": "jsonschema",
+        "requirement": "rpds-py>=0.25.0",
+        "resolvedVersion": "2026.6.3"
+      },
+      {
+        "from": "jsonschema-specifications",
+        "requirement": "referencing>=0.31.0",
+        "resolvedVersion": "0.37.0"
+      },
+      {
+        "from": "markdown-it-py",
+        "requirement": "mdurl~=0.1",
+        "resolvedVersion": "0.1.2"
+      },
+      {
+        "from": "matplotlib",
+        "requirement": "contourpy>=1.0.1",
+        "resolvedVersion": "1.3.3"
+      },
+      {
+        "from": "matplotlib",
+        "requirement": "cycler>=0.10",
+        "resolvedVersion": "0.12.1"
+      },
+      {
+        "from": "matplotlib",
+        "requirement": "fonttools>=4.28.2",
+        "resolvedVersion": "4.63.0"
+      },
+      {
+        "from": "matplotlib",
+        "requirement": "kiwisolver>=1.3.1",
+        "resolvedVersion": "1.5.0"
+      },
+      {
+        "from": "matplotlib",
+        "requirement": "numpy>=1.25",
+        "resolvedVersion": "2.4.6"
+      },
+      {
+        "from": "matplotlib",
+        "requirement": "packaging>=20.0",
+        "resolvedVersion": "26.3"
+      },
+      {
+        "from": "matplotlib",
+        "requirement": "pillow>=9",
+        "resolvedVersion": "12.3.0"
+      },
+      {
+        "from": "matplotlib",
+        "requirement": "pyparsing>=3",
+        "resolvedVersion": "3.3.2"
+      },
+      {
+        "from": "matplotlib",
+        "requirement": "python-dateutil>=2.7",
+        "resolvedVersion": "2.9.0.post0"
+      },
+      {
+        "from": "pandas",
+        "requirement": "numpy>=1.26.0; python_version < \"3.14\"",
+        "resolvedVersion": "2.4.6"
+      },
+      {
+        "from": "pandas",
+        "requirement": "python-dateutil>=2.8.2",
+        "resolvedVersion": "2.9.0.post0"
+      },
+      {
+        "from": "pandas",
+        "requirement": "tzdata; sys_platform == \"win32\"",
+        "resolvedVersion": "2026.3"
+      },
+      {
+        "from": "pyaedt",
+        "requirement": "ansys-tools-common",
+        "resolvedVersion": "0.5.1"
+      },
+      {
+        "from": "pyaedt",
+        "requirement": "grpcio>=1.50.0",
+        "resolvedVersion": "1.83.0"
+      },
+      {
+        "from": "pyaedt",
+        "requirement": "jsonschema",
+        "resolvedVersion": "4.26.0"
+      },
+      {
+        "from": "pyaedt",
+        "requirement": "psutil>=6.0.0",
+        "resolvedVersion": "7.2.2"
+      },
+      {
+        "from": "pyaedt",
+        "requirement": "pyedb>=0.75.0",
+        "resolvedVersion": "0.81.0"
+      },
+      {
+        "from": "pyaedt",
+        "requirement": "tomli-w",
+        "resolvedVersion": "1.2.0"
+      },
+      {
+        "from": "pyaedt",
+        "requirement": "pyyaml",
+        "resolvedVersion": "6.0.3"
+      },
+      {
+        "from": "pyaedt",
+        "requirement": "defusedxml>=0.7",
+        "resolvedVersion": "0.7.1"
+      },
+      {
+        "from": "pyaedt",
+        "requirement": "numpy>=1.20.0",
+        "resolvedVersion": "2.4.6"
+      },
+      {
+        "from": "pyaedt",
+        "requirement": "pydantic>=2.6.4",
+        "resolvedVersion": "2.13.4"
+      },
+      {
+        "from": "pydantic",
+        "requirement": "annotated-types>=0.6.0",
+        "resolvedVersion": "0.8.0"
+      },
+      {
+        "from": "pydantic",
+        "requirement": "pydantic-core==2.46.4",
+        "resolvedVersion": "2.46.4"
+      },
+      {
+        "from": "pydantic",
+        "requirement": "typing-extensions>=4.14.1",
+        "resolvedVersion": "4.16.0"
+      },
+      {
+        "from": "pydantic",
+        "requirement": "typing-inspection>=0.4.2",
+        "resolvedVersion": "0.4.4"
+      },
+      {
+        "from": "pydantic-core",
+        "requirement": "typing-extensions>=4.14.1",
+        "resolvedVersion": "4.16.0"
+      },
+      {
+        "from": "pyedb",
+        "requirement": "numpy>=1.20.0,<3",
+        "resolvedVersion": "2.4.6"
+      },
+      {
+        "from": "pyedb",
+        "requirement": "pydantic>=2.6.4,<2.14",
+        "resolvedVersion": "2.13.4"
+      },
+      {
+        "from": "pyedb",
+        "requirement": "toml>=0.10.2",
+        "resolvedVersion": "0.10.2"
+      },
+      {
+        "from": "pyedb",
+        "requirement": "ansys-edb-core>=0.3.1",
+        "resolvedVersion": "0.3.3"
+      },
+      {
+        "from": "pyedb",
+        "requirement": "psutil",
+        "resolvedVersion": "7.2.2"
+      },
+      {
+        "from": "pyedb",
+        "requirement": "defusedxml>=0.7,<8.0",
+        "resolvedVersion": "0.7.1"
+      },
+      {
+        "from": "pyedb",
+        "requirement": "xmltodict",
+        "resolvedVersion": "1.0.4"
+      },
+      {
+        "from": "pyedb",
+        "requirement": "typer>=0.20.0",
+        "resolvedVersion": "0.27.1"
+      },
+      {
+        "from": "python-dateutil",
+        "requirement": "six >=1.5",
+        "resolvedVersion": "1.17.0"
+      },
+      {
+        "from": "pythonnet",
+        "requirement": "clr_loader<0.4.0,>=0.3.1",
+        "resolvedVersion": "0.3.1"
+      },
+      {
+        "from": "referencing",
+        "requirement": "attrs>=22.2.0",
+        "resolvedVersion": "26.1.0"
+      },
+      {
+        "from": "referencing",
+        "requirement": "rpds-py>=0.7.0",
+        "resolvedVersion": "2026.6.3"
+      },
+      {
+        "from": "referencing",
+        "requirement": "typing-extensions>=4.4.0; python_version < '3.13'",
+        "resolvedVersion": "4.16.0"
+      },
+      {
+        "from": "requests",
+        "requirement": "charset_normalizer<4,>=2",
+        "resolvedVersion": "3.5.0"
+      },
+      {
+        "from": "requests",
+        "requirement": "idna<4,>=2.5",
+        "resolvedVersion": "3.18"
+      },
+      {
+        "from": "requests",
+        "requirement": "urllib3<3,>=1.26",
+        "resolvedVersion": "2.7.0"
+      },
+      {
+        "from": "requests",
+        "requirement": "certifi>=2023.5.7",
+        "resolvedVersion": "2026.7.22"
+      },
+      {
+        "from": "rich",
+        "requirement": "markdown-it-py (>=2.2.0)",
+        "resolvedVersion": "4.2.0"
+      },
+      {
+        "from": "rich",
+        "requirement": "pygments (>=2.13.0,<3.0.0)",
+        "resolvedVersion": "2.20.0"
+      },
+      {
+        "from": "scipy",
+        "requirement": "numpy<2.7,>=1.26.4",
+        "resolvedVersion": "2.4.6"
+      },
+      {
+        "from": "typer",
+        "requirement": "shellingham>=1.3.0",
+        "resolvedVersion": "1.5.4"
+      },
+      {
+        "from": "typer",
+        "requirement": "rich>=13.8.0",
+        "resolvedVersion": "15.0.0"
+      },
+      {
+        "from": "typer",
+        "requirement": "annotated-doc>=0.0.2",
+        "resolvedVersion": "0.0.5"
+      },
+      {
+        "from": "typer",
+        "requirement": "colorama; platform_system == \"Windows\"",
+        "resolvedVersion": "0.4.6"
+      },
+      {
+        "from": "typing-inspection",
+        "requirement": "typing-extensions>=4.15.0",
+        "resolvedVersion": "4.16.0"
+      }
+    ],
+    "distributions": {
+      "annotated-doc": "0.0.5",
+      "annotated-types": "0.8.0",
+      "ansys-api-edb": "0.3.2",
+      "ansys-edb-core": "0.3.3",
+      "ansys-tools-common": "0.5.1",
+      "attrs": "26.1.0",
+      "certifi": "2026.7.22",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.0",
+      "click": "8.4.2",
+      "clr-loader": "0.3.1",
+      "colorama": "0.4.6",
+      "contourpy": "1.3.3",
+      "cycler": "0.12.1",
+      "defusedxml": "0.7.1",
+      "fonttools": "4.63.0",
+      "grpcio": "1.83.0",
+      "idna": "3.18",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kiwisolver": "1.5.0",
+      "markdown-it-py": "4.2.0",
+      "matplotlib": "3.11.1",
+      "mdurl": "0.1.2",
+      "numpy": "2.4.6",
+      "packaging": "26.3",
+      "pandas": "3.0.5",
+      "pillow": "12.3.0",
+      "platformdirs": "4.11.2",
+      "protobuf": "6.33.6",
+      "psutil": "7.2.2",
+      "pyaedt": "1.0.1",
+      "pycparser": "3.0",
+      "pydantic": "2.13.4",
+      "pydantic-core": "2.46.4",
+      "pyedb": "0.81.0",
+      "pygments": "2.20.0",
+      "pyparsing": "3.3.2",
+      "python-dateutil": "2.9.0.post0",
+      "pythonnet": "3.1.0",
+      "pyyaml": "6.0.3",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rpds-py": "2026.6.3",
+      "scipy": "1.17.1",
+      "scooby": "0.11.2",
+      "shellingham": "1.5.4",
+      "six": "1.17.0",
+      "toml": "0.10.2",
+      "tomli-w": "1.2.0",
+      "typer": "0.27.1",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.4",
+      "tzdata": "2026.3",
+      "urllib3": "2.7.0",
+      "xmltodict": "1.0.4"
+    },
+    "filesIncludingManifest": 9073,
+    "fullInventoryValidationSeconds": 18.89705549995415,
+    "packages": 57,
+    "pilotLockSha256": "b5dcbfd0901421d6b958f6223abc9b27029f8febd14644e3934d194559baba74",
+    "profileManifest": {
+      "byte_count": 1640952,
+      "sha256": "fc3c54d6bd36b75020005e065544b6f8282cb43ca2830ff1ea143f07dd254d9b"
+    },
+    "qualificationSeconds": 37.20043179998174,
+    "qualifierDifference": "Only the exact accepted lock constant changed in a scratch copy; all validation behavior unchanged.",
+    "qualifierSha256": "3dff83e872e674155490e88d6708f6c8d9b6edad9b49edd6161e7faea9bcb7d5",
+    "roundtripVerifySeconds": 3.752412100089714,
+    "sourceSnapshotSha256": "115cf0793f686919c5ffc4b745d23f69417dced4589be3509e5803919f4ea179",
+    "unpackedBytesIncludingManifest": 334602721
+  },
+  "retainedFailures": [
+    {
+      "reason": "Packaging default marker environment attempted a Windows version subprocess after the no-process guard; profile qualification and both translations had already passed. The corrected audit evaluates the exact explicit Windows marker environment with no subprocess.",
+      "reportSha256": "298813061872738feaa48cfe8945a9472c5411f408b1828e93b034c4cb321e04",
+      "scope": "scratch audit harness only"
+    }
+  ],
+  "schema": "metaclaw.lean-hfss-profile-evidence/1",
+  "scientificValidation": false,
+  "sourceModules": [
+    {
+      "byte_count": 84,
+      "path": "python/metaclaw_core/__init__.py",
+      "sha256": "9524d10dc47a0291fa95519e2fbe384f6106cec3f5343bf233f9e9468790b1dd"
+    },
+    {
+      "byte_count": 890,
+      "path": "python/metaclaw_core/aedt_edit/__init__.py",
+      "sha256": "2b4f5e014a0a3f06caef5bbf5e378272214e0630718c72da1a2f359499327a5d"
+    },
+    {
+      "byte_count": 8311,
+      "path": "python/metaclaw_core/aedt_edit/document.py",
+      "sha256": "d15ac4487f3aa4e1803ef42efe82103dbf9cf7a753f384a99956b1fbd06fe4af"
+    },
+    {
+      "byte_count": 2016,
+      "path": "python/metaclaw_core/aedt_edit/json_io.py",
+      "sha256": "6010e35441dd84feadbb3fc6e958ee8ac6574c8825a513996566be3165c4b978"
+    },
+    {
+      "byte_count": 11938,
+      "path": "python/metaclaw_core/aedt_edit/model.py",
+      "sha256": "09583ff1cc28f70de3bd98832fba427198a9c7995d1256e7894ae1dcad4b9564"
+    },
+    {
+      "byte_count": 1801,
+      "path": "python/metaclaw_core/aedt_edit/operations.py",
+      "sha256": "c69f544c558d0e613ca532586be809851da0a35b33315f15502e135347ba42ea"
+    },
+    {
+      "byte_count": 10412,
+      "path": "python/metaclaw_core/aedt_edit/recipes.py",
+      "sha256": "233d76ee529634e6fdc3c4b9c59df407ecd5e158fdc1de69c7351e7c0f6f4539"
+    },
+    {
+      "byte_count": 5799,
+      "path": "python/metaclaw_core/aedt_edit/service.py",
+      "sha256": "923c72c4a56148d9e26875aeac4a74ebe28d32baa8262dffe13f7f303c84e4a7"
+    },
+    {
+      "byte_count": 2357,
+      "path": "python/metaclaw_core/aedt_edit/solver_lanes.py",
+      "sha256": "3312c687813937bba3439f6bf44b9411f526354ae527163b1e3a760034febf9d"
+    },
+    {
+      "byte_count": 27510,
+      "path": "python/metaclaw_core/aedt_edit/static_inventory.py",
+      "sha256": "61eb9165f7264b0171e60fc61a3f15b3f8ac2ee33b7b5046cd8d26e4e37f132e"
+    },
+    {
+      "byte_count": 8118,
+      "path": "python/metaclaw_core/aedt_edit/transaction.py",
+      "sha256": "eb054d84ab735de2a6e376bba4f9fd8d01d0257d625842df9933482df2315619"
+    },
+    {
+      "byte_count": 2454,
+      "path": "python/metamaxwell/__init__.py",
+      "sha256": "c04e399460ec09a752ecae946a510de8d6c053b09e6d6943abf90257450a9c13"
+    },
+    {
+      "byte_count": 32479,
+      "path": "python/metamaxwell/admission.py",
+      "sha256": "f5cb9b4091385640d04cb8ed4b3a3defd029f13af2568a00f1cfe1bdf4b85ee5"
+    },
+    {
+      "byte_count": 15725,
+      "path": "python/metamaxwell/family.py",
+      "sha256": "f0acb9fd6a6c15044106fb314e8adcf339cfb4b1862295321b41bd962456da3a"
+    },
+    {
+      "byte_count": 2072,
+      "path": "python/metamaxwell/hfss_batch/__init__.py",
+      "sha256": "702fbcb46403d1ec19e4094f2e30e3c61e3607810bd064ce29580d1b97009cca"
+    },
+    {
+      "byte_count": 12774,
+      "path": "python/metamaxwell/hfss_batch/admission.py",
+      "sha256": "4c5dac2a08d6fd527a5b96cd4283e75310855f5beb91d163da74ce4d116ee7b9"
+    },
+    {
+      "byte_count": 41579,
+      "path": "python/metamaxwell/hfss_batch/contracts.py",
+      "sha256": "76b5f614f945f1535d48653ac3b2c1abec5cd15a1040ce0aa7034d59a8c13ce8"
+    },
+    {
+      "byte_count": 44235,
+      "path": "python/metamaxwell/hfss_batch/license.py",
+      "sha256": "953417a25a8d93f9bfa2d355f4ddc8a7ca2f6d7ef3a08e3002b871374dfe34d0"
+    },
+    {
+      "byte_count": 9279,
+      "path": "python/metamaxwell/hfss_batch/logcheck.py",
+      "sha256": "badae1a7b9649d9e5b10447a9400f54bef6d003b357acac06b835e4ba6803b91"
+    },
+    {
+      "byte_count": 109082,
+      "path": "python/metamaxwell/hfss_batch/result_validation.py",
+      "sha256": "f01d97a64bc041ae8d41e251af045ccbb7d7bebad5d1758097328c80c816f1b3"
+    },
+    {
+      "byte_count": 34348,
+      "path": "python/metamaxwell/hfss_batch/staging.py",
+      "sha256": "af8d1f6881bdde85fb7c0fadd95518981efa593b36b9d17c5c23bfbeabf5ba80"
+    },
+    {
+      "byte_count": 29343,
+      "path": "python/metamaxwell/hfss_batch/supervisor.py",
+      "sha256": "2ac39b8326311606b87ec91917aa222615a59d9dcb56d41e8bba3bc306afdf71"
+    },
+    {
+      "byte_count": 1187,
+      "path": "python/metamaxwell/hfss_campaign/__init__.py",
+      "sha256": "fa078c020eae8a19674e6590ed7c19b048d809c828f622fd890defb89befd833"
+    },
+    {
+      "byte_count": 66963,
+      "path": "python/metamaxwell/hfss_campaign/corpus_orchestrator.py",
+      "sha256": "55c537e5616fe9501fc43a94434ebfd5b63218db7a8b0a1acacca6c78034db0a"
+    },
+    {
+      "byte_count": 76461,
+      "path": "python/metamaxwell/hfss_campaign/corpus_storage.py",
+      "sha256": "ac58ebd9d2a005a26c616bbd106739766bf8be03ae76863b2e928fd2893e53ac"
+    },
+    {
+      "byte_count": 10508,
+      "path": "python/metamaxwell/hfss_campaign/nomenclature.py",
+      "sha256": "3d2ceb000567c036d84e84ecf93f474e7486811269cb6bacd669e90655766926"
+    },
+    {
+      "byte_count": 45496,
+      "path": "python/metamaxwell/hfss_campaign/planner.py",
+      "sha256": "2e2addccc8e656b0219d0cda627b392c2a1392040112fddac6eb0ace75fd2eab"
+    },
+    {
+      "byte_count": 41649,
+      "path": "python/metamaxwell/hfss_campaign/project_driver.py",
+      "sha256": "107380e2be867a825ca993e55f6693fab38487344cfbf3e33cc816ebf4317e20"
+    },
+    {
+      "byte_count": 318714,
+      "path": "python/metamaxwell/hfss_campaign/project_ledger.py",
+      "sha256": "fd8da85f43299ff574a18fc46374e4e1fd3ce5d70ec9f9884185876a76c8fe64"
+    },
+    {
+      "byte_count": 7515,
+      "path": "python/metamaxwell/hfss_campaign/report_coverage.py",
+      "sha256": "34199472fb81e9a8b942e076ba92acdf48d7769b83a4b41a30ab990d074c4d89"
+    },
+    {
+      "byte_count": 59333,
+      "path": "python/metamaxwell/hfss_campaign/result_verification.py",
+      "sha256": "2fe6b15bd587bae350be4e64cf8d1f1a6904bb4d1470a2d97c57d9b0d9642422"
+    },
+    {
+      "byte_count": 600,
+      "path": "python/metamaxwell/hfss_campaign/static_inventory.py",
+      "sha256": "4750601134fce5b082262868636b3ac518ddf37668cc40110b88a5143cd35ff7"
+    },
+    {
+      "byte_count": 1270,
+      "path": "python/metamaxwell/hfss_filter_pair/__init__.py",
+      "sha256": "a453b1904557bec3e868c43387c50c3ea975146d9ff5deb766c60cc3bd81cfe0"
+    },
+    {
+      "byte_count": 30322,
+      "path": "python/metamaxwell/hfss_filter_pair/job.py",
+      "sha256": "9e525ae54e0ba5e562834af561009cd27b9a190dbc35b3618af559dc267f3551"
+    },
+    {
+      "byte_count": 1827,
+      "path": "python/metamaxwell/hfss_ingest/__init__.py",
+      "sha256": "94c4b5f46933ad0cee8274b087d609943ce16080552dfc828e9ded1968aef204"
+    },
+    {
+      "byte_count": 38530,
+      "path": "python/metamaxwell/hfss_ingest/catalog.py",
+      "sha256": "87eaddfe5312c9320138f22bf21f2ecb5f1466178c8cace4049b561fc50b64ee"
+    },
+    {
+      "byte_count": 61285,
+      "path": "python/metamaxwell/hfss_ingest/inspect.py",
+      "sha256": "4ad6af13ed4b2f709866bbdec623a3869df78b5219c9937cf1046a28e5754343"
+    },
+    {
+      "byte_count": 102794,
+      "path": "python/metamaxwell/hfss_ingest/native_open_evidence.py",
+      "sha256": "cb22cc9cb2a7453f61506d51c21ed5e19d48ceb9726d5447d97f886b7967ac5f"
+    },
+    {
+      "byte_count": 5772,
+      "path": "python/metamaxwell/hfss_runtime/__init__.py",
+      "sha256": "f856f097c7ae7afddc1b21cc21267b950786cdf24eb5541e12b8d2e52e2d39a5"
+    },
+    {
+      "byte_count": 72163,
+      "path": "python/metamaxwell/hfss_runtime/bootstrap.py",
+      "sha256": "af27f0eb871362c26de4b0498a00b7b7ecf25957484558aa0d42d6f18cfade2b"
+    },
+    {
+      "byte_count": 281164,
+      "path": "python/metamaxwell/hfss_runtime/contained_runner.py",
+      "sha256": "191f13010740ec93e8cd523002134a8cbd18048242fdb3f4724f93e375ed4e24"
+    },
+    {
+      "byte_count": 24828,
+      "path": "python/metamaxwell/hfss_runtime/design_campaign.py",
+      "sha256": "7977696b6599a2a184a7d33527b6f3b5c1e3b1078c6e84ada9a1390b5b794e66"
+    },
+    {
+      "byte_count": 19953,
+      "path": "python/metamaxwell/hfss_runtime/design_host.py",
+      "sha256": "f6b41a86ff35a3bb354e5af9ccc23cd95533e3dd016013c85486d344550e7469"
+    },
+    {
+      "byte_count": 48478,
+      "path": "python/metamaxwell/hfss_runtime/license_executor.py",
+      "sha256": "5dbb474c3845ae9e7241e386fdd7b47c19ca8c81e5ebaa944304c093aecf52fa"
+    },
+    {
+      "byte_count": 12233,
+      "path": "python/metamaxwell/hfss_runtime/license_packaging.py",
+      "sha256": "046c53e5e3980ddf62b65088ba15625ffb949e53917cb02fec5b6fe87191a8eb"
+    },
+    {
+      "byte_count": 44492,
+      "path": "python/metamaxwell/hfss_runtime/native_open_workpack.py",
+      "sha256": "919333465683b043dfc9fc036956e07f2851345a075d75c851dbd200299c0d37"
+    },
+    {
+      "byte_count": 63439,
+      "path": "python/metamaxwell/hfss_runtime/p0hpc_journal.py",
+      "sha256": "86db83d0c5036598c9ec48999c252aab88cfb2ebdbea916e6100b19aaf383b3c"
+    },
+    {
+      "byte_count": 23451,
+      "path": "python/metamaxwell/hfss_runtime/packager.py",
+      "sha256": "616dae34ae17d44e37dd2c4c76f5b1c0b44dde1cae1350120613d9384f1f82aa"
+    },
+    {
+      "byte_count": 10519,
+      "path": "python/metamaxwell/manifest.py",
+      "sha256": "b5c7879c95219385f2cdb63cf0c306e6cf5ef4cd8f139ecd9b0872ff510b1fac"
+    },
+    {
+      "byte_count": 35625,
+      "path": "python/metamaxwell/spec.py",
+      "sha256": "2dba4f65efee4e5a00654541ac73b7f1d980a6a60c1b7784aa26c8952600289b"
+    },
+    {
+      "byte_count": 0,
+      "path": "python/simulation/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "byte_count": 666,
+      "path": "python/simulation/adapters/__init__.py",
+      "sha256": "08c26b9b4726f0d6d9e3dc078cebfc6d074f7de556d8560f4cc15f3e52c7a1bb"
+    },
+    {
+      "byte_count": 11216,
+      "path": "python/simulation/adapters/base.py",
+      "sha256": "fb2efd36ed45a886876c5fc5c9f5d9d0f37a72abea2749229915c8875836929c"
+    },
+    {
+      "byte_count": 11389,
+      "path": "python/simulation/adapters/comsol_adapter.py",
+      "sha256": "b6e79dd53f920493ada0e1117890dcc096a9a0580ceca14c73e7aefe8141fd20"
+    },
+    {
+      "byte_count": 1768085,
+      "path": "python/simulation/adapters/hfss_adapter.py",
+      "sha256": "8e6ee7ea154408877304f63e5c564d293d15ebf5de569f2c68f4ac255c9bc6fc"
+    },
+    {
+      "byte_count": 201,
+      "path": "python/simulation/adapters/hfss_construction/__init__.py",
+      "sha256": "d8cf1488f28e56dfca4dec377a51ba83c2fc99f6bb70b92af4c26b11797fed7b"
+    },
+    {
+      "byte_count": 24800,
+      "path": "python/simulation/adapters/hfss_construction/canonical_design.py",
+      "sha256": "899527905547c34c342619589f25eac60715c054d43e1857f9e48e98c484e482"
+    },
+    {
+      "byte_count": 8401,
+      "path": "python/simulation/adapters/hfss_construction/geometry.py",
+      "sha256": "ed693d5b05d8d9a2610f42a9bc8d84b086a90f223da475565f7637b469ce7ca7"
+    },
+    {
+      "byte_count": 1218,
+      "path": "python/simulation/adapters/hfss_construction/intent.py",
+      "sha256": "209a65b4c51376a1dc1f1de7d38de7fb600d93810dfd83e8f58fa48169c008be"
+    },
+    {
+      "byte_count": 11213,
+      "path": "python/simulation/adapters/hfss_construction/mesh_operations.py",
+      "sha256": "6d4854d30b438b3123800a1db8b039cea78620e35b4f15a96fc2201353bda212"
+    },
+    {
+      "byte_count": 6140,
+      "path": "python/simulation/adapters/hfss_construction/ports.py",
+      "sha256": "ae1176bce0b58c0903994a18a916ca7266db495cde07a5b571058ce8c5b32858"
+    },
+    {
+      "byte_count": 18234,
+      "path": "python/simulation/adapters/hfss_construction/retained_field_profile.py",
+      "sha256": "4b688d38cb245e36a4855ec3e66140e626b84fee49bebce3c2103f560e8739c7"
+    },
+    {
+      "byte_count": 13016,
+      "path": "python/simulation/adapters/hfss_construction/retained_field_transport.py",
+      "sha256": "ccfdb859c470dc8a769474badb4b19bfb3099499cbf2fdb4258d0926833590f5"
+    },
+    {
+      "byte_count": 3976,
+      "path": "python/simulation/adapters/hfss_construction/units.py",
+      "sha256": "d9ba9f79755d9fac431f8f95a0612c56f7687bf614c5a6c62c49958d6a729574"
+    },
+    {
+      "byte_count": 7484,
+      "path": "python/simulation/adapters/hfss_construction/workflow.py",
+      "sha256": "25642c423566310514118965ad9adbffb51e5c883111f2fc20431a6f65220a26"
+    },
+    {
+      "byte_count": 21439,
+      "path": "python/simulation/adapters/sionna_adapter.py",
+      "sha256": "2fed969f87a6411bb55d547d0c20aaf465dee964736e828c25fb211f93bb2b87"
+    },
+    {
+      "byte_count": 29469,
+      "path": "python/simulation/canonical_validator.py",
+      "sha256": "1ba55360968e7b112eaa222faa159d90d8791c128222f4ffb50cc9b6b1b4a906"
+    },
+    {
+      "byte_count": 1354,
+      "path": "python/simulation/filterlib/__init__.py",
+      "sha256": "c35af5acc53d7052eb2ea70a498692c6058848014f685fac43fcbf82a32f06b9"
+    },
+    {
+      "byte_count": 10236,
+      "path": "python/simulation/filterlib/canonical_hfss.py",
+      "sha256": "eaf7c976bd8a23a84e93028543c00c99ec3a7062a3a27829dca5008c3026773f"
+    },
+    {
+      "byte_count": 27937,
+      "path": "python/simulation/filterlib/realization.py",
+      "sha256": "5a0eb3877c8ac49ad2f4f3e2ee4757017aae3df04a91fa81c61bb1a0fc74b077"
+    },
+    {
+      "byte_count": 767,
+      "path": "python/simulation/filterlib/spec.py",
+      "sha256": "465a77e5cb54cf8adbb08e7d9f915c0d8dfc40870afb95e985e1c58db9621a47"
+    },
+    {
+      "byte_count": 11713,
+      "path": "python/simulation/filterlib/synthesis.py",
+      "sha256": "2acf4611cb16aff4253c7ba230269dadfe91e84afe0c46c9c77d2d843b801197"
+    },
+    {
+      "byte_count": 96903,
+      "path": "python/simulation/hfss_license_gate.py",
+      "sha256": "45adb18b163e2d19ae92700e1a239b856c89abf6ebdd01aaa9d44dd9a8afeb97"
+    },
+    {
+      "byte_count": 1613,
+      "path": "python/simulation/materials/__init__.py",
+      "sha256": "006a109c772522e25c4b1c6566fe4faee735c9cf8634c1fdfe3614bbe9fd5e61"
+    },
+    {
+      "byte_count": 21843,
+      "path": "python/simulation/materials/store.py",
+      "sha256": "a8156c1499d357eaa457f3e92611e603a74de58821c102c7ee4ef6e6787c3913"
+    },
+    {
+      "byte_count": 0,
+      "path": "python/simulation/modules/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "byte_count": 7301,
+      "path": "python/simulation/modules/skill_profile_contract.py",
+      "sha256": "fcf7d7cf3e4858be2004c067f17536f95335acfe4e97db2c71d413854d5eb9f3"
+    },
+    {
+      "byte_count": 17403,
+      "path": "python/simulation/modules/skill_profiles.py",
+      "sha256": "d8c378809af8a3191cc0e917111985bffc78d0c5d60d506eaf5051a24bb9f216"
+    },
+    {
+      "byte_count": 37326,
+      "path": "python/simulation/multiphysics_ir.py",
+      "sha256": "6ca85bfd2f54a8053521775861b9c941123881ee7a42666f9ab69785cc7574ed"
+    },
+    {
+      "byte_count": 2590,
+      "path": "python/simulation/simir/__init__.py",
+      "sha256": "af81d50a9999756fa2137905ce7c1b6f85512c057cb7a40c49333ebb59736a5a"
+    },
+    {
+      "byte_count": 17610,
+      "path": "python/simulation/simir/adapter_selection.py",
+      "sha256": "bb0c149843bbd5a8063b4740fbb798839e51722404a3e68cc456d377bbacf355"
+    },
+    {
+      "byte_count": 26367,
+      "path": "python/simulation/simir/converters.py",
+      "sha256": "d507404171a10235824260a814ab14e691566380ac6bb9c1be92c2bbfda64112"
+    },
+    {
+      "byte_count": 10000,
+      "path": "python/simulation/simir/design_builders.py",
+      "sha256": "47ceed1314d71e037bd7af664b6fdd1176e3b1e644e35d47bef1466d94fd7224"
+    },
+    {
+      "byte_count": 15660,
+      "path": "python/simulation/simir/material_grounding.py",
+      "sha256": "09c322c25bcfcd4e6a861f12a62f8c3d33e025e32a5369fccbd6903b06a5bda0"
+    },
+    {
+      "byte_count": 10955,
+      "path": "python/simulation/simir/material_repair.py",
+      "sha256": "19aece6cfe398b74a838bcd60ea0c17367dc0ba6e25688cea17d5b905d20f04f"
+    },
+    {
+      "byte_count": 7476,
+      "path": "python/simulation/simir/models.py",
+      "sha256": "225e023197f8afd73136ade185091e6c703d04db52568a72b162deff38a2abc0"
+    },
+    {
+      "byte_count": 26376,
+      "path": "python/simulation/simir/motion.py",
+      "sha256": "271ff2557ea75871c3f6e6d35df7be4eb5222a4ed3950c3f5dd6b740c97592da"
+    },
+    {
+      "byte_count": 58716,
+      "path": "python/simulation/simir/skill_converter.py",
+      "sha256": "551d989b4b2dbd99e84eee30f349d3d07ee993215a4a13e3a9afe629e924d98f"
+    },
+    {
+      "byte_count": 17144,
+      "path": "python/simulation/simir/terminal_repair.py",
+      "sha256": "c92eae65fcbad0f721dab6b07467a569266284171ec1d5e250a27b256a3790bb"
+    },
+    {
+      "byte_count": 29197,
+      "path": "python/simulation/simir/validate.py",
+      "sha256": "7de94c154e3f02e0361640c42eaa49065f6a0488bc54df5d2656edda04f669ef"
+    }
+  ]
+}

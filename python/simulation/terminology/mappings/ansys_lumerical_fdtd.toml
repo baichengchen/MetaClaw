@@ -1,0 +1,185 @@
+schema_version = "1.0"
+mapping_version = "1.0.0"
+
+[solver]
+id = "ansys_lumerical_fdtd"
+name = "Ansys Lumerical FDTD"
+vendor = "Ansys"
+product = "Lumerical FDTD"
+aliases = ["Lumerical FDTD", "FDTD Solutions", "Lumerical"]
+domains = ["electromagnetics", "photonics"]
+methods = ["finite_difference_time_domain"]
+native_formats = ["fsp", "Lumerical script", "Python API", "MAT"]
+product_versions = []
+api_versions = []
+version_policy = "latest_compatible"
+docs_url = "https://optics.ansys.com/hc/en-us/articles/360034382534-FDTD-solver-Simulation-Object"
+
+[[terms]]
+canonical = "workflow.model"
+native = "FDTD project"
+aliases = ["FSP project"]
+
+[[terms]]
+canonical = "workflow.setup"
+native = "FDTD simulation region"
+aliases = ["FDTD solver region", "addfdtd"]
+native_path = "addfdtd"
+
+[[terms]]
+canonical = "formulation.time_domain"
+native = "FDTD"
+scope = "formulation"
+
+[[terms]]
+canonical = "numerical_method.finite_difference_time_domain"
+native = "FDTD"
+scope = "solver_method"
+
+[[terms]]
+canonical = "geometry.primitive.box"
+native = "Rectangle"
+aliases = ["addrect"]
+native_path = "addrect"
+
+[[terms]]
+canonical = "geometry.primitive.sphere"
+native = "Sphere"
+aliases = ["addsphere"]
+native_path = "addsphere"
+
+[[terms]]
+canonical = "geometry.primitive.cylinder"
+native = "Circle"
+aliases = ["addcircle"]
+native_path = "addcircle"
+equivalence = "narrower"
+notes = "A 3D extruded Circle object is Lumerical's cylindrical primitive."
+
+[[terms]]
+canonical = "geometry.import"
+native = "Import"
+aliases = ["addimport", "import object"]
+native_path = "addimport"
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permittivity"
+native = "refractive index"
+aliases = ["index"]
+equivalence = "conditional"
+requires = ["isotropic nonmagnetic material", "explicit dispersion convention"]
+notes = "Refractive index maps to permittivity only under stated magnetic and dispersion assumptions."
+
+[[terms]]
+canonical = "material.electromagnetic.electric_conductivity"
+native = "conductivity"
+
+[[terms]]
+canonical = "interface.port.wave"
+native = "Port"
+aliases = ["addport"]
+native_path = "addport"
+equivalence = "broader"
+notes = "An FDTD Port bundles a modal interface, monitor, mode expansion, and optional source role."
+source_url = "https://optics.ansys.com/hc/en-us/articles/360034382554-Ports-FDTD-Simulation-Object"
+
+[[terms]]
+canonical = "excitation.port_mode"
+native = "source mode"
+aliases = ["source port"]
+scope = "port_group"
+source_url = "https://optics.ansys.com/hc/en-us/articles/360034382554-Ports-FDTD-Simulation-Object"
+
+[[terms]]
+canonical = "excitation.mode_source"
+native = "Mode source"
+aliases = ["addmode"]
+native_path = "addmode"
+source_url = "https://optics.ansys.com/hc/en-us/articles/360034902153-Sources-Integrated-mode-source"
+
+[[terms]]
+canonical = "excitation.plane_wave"
+native = "Plane wave source"
+aliases = ["addplane"]
+native_path = "addplane"
+
+[[terms]]
+canonical = "excitation.frequency"
+native = "center frequency"
+aliases = ["center wavelength"]
+scope = "source"
+equivalence = "approximate"
+notes = "Frequency and wavelength representations require unit-aware reciprocal conversion."
+
+[[terms]]
+canonical = "domain.absorbing_layer"
+native = "PML"
+aliases = ["PML boundary"]
+
+[[terms]]
+canonical = "boundary.periodic"
+native = "Periodic"
+
+[[terms]]
+canonical = "boundary.periodic"
+native = "Bloch"
+preferred = false
+equivalence = "narrower"
+notes = "Bloch boundaries are periodic boundaries with a phase shift."
+
+[[terms]]
+canonical = "boundary.perfect_electric_conductor"
+native = "Metal"
+equivalence = "narrower"
+
+[[terms]]
+canonical = "mesh.global_max_element_length"
+native = "dx, dy, dz"
+aliases = ["mesh override", "maximum mesh step"]
+scope = "mesh_override_region"
+equivalence = "approximate"
+notes = "Lumerical mesh overrides are directional grid steps rather than one global maximum element length."
+
+[[terms]]
+canonical = "sensor.field_monitor"
+native = "Frequency-domain field and power monitor"
+aliases = ["DFT monitor", "Power monitor", "addpower"]
+native_path = "addpower"
+
+[[terms]]
+canonical = "sensor.port_monitor"
+native = "Port"
+scope = "monitor_role"
+equivalence = "broader"
+notes = "The same Port object also supplies modal-interface and optional source behavior."
+
+[[terms]]
+canonical = "result.s_parameters"
+native = "S result"
+aliases = ["S-parameters", "S-parameter sweep"]
+
+[[terms]]
+canonical = "result.near_field"
+native = "monitor field data"
+aliases = ["E monitor result"]
+
+[[terms]]
+canonical = "result.far_field"
+native = "farfield3d"
+aliases = ["far field projection"]
+native_path = "farfield3d"
+
+[[terms]]
+canonical = "result.electric_field"
+native = "E"
+aliases = ["electric field"]
+
+[[terms]]
+canonical = "execution.solve"
+native = "run"
+
+[[terms]]
+canonical = "execution.export_results"
+native = "export"
+aliases = ["matlabsave", "savedata"]
+

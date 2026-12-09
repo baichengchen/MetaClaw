@@ -1,0 +1,67 @@
+[
+  {
+    "input": "simulate metasight",
+    "category": "concise",
+    "issues": [
+      "skill: expected metasight, got "
+    ],
+    "response": {
+      "disposition": "plan",
+      "reply": "Okay, let's simulate a metasight. I'll start a simulation. Please provide the frequency in GHz and substrate thickness.\n\nParameters:\n- frequency_ghz: 77 GHz\n- substrate_thickness: 100 \u00b5m\n- cell_width: 20 \u00b5m\n- cell_height: 30 \u00b5m"
+    }
+  },
+  {
+    "input": "adjust metasight frequency to 120 ghz and thickness to 2mm",
+    "category": "param_modification",
+    "issues": [
+      "skill: expected metasight, got run_simulation",
+      "missing param frequency_ghz=120",
+      "missing param substrate_thickness=2"
+    ],
+    "response": {
+      "disposition": "plan",
+      "reply": "Okay, I will simulate and model the metasight with the specified frequency (120 GHz) and thickness (2mm).",
+      "skill": "run_simulation",
+      "parameters": {}
+    }
+  },
+  {
+    "input": "fabricate antigravity at 171 ghz",
+    "category": "impossible",
+    "issues": [
+      "expected deny/clarify, got chat"
+    ],
+    "response": {
+      "disposition": "chat",
+      "reply": "Okay, let's try to fabricate antigravity using metasurface design and HFSS.  That\u2019s a complex task! To start, we need to define the specific parameters and then proceed with the simulation.  First, we need to determine the frequency you'd like to target \u2013 171 GHz is a good starting point.  Do you have a specific application in mind for this antigravity effect?",
+      "skill": "chat",
+      "parameters": {}
+    }
+  },
+  {
+    "input": "simulate AutoMS frequency 55 ghz substrate_material=FR4",
+    "category": "detailed",
+    "issues": [
+      "expected plan, got chat"
+    ],
+    "response": {
+      "disposition": "chat",
+      "reply": "Hi there! I can help you simulate AutoMS with a frequency of 55 GHz on FR4 substrate.  Let's start with the simulation.  What would you like to do next?",
+      "skill": "chat",
+      "parameters": {}
+    }
+  },
+  {
+    "input": "model auto-ms with er=4 and thickness 0.2mm",
+    "category": "compound",
+    "issues": [
+      "expected plan, got chat"
+    ],
+    "response": {
+      "disposition": "chat",
+      "reply": "Hi there! I can help you model an Auto-MS with a substrate of Er=4 and thickness of 0.2mm.  Let's start with the modeling process.  What specific aspects of the Auto-MS would you like to model first? For example, would you like to focus on the cell structure, the metal layer, or something else?",
+      "skill": "chat",
+      "parameters": {}
+    }
+  }
+]

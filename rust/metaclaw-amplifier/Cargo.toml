@@ -1,0 +1,17 @@
+[package]
+name = "metaclaw-amplifier"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+num-complex.workspace = true
+nalgebra.workspace = true
+metaclaw-contracts.workspace = true
+metaclaw-ado.workspace = true
+
+[lints]
+workspace = true

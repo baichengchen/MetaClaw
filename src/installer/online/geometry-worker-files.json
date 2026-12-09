@@ -1,0 +1,17 @@
+[
+  "metaclaw_core/__init__.py",
+  "metaclaw_core/geometry/__init__.py",
+  "metaclaw_core/geometry/assistant_tools.py",
+  "metaclaw_core/geometry/assistant_worker.py",
+  "metaclaw_core/geometry/drafts.py",
+  "metaclaw_core/geometry/harp_scene.py",
+  "metaclaw_core/geometry/kernel.py",
+  "metaclaw_core/geometry/model.py",
+  "metaclaw_core/geometry/scene_lowering.py",
+  "metaclaw_core/geometry/service.py",
+  "metaclaw_core/geometry/voxel.py",
+  "metaclaw_core/geometry/worker.py",
+  "metaclaw_core/materials/__init__.py",
+  "metaclaw_core/materials/catalogue.json",
+  "metaclaw_core/tool_schema.py"
+]

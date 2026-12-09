@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/static/yaml-data.js" nonce="{{ csp_nonce }}"></script>
+<link rel="stylesheet" href="/static/metahz-theme.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Metasurface Design Studio · MetaClaw</title>
+  <script nonce="{{ csp_nonce }}" src="/static/control-auth.js"></script>
+  <link rel="stylesheet" href="/static/metaclaw-nav.css">
+  <link rel="stylesheet" href="/static/metasurface-studio.css">
+<link rel="stylesheet" href="/static/metahz-runtime-theme.css">
+</head>
+<body class="mh-runtime mh-page-metasurface">
+  <div id="mcnav-root"></div>
+  <script nonce="{{ csp_nonce }}" src="/static/metaclaw-nav.js"></script>
+  <main class="metasurface-studio">
+    <header class="studio-heading">
+      <p class="studio-eyebrow">METACLAW WORKSPACES</p>
+      <h1>Metasurface Design Studio</h1>
+      <p>Design a unit cell, then explore how a metasurface changes signal coverage.</p>
+    </header>
+    <section class="studio-tools" aria-label="Metasurface design tools">
+      <article class="studio-card">
+        <div class="studio-art studio-cell" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <p class="studio-step">01 · UNIT CELL</p>
+        <h2>Unit Cell Designer</h2>
+        <p>Create and edit the geometry of a single cell. Set its dimensions and materials, and prepare supported electromagnetic verification.</p>
+        <a class="studio-open" href="/3d">Open Unit Cell Designer <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="studio-card">
+        <div class="studio-art studio-array" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="studio-step">02 · METASURFACE</p>
+        <h2>Metasurface Designer</h2>
+        <p>Position a metasurface in an indoor or outdoor scene. Configure its array and phase design, then compare signal coverage with a connected solver.</p>
+        <a class="studio-open" href="/scene">Open Metasurface Designer <span aria-hidden="true">→</span></a>
+      </article>
+    </section>
+    <footer class="studio-footer"><p>Each workspace shows the readiness of its configured runtime and solver.</p><a href="/configurator">Manage runtime defaults →</a></footer>
+  </main>
+<footer class="mh-copyright"><span>©2026 MetaHz.ai. All rights reserved.</span><a href="https://metahz.ai/license">Copyright &amp; license</a></footer>
+</body>
+</html>

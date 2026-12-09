@@ -1,0 +1,175 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: comsol_farfield
+label: COMSOL RF far-field realized-gain preflight
+engine: comsol
+status: production_preflight
+description: Validate a reviewed COMSOL 6.2 RF MPH binding for an explicit angular realized-gain CSV contract without launching COMSOL.
+defaults:
+  allow_launch: false
+  export_fields: false
+  multiphysics_problem:
+    schema_name: metaclaw.multiphysics_problem
+    schema_version: '1.0'
+    problem_id: farfield_rf_probe
+    template:
+      id: rf_farfield_probe
+      version: '1.0'
+    parameters:
+      frequency:
+        value: 2450000000.0
+        unit: Hz
+      input_power:
+        value: 1.0
+        unit: W
+    geometry:
+      dimension: 3
+      objects:
+        - id: radiator
+          kind: reviewed_template_selection
+          role: radiator
+        - id: farfield_domain
+          kind: reviewed_template_domain_selection
+          role: homogeneous_far_field_domain
+        - id: farfield_boundary
+          kind: reviewed_template_boundary_selection
+          role: far_field_boundary
+    coordinate_system:
+      kind: spherical_theta_phi
+      length_unit: m
+      angle_unit: deg
+    mesh:
+      strategy: physics_controlled
+      fidelity: physics_controlled_fine
+    physics_nodes:
+      - id: rf
+        kind: electromagnetic_waves_frequency_domain
+        required_module: rf
+        dependent_variables:
+          - electric_field
+          - far_field_electric_field
+          - realized_gain
+        material_fields:
+          - relative_permittivity
+          - relative_permeability
+          - electrical_conductivity
+          - loss_tangent
+        boundary_condition_kinds:
+          - port
+          - lumped_port
+          - perfect_electric_conductor
+          - impedance
+          - scattering
+          - far_field_domain
+          - far_field_calculation
+    coupling_edges: []
+    materials:
+      - id: template_materials
+        properties:
+          source: reviewed_mph_template
+          far_field_domain_must_be_homogeneous: true
+    material_assignments:
+      - id: template_material_binding
+        material_id: template_materials
+        selection: reviewed_template_selections
+    boundary_conditions:
+      - id: open_boundary_binding
+        kind: reviewed_template_open_boundary
+        selection: farfield_boundary
+      - id: far_field_calculation_binding
+        kind: reviewed_template_far_field_calculation
+        feature_tag: ffc1
+        far_field_variable: Efar
+    initial_conditions: []
+    excitations:
+      - id: port_source_binding
+        kind: reviewed_template_port
+        feature_tag: port1
+        normalization: accepted_power
+    frequency_time:
+      kind: frequency_domain
+      frequency_parameter: frequency
+    requested_fields:
+      - name: far_field_realized_gain_db
+        unit: dB
+        comsol_expression: emw.rGaindBEfar
+    far_field_outputs:
+      - id: realized_gain_pattern
+        kind: far_field
+        format: csv
+        quantity: realized_gain_db
+        unit: dB
+        comsol_interface_tag: emw
+        comsol_expression: emw.rGaindBEfar
+        far_field_variable: Efar
+        source_normalization: accepted_power_port_realized_gain
+        coordinate_system: spherical_theta_phi
+        component_tag: comp1
+        geometry_tag: geom1
+        mesh_tag: mesh1
+        study_tag: std1
+        dataset_tag: dset1
+        source_feature_tag: port1
+        far_field_domain_feature_tag: ffd1
+        far_field_calculation_feature_tag: ffc1
+        theta:
+          start: 0
+          stop: 180
+          step: 5
+          unit: deg
+        phi:
+          start: 0
+          stop: 355
+          step: 5
+          unit: deg
+    quantities_of_interest:
+      - name: maximum_realized_gain_db
+        unit: dB
+    solver_fidelity:
+      study_kind: frequency_domain
+      numerical_method: finite_element
+      coupling_strategy: single_physics
+      relative_tolerance: 0.001
+      maximum_nonlinear_iterations: 25
+      mesh_fidelity: physics_controlled_fine
+    units:
+      system: SI
+      absolute_temperature: K
+      angle: deg
+    provenance:
+      profile: comsol_farfield
+      binding: reviewed_mph_template_required
+      output_authority: reviewed_template_far_field_features
+      scientific_semantics: not_independently_certified
+    uncertainty: {}
+immutable_defaults:
+  - allow_launch
+  - export_fields
+  - multiphysics_problem
+implemented: true
+ui_enabled: false
+maturity: no_launch_preflight_contract
+verification_scope: canonical_profile_and_deterministic_lowering_plan_only_no_comsol_process_or_angular_result_parser
+observable_contract:
+  domain: far_field
+  quantity: realized_gain_db
+  unit: dB
+  angular_grid:
+    theta:
+      start: 0
+      stop: 180
+      step: 5
+      unit: deg
+      sample_count: 37
+    phi:
+      start: 0
+      stop: 355
+      step: 5
+      unit: deg
+      sample_count: 72
+    point_count: 2664
+  source_normalization: accepted_power_port_realized_gain
+  template_geometry_material_excitation_setup_readback_required: true
+  angular_export_implementation_verified: false
+  live_launch_supported: false
+  scientific_semantics_verified: false
+notes: This profile is intentionally no-launch and hidden from the WebUI until a version-matched COMSOL 6.2 angular far-field exporter and readback verifier are recorded, packaged, and tested. It validates the canonical geometry/material/source/study/output binding and emits a deterministic lowering plan only. It must never fall back to the near-field mesh-vertex Interp exporter, because far-field realized gain is an angular operator result, not a field on physical mesh vertices.

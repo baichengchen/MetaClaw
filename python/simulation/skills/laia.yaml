@@ -1,0 +1,74 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: laia
+profile_schema_version: '1.0.0'
+label: LAIA
+engine: hfss
+status: planned
+paper_title: Towards Programming the Radio Environment with Large Arrays of Inexpensive Antennas
+description: Large array of inexpensive antenna relay elements with programmable phase shifters for WiFi channel optimization.
+paper_file: LAIA.pdf
+hfss_pattern: cross_dipole
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: floquet_two_port
+  mock_response:
+    q_factor: 42
+    loss: 0.022
+defaults:
+  cell_width: 30.0
+  cell_height: 30.0
+  substrate_er: 4.4
+  substrate_thickness: 1.6
+  frequency_ghz: 2.4
+  substrate_material: FR4_epoxy
+  metal_material: copper
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 30.0
+    height_mm: 30.0
+  layers:
+    - name: ground
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+    - name: substrate
+      role: dielectric
+      material: FR4
+      thickness_mm: 1.6
+      eps_r: 4.4
+  pattern: cross_dipole
+  pattern_params: {}
+  boundaries:
+    xy: periodic
+    z_min: pec
+    z_top: open
+  ports:
+    - type: floquet
+      location: both
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 2.4
+  outputs:
+    - S11
+    - S12
+    - S21
+    - S22
+  design_flags:
+    transmissive: false
+    ground_plane: true
+    is_unit_cell: false
+simulation:
+  force_two_port: true
+  report_terms:
+    - S11
+    - S12
+    - S21
+    - S22
+implemented: false
+not_unit_cell: true
+note: LAIA uses discrete panel antennas with digital phase shifters, not a printed metasurface. Cannot be modeled as an HFSS unit cell.
+ui_enabled: false

@@ -1,0 +1,1928 @@
+auth_install:
+  app: app
+  binding: CONTROL_AUTH
+  factory: install_control_authentication
+claim_limits:
+  - A valid catalog proves static route-decorator, global-auth-install, and route-source sys.path-mutation coverage only.
+  - Route sources are app.py and the listed helper modules; routes registered from any other module are not inventoried.
+  - It does not prove authentication behavior, authorization correctness, handler safety, external availability, or scientific validity.
+  - POST classifies a request-body surface; it does not by itself prove persistent mutation or solver execution.
+route_digest_sha256: '09c70a7b328c6784794a8670dacd4a60c25d7a6daed0f054684dc2743e9c2090'
+routes:
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: index
+    handler: index
+    method: GET
+    module: app
+    request_kind: read
+    rule: /
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: page_3d
+    handler: page_3d
+    method: GET
+    module: app
+    request_kind: read
+    rule: /3d
+    surface: page
+  - async_handler: false
+    dynamic_parameters:
+      - asset
+    endpoint: private_workbench_chunk
+    handler: private_workbench_chunk
+    method: GET
+    module: app
+    request_kind: read
+    rule: /_next/<path:asset>
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: page_private_antenna
+    handler: page_private_antenna
+    method: GET
+    module: app
+    request_kind: read
+    rule: /antenna
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: private_antenna_payload
+    handler: private_antenna_payload
+    method: GET
+    module: app
+    request_kind: read
+    rule: /antenna.txt
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: page_private_antenna
+    handler: page_private_antenna
+    method: GET
+    module: app
+    request_kind: read
+    rule: /antenna/
+    surface: page
+  - async_handler: false
+    dynamic_parameters:
+      - path
+    endpoint: api_antenna_live
+    handler: api_antenna_live
+    method: GET
+    module: antenna_proxy
+    request_kind: read
+    rule: /api/antenna/live/<path:path>
+    surface: antenna
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_challenge_index
+    handler: api_challenge_index
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/challenge-index
+    surface: challenge-index
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_configurator_pairing
+    handler: api_configurator_pairing
+    method: GET
+    module: configurator_bridge
+    request_kind: read
+    rule: /api/configurator/pairing
+    surface: configurator
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_console_log
+    handler: api_console_log
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/console-log
+    surface: console-log
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_debug_log
+    handler: api_debug_log
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/debug-log
+    surface: debug-log
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_design_iteration_state
+    handler: api_design_iteration_state
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/design-iteration/state
+    surface: design-iteration
+  - async_handler: false
+    dynamic_parameters:
+      - job_id
+    endpoint: api_design_native_s11
+    handler: api_design_native_s11
+    method: GET
+    module: design_workflows
+    request_kind: read
+    rule: /api/designs/native-s11/<job_id>
+    surface: designs
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_engine_health
+    handler: api_engine_health
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/engine-health
+    surface: engine-health
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_fabrication_state
+    handler: api_fabrication_state
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/fabrication/state
+    surface: fabrication
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_designer_capabilities
+    handler: api_filter_designer_capabilities
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/filter/designer/capabilities
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_designer_jobs
+    handler: api_filter_designer_jobs
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/filter/designer/jobs
+    surface: filter
+  - async_handler: false
+    dynamic_parameters:
+      - job_id
+    endpoint: api_filter_designer_job
+    handler: api_filter_designer_job
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/filter/designer/jobs/<job_id>
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_designer_runs
+    handler: api_filter_designer_runs
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/filter/designer/runs
+    surface: filter
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: api_filter_designer_run
+    handler: api_filter_designer_run
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/filter/designer/runs/<run_id>
+    surface: filter
+  - async_handler: false
+    dynamic_parameters:
+      - job_id
+    endpoint: api_filter_hfss_status
+    handler: api_filter_hfss_status
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/filter/hfss-status/<job_id>
+    surface: filter
+  - async_handler: false
+    dynamic_parameters:
+      - artifact_id
+    endpoint: api_filter_hydra_r3d_get
+    handler: api_filter_hydra_r3d_get
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/filter/hydra-r3d/<artifact_id>
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_nuhertz_status
+    handler: api_filter_nuhertz_status
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/filter/nuhertz/status
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_studio_jobs
+    handler: api_filter_studio_jobs
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/filter/studio/jobs
+    surface: filter
+  - async_handler: false
+    dynamic_parameters:
+      - job_id
+    endpoint: api_filter_studio_job
+    handler: api_filter_studio_job
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/filter/studio/jobs/<job_id>
+    surface: filter
+  - async_handler: false
+    dynamic_parameters:
+      - job_id
+    endpoint: api_filter_studio_job_export
+    handler: api_filter_studio_job_export
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/filter/studio/jobs/<job_id>/export
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_studio_presets
+    handler: api_filter_studio_presets
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/filter/studio/presets
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_hello
+    handler: api_hello
+    method: GET
+    module: configurator_bridge
+    request_kind: read
+    rule: /api/hello
+    surface: hello
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_hfss_artifacts_review_note_scaffold
+    handler: api_hfss_artifacts_review_note_scaffold
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/hfss-artifacts/review-note-scaffold
+    surface: hfss-artifacts
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_hfss_artifacts_state
+    handler: api_hfss_artifacts_state
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/hfss-artifacts/state
+    surface: hfss-artifacts
+  - async_handler: false
+    dynamic_parameters:
+      - job_id
+    endpoint: api_job
+    handler: api_job
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/job/<job_id>
+    surface: job
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: lens_capabilities
+    handler: lens_capabilities
+    method: GET
+    module: lens_routes
+    request_kind: read
+    rule: /api/lens/capabilities
+    surface: lens
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: lens_jobs
+    handler: lens_jobs
+    method: GET
+    module: lens_routes
+    request_kind: read
+    rule: /api/lens/jobs
+    surface: lens
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: lens_status
+    handler: lens_status
+    method: GET
+    module: lens_routes
+    request_kind: read
+    rule: /api/lens/jobs/<run_id>
+    surface: lens
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+      - name
+    endpoint: lens_artifact
+    handler: lens_artifact
+    method: GET
+    module: lens_routes
+    request_kind: read
+    rule: /api/lens/jobs/<run_id>/artifacts/<name>
+    surface: lens
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: lens_result
+    handler: lens_result
+    method: GET
+    module: lens_routes
+    request_kind: read
+    rule: /api/lens/jobs/<run_id>/result
+    surface: lens
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_ollama_models
+    handler: api_ollama_models
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/llm/ollama/models
+    surface: llm
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_mobile_bridge_status
+    handler: api_mobile_bridge_status
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/mobile-bridge/status
+    surface: mobile-bridge
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_amplifier_candidate
+    handler: rfic_amplifier_candidate
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/amplifier/candidate
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_amplifier_jobs
+    handler: rfic_amplifier_jobs
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/amplifier/jobs
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: rfic_amplifier_status
+    handler: rfic_amplifier_status
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/amplifier/jobs/<run_id>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+      - name
+    endpoint: rfic_amplifier_artifact
+    handler: rfic_amplifier_artifact
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/amplifier/jobs/<run_id>/artifacts/<name>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: rfic_amplifier_result
+    handler: rfic_amplifier_result
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/amplifier/jobs/<run_id>/result
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_amplifier_model
+    handler: rfic_amplifier_model
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/amplifier/model
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_amplifier_readiness
+    handler: rfic_amplifier_readiness
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/amplifier/readiness
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+    endpoint: array_design
+    handler: array_design
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/designs/<design_id>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+    endpoint: array_component_campaigns
+    handler: array_component_campaigns
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/designs/<design_id>/component-campaigns
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+    endpoint: array_learning_filter_jobs
+    handler: array_learning_filter_jobs
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/designs/<design_id>/learning-filters
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+    endpoint: array_learning_jobs
+    handler: array_learning_jobs
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/designs/<design_id>/learning-physical
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+      - geometry_job_id
+    endpoint: array_learning_evaluations
+    handler: array_learning_evaluations
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/designs/<design_id>/learning-physical/<geometry_job_id>/evaluations
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+    endpoint: array_process_extractions
+    handler: array_process_extractions
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/designs/<design_id>/process-extractions
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+    endpoint: array_process_geometries
+    handler: array_process_geometries
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/designs/<design_id>/process-geometries
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+    endpoint: array_results
+    handler: array_results
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/designs/<design_id>/results
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+      - revision_id
+    endpoint: array_revision
+    handler: array_revision
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/designs/<design_id>/revisions/<revision_id>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - export_id
+    endpoint: array_exported
+    handler: array_exported
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/exports/<export_id>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: array_jobs
+    handler: array_jobs
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/jobs
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: array_job
+    handler: array_job
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/jobs/<run_id>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: array_job_result
+    handler: array_job_result
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/jobs/<run_id>/result
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: array_process_geometry
+    handler: array_process_geometry
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/process-geometries/<run_id>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: array_process_routing_audit
+    handler: array_process_routing_audit
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/process-geometries/<run_id>/routing-audit
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: array_readiness
+    handler: array_readiness
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/array4x4/readiness
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_circuit_t1_campaigns
+    handler: rfic_circuit_t1_campaigns
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/circuit-t1/campaigns
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - pair_id
+    endpoint: rfic_circuit_t1_campaign
+    handler: rfic_circuit_t1_campaign
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/circuit-t1/campaigns/<pair_id>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - pair_id
+    endpoint: rfic_circuit_t1_comparison
+    handler: rfic_circuit_t1_comparison
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/circuit-t1/comparisons/<pair_id>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_circuit_t1_jobs
+    handler: rfic_circuit_t1_jobs
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/circuit-t1/jobs
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: rfic_circuit_t1_status
+    handler: rfic_circuit_t1_status
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/circuit-t1/jobs/<run_id>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: rfic_circuit_t1_result
+    handler: rfic_circuit_t1_result
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/circuit-t1/jobs/<run_id>/result
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_circuit_t1_readiness
+    handler: rfic_circuit_t1_readiness
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/circuit-t1/readiness
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_inverse_campaign
+    handler: rfic_inverse_campaign
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/inverse/campaign
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - campaign_id
+    endpoint: rfic_inverse_campaign_restore
+    handler: rfic_inverse_campaign_restore
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/inverse/campaign/<campaign_id>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_inverse_jobs
+    handler: rfic_inverse_jobs
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/inverse/jobs
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: rfic_inverse_status
+    handler: rfic_inverse_status
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/inverse/jobs/<run_id>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+      - name
+    endpoint: rfic_inverse_artifact
+    handler: rfic_inverse_artifact
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/inverse/jobs/<run_id>/artifacts/<name>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+      - evaluation_id
+    endpoint: rfic_inverse_evaluation
+    handler: rfic_inverse_evaluation
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/inverse/jobs/<run_id>/evaluations/<evaluation_id>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: rfic_inverse_result
+    handler: rfic_inverse_result
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/inverse/jobs/<run_id>/result
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_inverse_readiness
+    handler: rfic_inverse_readiness
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/inverse/readiness
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_jobs
+    handler: rfic_jobs
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/jobs
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: rfic_status
+    handler: rfic_status
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/jobs/<run_id>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+      - name
+    endpoint: rfic_artifact
+    handler: rfic_artifact
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/jobs/<run_id>/artifacts/<name>
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: rfic_result
+    handler: rfic_result
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/jobs/<run_id>/result
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_readiness
+    handler: rfic_readiness
+    method: GET
+    module: rfic_routes
+    request_kind: read
+    rule: /api/rfic/readiness
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_runtime_providers
+    handler: api_runtime_providers
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/runtime/providers
+    surface: runtime
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_runtime_remote_llm
+    handler: api_runtime_remote_llm
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/runtime/remote-llm
+    surface: runtime
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_runtime_setup
+    handler: api_runtime_setup
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/runtime/setup
+    surface: runtime
+  - async_handler: false
+    dynamic_parameters:
+      - subpath
+    endpoint: scene_native_ris
+    handler: scene_native_ris
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/scene/native-ris/<path:subpath>
+    surface: scene
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_skills
+    handler: api_skills
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/skills
+    surface: skills
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_state
+    handler: api_state
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/state
+    surface: state
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_terminology_catalog
+    handler: api_terminology_catalog
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/terminology/catalog
+    surface: terminology
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_terminology_search
+    handler: api_terminology_search
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/terminology/search
+    surface: terminology
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_terminology_verify
+    handler: api_terminology_verify
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/terminology/verify
+    surface: terminology
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: unit_cell_retained_runs
+    handler: unit_cell_retained_runs
+    method: GET
+    module: unit_cell_campaign_routes
+    request_kind: read
+    rule: /api/unit-cell/retained-runs
+    surface: unit-cell
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: unit_cell_retained_run
+    handler: unit_cell_retained_run
+    method: GET
+    module: unit_cell_campaign_routes
+    request_kind: read
+    rule: /api/unit-cell/retained-runs/<run_id>
+    surface: unit-cell
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_whatsapp_qr_png
+    handler: api_whatsapp_qr_png
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/whatsapp/qr.png
+    surface: whatsapp
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_whatsapp_status
+    handler: api_whatsapp_status
+    method: GET
+    module: app
+    request_kind: read
+    rule: /api/whatsapp/status
+    surface: whatsapp
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: page_calc
+    handler: page_calc
+    method: GET
+    module: app
+    request_kind: read
+    rule: /calc
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: page_challenges
+    handler: page_challenges
+    method: GET
+    module: app
+    request_kind: read
+    rule: /challenges
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: page_configurator
+    handler: page_configurator
+    method: GET
+    module: app
+    request_kind: read
+    rule: /configurator
+    surface: page
+  - async_handler: false
+    dynamic_parameters:
+      - asset
+    endpoint: private_workbench_shared_asset
+    handler: private_workbench_shared_asset
+    method: GET
+    module: app
+    request_kind: read
+    rule: /dashboard/static/<path:asset>
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: page_fabrication
+    handler: page_fabrication
+    method: GET
+    module: app
+    request_kind: read
+    rule: /fabrication
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: favicon
+    handler: favicon
+    method: GET
+    module: app
+    request_kind: read
+    rule: /favicon.ico
+    surface: static_asset
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: private_workbench_icon
+    handler: private_workbench_icon
+    method: GET
+    module: app
+    request_kind: read
+    rule: /favicon.svg
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: page_filter
+    handler: page_filter
+    method: GET
+    module: app
+    request_kind: read
+    rule: /filter
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: private_workbench_release
+    handler: private_workbench_release
+    method: GET
+    module: app
+    request_kind: read
+    rule: /frontend-release.yaml
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: page_gallery
+    handler: page_gallery
+    method: GET
+    module: app
+    request_kind: read
+    rule: /gallery
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: page_learning_studio_papers
+    handler: page_learning_studio_papers
+    method: GET
+    module: app
+    request_kind: read
+    rule: /learning-studio/papers
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: page_metasurface
+    handler: page_metasurface
+    method: GET
+    module: app
+    request_kind: read
+    rule: /metasurface
+    surface: page
+  - async_handler: false
+    dynamic_parameters:
+      - asset
+    endpoint: private_workbench_model
+    handler: private_workbench_model
+    method: GET
+    module: app
+    request_kind: read
+    rule: /models/<path:asset>
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: page_papers_search
+    handler: page_papers_search
+    method: GET
+    module: app
+    request_kind: read
+    rule: /papers-search
+    surface: page
+  - async_handler: false
+    dynamic_parameters:
+      - filename
+    endpoint: paper_asset
+    handler: paper_asset
+    method: GET
+    module: app
+    request_kind: read
+    rule: /papers/<path:filename>
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: page_scene
+    handler: page_scene
+    method: GET
+    module: app
+    request_kind: read
+    rule: /scene
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: page_smith
+    handler: page_smith
+    method: GET
+    module: app
+    request_kind: read
+    rule: /smith
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: page_terminology
+    handler: page_terminology
+    method: GET
+    module: app
+    request_kind: read
+    rule: /terminology
+    surface: page
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_action
+    handler: api_action
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/action
+    surface: action
+  - async_handler: false
+    dynamic_parameters:
+      - path
+    endpoint: api_antenna_live
+    handler: api_antenna_live
+    method: POST
+    module: antenna_proxy
+    request_kind: request_body
+    rule: /api/antenna/live/<path:path>
+    surface: antenna
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_attach_measurements
+    handler: api_attach_measurements
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/attach-measurements
+    surface: attach-measurements
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_calc
+    handler: api_calc
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/calc
+    surface: calc
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: canonical_gateway.capabilities
+    handler: capabilities
+    method: POST
+    module: canonical_gateway
+    request_kind: request_body
+    rule: /api/canonical/v2/capabilities
+    surface: canonical
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: canonical_gateway.capability_assess
+    handler: capability_assess
+    method: POST
+    module: canonical_gateway
+    request_kind: request_body
+    rule: /api/canonical/v2/capability-assess
+    surface: canonical
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: canonical_gateway.construct_skill
+    handler: construct_skill
+    method: POST
+    module: canonical_gateway
+    request_kind: request_body
+    rule: /api/canonical/v2/construct-skill
+    surface: canonical
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: canonical_gateway.preflight
+    handler: preflight
+    method: POST
+    module: canonical_gateway
+    request_kind: request_body
+    rule: /api/canonical/v2/preflight
+    surface: canonical
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: canonical_gateway.project_generate
+    handler: project_generate
+    method: POST
+    module: canonical_gateway
+    request_kind: request_body
+    rule: /api/canonical/v2/project-generate
+    surface: canonical
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: canonical_gateway.results_inspect
+    handler: results_inspect
+    method: POST
+    module: canonical_gateway
+    request_kind: request_body
+    rule: /api/canonical/v2/results-inspect
+    surface: canonical
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: canonical_gateway.solve
+    handler: solve
+    method: POST
+    module: canonical_gateway
+    request_kind: request_body
+    rule: /api/canonical/v2/solve
+    surface: canonical
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_rebuild_challenge_index
+    handler: api_rebuild_challenge_index
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/challenge-index/rebuild
+    surface: challenge-index
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_command
+    handler: api_command
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/command
+    surface: command
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_configurator_pair
+    handler: api_configurator_pair
+    method: POST
+    module: configurator_bridge
+    request_kind: request_body
+    rule: /api/configurator/pair
+    surface: configurator
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_configurator_unpair
+    handler: api_configurator_unpair
+    method: POST
+    module: configurator_bridge
+    request_kind: request_body
+    rule: /api/configurator/unpair
+    surface: configurator
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_design_iteration_run
+    handler: api_design_iteration_run
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/design-iteration/run
+    surface: design-iteration
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_design_unit_cell
+    handler: api_design_unit_cell
+    method: POST
+    module: design_workflows
+    request_kind: request_body
+    rule: /api/designs/unit-cell
+    surface: designs
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_extract_paper
+    handler: api_extract_paper
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/extract-paper
+    surface: extract-paper
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_fabrication_export_files
+    handler: api_fabrication_export_files
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/fabrication-export
+    surface: fabrication-export
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_fabrication_export
+    handler: api_fabrication_export
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/fabrication/export
+    surface: fabrication
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_fabrication_print
+    handler: api_fabrication_print
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/fabrication/print
+    surface: fabrication
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_canonical_hfss
+    handler: api_filter_canonical_hfss
+    method: POST
+    module: design_workflows
+    request_kind: request_body
+    rule: /api/filter/canonical-hfss
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_design
+    handler: api_filter_design
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/design
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_designer_candidates
+    handler: api_filter_designer_candidates
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/designer/candidates
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_designer_edit
+    handler: api_filter_designer_edit
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/designer/edit
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_designer_evaluate
+    handler: api_filter_designer_evaluate
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/designer/evaluate
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_designer_export
+    handler: api_filter_designer_export
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/designer/export
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_designer_interpret
+    handler: api_filter_designer_interpret
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/designer/interpret
+    surface: filter
+  - async_handler: false
+    dynamic_parameters:
+      - job_id
+    endpoint: api_filter_designer_job_cancel
+    handler: api_filter_designer_job_cancel
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/designer/jobs/<job_id>/cancel
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_designer_layout
+    handler: api_filter_designer_layout
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/designer/layout
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_designer_optimize
+    handler: api_filter_designer_optimize
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/designer/optimize
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_designer_synthesize
+    handler: api_filter_designer_synthesize
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/designer/synthesize
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_export
+    handler: api_filter_export
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/export
+    surface: filter
+  - async_handler: false
+    dynamic_parameters:
+      - artifact_id
+    endpoint: api_filter_hydra_r3d_validate_construction
+    handler: api_filter_hydra_r3d_validate_construction
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/hydra-r3d/<artifact_id>/validate-construction
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_hydra_r3d_generate
+    handler: api_filter_hydra_r3d_generate
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/hydra-r3d/generate
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_studio_evaluate
+    handler: api_filter_studio_evaluate
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/studio/evaluate
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_studio_jobs_start
+    handler: api_filter_studio_jobs_start
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/studio/jobs
+    surface: filter
+  - async_handler: false
+    dynamic_parameters:
+      - job_id
+    endpoint: api_filter_studio_job_stop
+    handler: api_filter_studio_job_stop
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/studio/jobs/<job_id>/stop
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_filter_validate_hfss
+    handler: api_filter_validate_hfss
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/filter/validate-hfss
+    surface: filter
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_generate_cad
+    handler: api_generate_cad
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/generate_cad
+    surface: generate_cad
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_geometry
+    handler: api_geometry
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/geometry
+    surface: geometry
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_hfss_artifacts_clear
+    handler: api_hfss_artifacts_clear
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/hfss-artifacts/clear
+    surface: hfss-artifacts
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: lens_submit
+    handler: lens_submit
+    method: POST
+    module: lens_routes
+    request_kind: request_body
+    rule: /api/lens/jobs
+    surface: lens
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: lens_cancel
+    handler: lens_cancel
+    method: POST
+    module: lens_routes
+    request_kind: request_body
+    rule: /api/lens/jobs/<run_id>/cancel
+    surface: lens
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_select_ollama_model
+    handler: api_select_ollama_model
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/llm/ollama/models
+    surface: llm
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_mobile_bridge_pairing_code
+    handler: api_mobile_bridge_pairing_code
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/mobile-bridge/pairing-code
+    surface: mobile-bridge
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_multiphysics_generate
+    handler: api_multiphysics_generate
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/multiphysics-generate
+    surface: multiphysics-generate
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_paper_search
+    handler: api_paper_search
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/paper-search
+    surface: paper-search
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_paper_to_twin
+    handler: api_paper_to_twin
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/paper-to-twin
+    surface: paper-to-twin
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_amplifier_submit
+    handler: rfic_amplifier_submit
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/amplifier/jobs
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: rfic_amplifier_cancel
+    handler: rfic_amplifier_cancel
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/amplifier/jobs/<run_id>/cancel
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_amplifier_resolve
+    handler: rfic_amplifier_resolve
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/amplifier/model
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: array_component_adopt
+    handler: array_component_adopt
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/array4x4/component-campaigns/<run_id>/adopt
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: array_component_resume
+    handler: array_component_resume
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/array4x4/component-campaigns/<run_id>/resume
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+    endpoint: array_beam
+    handler: array_beam
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/array4x4/designs/<design_id>/beam-evaluations
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+    endpoint: array_component_submit
+    handler: array_component_submit
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/array4x4/designs/<design_id>/component-campaigns
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+    endpoint: array_export
+    handler: array_export
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/array4x4/designs/<design_id>/exports
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+    endpoint: array_learning_filter_submit
+    handler: array_learning_filter_submit
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/array4x4/designs/<design_id>/learning-filters
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+    endpoint: array_learning_submit
+    handler: array_learning_submit
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/array4x4/designs/<design_id>/learning-physical
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+      - geometry_job_id
+    endpoint: array_learning_evaluation_submit
+    handler: array_learning_evaluation_submit
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/array4x4/designs/<design_id>/learning-physical/<geometry_job_id>/evaluations
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+    endpoint: array_process_extraction_submit
+    handler: array_process_extraction_submit
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/array4x4/designs/<design_id>/process-extractions
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+    endpoint: array_process_submit
+    handler: array_process_submit
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/array4x4/designs/<design_id>/process-geometries
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - design_id
+    endpoint: array_transaction
+    handler: array_transaction
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/array4x4/designs/<design_id>/transactions
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: array_job_cancel
+    handler: array_job_cancel
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/array4x4/jobs/<run_id>/cancel
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: array_process_bind
+    handler: array_process_bind
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/array4x4/process-geometries/<run_id>/bind
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_circuit_t1_create
+    handler: rfic_circuit_t1_create
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/circuit-t1/campaigns
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_circuit_t1_submit
+    handler: rfic_circuit_t1_submit
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/circuit-t1/jobs
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: rfic_circuit_t1_cancel
+    handler: rfic_circuit_t1_cancel
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/circuit-t1/jobs/<run_id>/cancel
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_inverse_resolve
+    handler: rfic_inverse_resolve
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/inverse/campaign
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_inverse_submit
+    handler: rfic_inverse_submit
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/inverse/jobs
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: rfic_inverse_cancel
+    handler: rfic_inverse_cancel
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/inverse/jobs/<run_id>/cancel
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: rfic_inverse_resume
+    handler: rfic_inverse_resume
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/inverse/jobs/<run_id>/resume
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: rfic_submit
+    handler: rfic_submit
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/jobs
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters:
+      - run_id
+    endpoint: rfic_cancel
+    handler: rfic_cancel
+    method: POST
+    module: rfic_routes
+    request_kind: request_body
+    rule: /api/rfic/jobs/<run_id>/cancel
+    surface: rfic
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_runtime_providers
+    handler: api_runtime_providers
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/runtime/providers
+    surface: runtime
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_runtime_remote_llm
+    handler: api_runtime_remote_llm
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/runtime/remote-llm
+    surface: runtime
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_runtime_setup
+    handler: api_runtime_setup
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/runtime/setup
+    surface: runtime
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_scene
+    handler: api_scene
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/scene
+    surface: scene
+  - async_handler: false
+    dynamic_parameters:
+      - subpath
+    endpoint: scene_native_ris
+    handler: scene_native_ris
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/scene/native-ris/<path:subpath>
+    surface: scene
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_shutdown
+    handler: api_shutdown
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/shutdown
+    surface: shutdown
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_simir_accept_material_repair
+    handler: api_simir_accept_material_repair
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/simir/accept-material-repair
+    surface: simir
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_simir_accept_repair
+    handler: api_simir_accept_repair
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/simir/accept-repair
+    surface: simir
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_simir_apply_material_repair
+    handler: api_simir_apply_material_repair
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/simir/apply-material-repair
+    surface: simir
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_simir_apply_terminal_repair
+    handler: api_simir_apply_terminal_repair
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/simir/apply-terminal-repair
+    surface: simir
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_simulation_plan
+    handler: api_simulation_plan
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/simulations/plan
+    surface: simulations
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_simulation_run
+    handler: api_simulation_run
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/simulations/run
+    surface: simulations
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_terminology_translate
+    handler: api_terminology_translate
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/terminology/translate
+    surface: terminology
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_touchstone
+    handler: api_touchstone
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/touchstone
+    surface: touchstone
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_twin_export
+    handler: api_twin_export
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/twin-export
+    surface: twin-export
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_whatsapp_connect
+    handler: api_whatsapp_connect
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/whatsapp/connect
+    surface: whatsapp
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_whatsapp_disconnect
+    handler: api_whatsapp_disconnect
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/whatsapp/disconnect
+    surface: whatsapp
+  - async_handler: false
+    dynamic_parameters: []
+    endpoint: api_whatsapp_logout
+    handler: api_whatsapp_logout
+    method: POST
+    module: app
+    request_kind: request_body
+    rule: /api/whatsapp/logout
+    surface: whatsapp
+schema: metaclaw.flask-route-contract/2.0
+

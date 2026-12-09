@@ -1,0 +1,52 @@
+schema: metaclaw.solver-adapter-catalog/1.0
+adapters:
+  - id: adapter_contract
+    module: base.py
+    engine: null
+    role: interface
+    variant_group: null
+    maturity: stable_contract
+    runtime_packaged: true
+    runtime_selected: false
+    execution_evidence_scope: not_applicable
+    scientific_validity_scope: adapter contracts do not establish solver or scientific validity
+  - id: comsol_adapter
+    module: comsol_adapter.py
+    engine: comsol
+    role: adapter
+    variant_group: comsol
+    maturity: externally_gated
+    runtime_packaged: true
+    runtime_selected: true
+    execution_evidence_scope: translation and bounded batch contract; native execution remains externally gated
+    scientific_validity_scope: case-specific native and semantic validation required
+  - id: hfss_adapter
+    module: hfss_adapter.py
+    engine: hfss_simir
+    role: adapter
+    variant_group: hfss
+    maturity: active_externally_gated
+    runtime_packaged: true
+    runtime_selected: true
+    execution_evidence_scope: Generic SimIR and canonical preparation check the 20,000-triangle STL import budget offline. LF continuation has exact cached-source protection, common-power restoration and whole-query error fences; source/stage checks pass, native repair remains unobserved. PCB resource/capture/consumer checks and native failures are retained. See hfss_construction/README.md and docs/harp/NONLINEAR_RF_CLOSURE_20261104.md. Native lifecycle, convergence and exports are separate gates.
+    scientific_validity_scope: Case-specific RF, facet, Terminal-sheet and analytic-CAD gates are in hfss_construction/README.md. Project/design/object/phase and raw geometry remain bound. Rejected exports stay rejected. Save/reopen, convergence, authenticity, electromagnetic equivalence and scientific validity require independent evidence. Uniform-coax loss controls do not admit rejected terminal S/Y, unsaved frequencies or periodic-noise/time-domain claims. Actual PCB coupling remains unqualified.
+  - id: hfss_adapter_v2
+    module: hfss_adapter_v2.py
+    engine: hfss_simir
+    role: adapter
+    variant_group: hfss
+    maturity: experimental_parallel
+    runtime_packaged: false
+    runtime_selected: false
+    execution_evidence_scope: Retained read-only generation-2 reference; translate/render and direct runtime entrypoints reject new execution. Absent from packaged runtime selection.
+    scientific_validity_scope: no generic scientific-validity promotion
+  - id: sionna_rt_adapter
+    module: sionna_adapter.py
+    engine: sionna
+    role: adapter
+    variant_group: sionna_rt
+    maturity: experimental
+    runtime_packaged: true
+    runtime_selected: true
+    execution_evidence_scope: scene preparation and translation; generic native lifecycle remains unimplemented
+    scientific_validity_scope: no native result or scientific validity is implied

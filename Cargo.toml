@@ -1,0 +1,89 @@
+[workspace]
+resolver = "3"
+members = [
+    "rust/metaclaw-contracts",
+    "rust/metaclaw-runtime",
+    "rust/metaclaw-cuda",
+    "rust/metaclaw-cuda-driver",
+    "rust/metaclaw-cli",
+    "rust/metaclaw-hfss",
+    "rust/metaclaw-harp",
+    "rust/metaclaw-harp-device",
+    "rust/metaclaw-studio",
+    "rust/metaclaw-remote",
+    "rust/metaclaw-lens",
+    "rust/metaclaw-ado",
+    "rust/metaclaw-rfdesign",
+    "rust/metaclaw-amplifier",
+    "rust/metaclaw-circuit",
+    "rust/metaclaw-kicad",
+    "rust/metaclaw-kicad-project",
+    "rust/metaclaw-kicad-sch",
+    "rust/metaclaw-kicad-pcb",
+    "rust/metaclaw-kicad-altium",
+    "rust/metaclaw-kicad-web",
+    "rust/metaclaw-kicad-parts3d",
+    "rust/metaclaw-fem",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.151", features = ["float_roundtrip"] }
+nalgebra = { version = "=0.35.0", default-features = false, features = ["std"] }
+num-complex = "=0.4.6"
+rustfft = "=6.4.1"
+rusqlite = { version = "=0.40.2", default-features = false, features = ["bundled", "limits"] }
+metaclaw-lens = { path = "rust/metaclaw-lens" }
+metaclaw-remote = { path = "rust/metaclaw-remote" }
+metaclaw-ado = { path = "rust/metaclaw-ado" }
+metaclaw-rfdesign = { path = "rust/metaclaw-rfdesign" }
+metaclaw-amplifier = { path = "rust/metaclaw-amplifier" }
+libloading = "=0.9.0"
+metaclaw-contracts = { path = "rust/metaclaw-contracts" }
+metaclaw-runtime = { path = "rust/metaclaw-runtime" }
+metaclaw-cuda-driver = { path = "rust/metaclaw-cuda-driver" }
+metaclaw-cuda = { path = "rust/metaclaw-cuda" }
+metaclaw-hfss = { path = "rust/metaclaw-hfss" }
+metaclaw-harp = { path = "rust/metaclaw-harp", default-features = false }
+metaclaw-harp-device = { path = "rust/metaclaw-harp-device" }
+tonic = { version = "=0.14.6", default-features = false, features = ["channel", "codegen"] }
+tonic-prost = "=0.14.6"
+prost = "=0.14.4"
+tokio = { version = "=1.53.2", features = ["rt-multi-thread", "time", "net"] }
+wasm-bindgen = "=0.2.129"
+wasm-bindgen-futures = "=0.4.79"
+web-sys = "=0.3.106"
+serde_yaml_ng = "=0.10.0"
+tiny_http = "=0.12.0"
+getrandom = "=0.4.3"
+metaclaw-studio = { path = "rust/metaclaw-studio" }
+metaclaw-kicad = { path = "rust/metaclaw-kicad" }
+metaclaw-kicad-project = { path = "rust/metaclaw-kicad-project" }
+metaclaw-kicad-sch = { path = "rust/metaclaw-kicad-sch" }
+metaclaw-kicad-pcb = { path = "rust/metaclaw-kicad-pcb" }
+metaclaw-kicad-altium = { path = "rust/metaclaw-kicad-altium" }
+metaclaw-kicad-web = { path = "rust/metaclaw-kicad-web" }
+zip = { version = "=9.0.2", default-features = false, features = ["deflate"] }
+sha2 = "=0.10.9"
+ssh2 = { version = "=0.9.6", features = ["vendored-openssl", "openssl-on-win32"] }
+windows-sys = { version = "=0.61.2", features = ["Win32_Security_Cryptography", "Win32_Foundation"] }
+base64 = "=0.22.1"
+zeroize = "=1.9.0"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+

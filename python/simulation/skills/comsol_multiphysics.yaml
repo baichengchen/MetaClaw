@@ -1,0 +1,12 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: comsol_multiphysics
+label: COMSOL reviewed multiphysics model
+engine: comsol
+description: Run a validated MetaClaw multiphysics problem against a reviewed COMSOL MPH template.
+defaults:
+  allow_launch: false
+implemented: true
+ui_enabled: true
+maturity: experimental
+verification_scope: solver_log_parameter_binding_and_output_schema_evidence
+notes: Requires problem_json_path=<absolute problem JSON> and template_path=<reviewed MPH>. Process completion, requested-parameter persistence, finite output schema, and explicit license evidence are reported separately; scientific result semantics require independent template certification.

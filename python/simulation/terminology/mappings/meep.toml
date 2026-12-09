@@ -1,0 +1,237 @@
+schema_version = "1.0"
+mapping_version = "1.1.0"
+
+[solver]
+id = "meep"
+name = "Meep"
+vendor = "Meep Project"
+product = "Meep"
+aliases = ["MIT Meep", "mp"]
+domains = ["electromagnetics", "photonics"]
+methods = ["finite_difference_time_domain"]
+native_formats = ["Python", "Scheme", "HDF5"]
+product_versions = []
+api_versions = ["Python API (master)"]
+version_policy = "latest_compatible"
+docs_url = "https://meep.readthedocs.io/en/master/Python_User_Interface/"
+
+[[terms]]
+canonical = "workflow.model"
+native = "Simulation"
+native_path = "meep.Simulation"
+
+[[terms]]
+canonical = "formulation.time_domain"
+native = "time stepping"
+aliases = ["time domain"]
+
+[[terms]]
+canonical = "numerical_method.finite_difference_time_domain"
+native = "FDTD"
+
+[[terms]]
+canonical = "geometry.primitive.box"
+native = "Block"
+native_path = "meep.Block"
+
+[[terms]]
+canonical = "geometry.primitive.sphere"
+native = "Sphere"
+native_path = "meep.Sphere"
+
+[[terms]]
+canonical = "geometry.primitive.cylinder"
+native = "Cylinder"
+native_path = "meep.Cylinder"
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permittivity"
+native = "epsilon"
+native_path = "meep.Medium.epsilon"
+
+[[terms]]
+canonical = "material.electromagnetic.relative_permeability"
+native = "mu"
+native_path = "meep.Medium.mu"
+
+[[terms]]
+canonical = "material.electromagnetic.electric_conductivity"
+native = "D_conductivity"
+native_path = "meep.Medium.D_conductivity"
+equivalence = "approximate"
+notes = "Meep conductivity is expressed in Meep's normalized unit system and requires unit conversion."
+
+[[terms]]
+canonical = "excitation.current_source"
+native = "Source"
+aliases = ["current source"]
+native_path = "meep.Source"
+source_url = "https://meep.readthedocs.io/en/master/Python_User_Interface/#source"
+
+[[terms]]
+canonical = "excitation.mode_source"
+native = "EigenModeSource"
+native_path = "meep.EigenModeSource"
+
+[[terms]]
+canonical = "excitation.frequency"
+native = "frequency"
+aliases = ["fcen"]
+scope = "source"
+native_path = "SourceTime.frequency"
+
+[[terms]]
+canonical = "domain.absorbing_layer"
+native = "PML"
+native_path = "meep.PML"
+
+[[terms]]
+canonical = "domain.absorbing_layer"
+native = "Absorber"
+native_path = "meep.Absorber"
+preferred = false
+equivalence = "narrower"
+notes = "Meep Absorber is a scalar adiabatic absorber and is distinct from PML."
+
+[[terms]]
+canonical = "boundary.perfect_electric_conductor"
+native = "metal"
+aliases = ["perfect_electric_conductor"]
+native_path = "meep.metal"
+
+[[terms]]
+canonical = "boundary.periodic"
+native = "k_point"
+aliases = ["Bloch-periodic boundary"]
+native_path = "Simulation.k_point"
+equivalence = "broader"
+notes = "k_point supplies Bloch phase; a zero vector is ordinary periodicity."
+
+[[terms]]
+canonical = "mesh.global_max_element_length"
+native = "resolution"
+aliases = ["pixels per distance unit"]
+native_path = "Simulation.resolution"
+equivalence = "approximate"
+notes = "Resolution is inverse grid spacing, not a maximum element length; conversion depends on the length unit."
+
+[[terms]]
+canonical = "sensor.field_monitor"
+native = "add_dft_fields"
+aliases = ["DFT field monitor"]
+native_path = "Simulation.add_dft_fields"
+
+[[terms]]
+canonical = "sensor.port_monitor"
+native = "add_mode_monitor"
+aliases = ["mode monitor"]
+native_path = "Simulation.add_mode_monitor"
+
+[[terms]]
+canonical = "sensor.frequency"
+native = "fcen"
+aliases = ["monitor center frequency"]
+scope = "monitor"
+
+[[terms]]
+canonical = "result.s_parameters"
+native = "get_eigenmode_coefficients"
+aliases = ["mode decomposition"]
+native_path = "Simulation.get_eigenmode_coefficients"
+equivalence = "conditional"
+requires = ["reference normalization", "mode monitor"]
+notes = "S-parameters require normalized incident and scattered modal coefficients; the API result is not itself an S matrix."
+
+[[terms]]
+canonical = "result.near_field"
+native = "get_dft_array"
+native_path = "Simulation.get_dft_array"
+
+[[terms]]
+canonical = "result.far_field"
+native = "get_farfield"
+aliases = ["near-to-far-field"]
+native_path = "Simulation.get_farfield"
+
+[[terms]]
+canonical = "result.electric_field"
+native = "get_array"
+aliases = ["E field array"]
+native_path = "Simulation.get_array"
+equivalence = "broader"
+notes = "get_array returns any selected field component; the component must be constrained to E."
+
+[[terms]]
+canonical = "execution.solve"
+native = "run"
+native_path = "Simulation.run"
+
+[[terms]]
+canonical = "execution.export_results"
+native = "output_*"
+aliases = ["HDF5 output"]
+equivalence = "broader"
+
+[[terms]]
+canonical = "execution.cpu_cores"
+native = "mpirun -np"
+aliases = ["MPI processes"]
+equivalence = "approximate"
+notes = "MPI process count is not always identical to physical CPU core count."
+
+# Reviewed documentation groups (2026-10-14). Read-only; no config paths.
+
+[[terms]]
+canonical = "domain"
+native = "cell_size"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The simulation cell extent describes the computational domain; zero dimensions and boundary layers change its interpretation. Documentation-only category mapping; not an executable translation."
+source_url = "https://meep.readthedocs.io/en/latest/Python_User_Interface/#simulation"
+
+[[terms]]
+canonical = "excitation"
+native = "sources"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "Simulation.sources is the collection of impressed-current Source objects; source waveforms and spatial profiles remain separate inputs. Documentation-only category mapping; not an executable translation."
+source_url = "https://meep.readthedocs.io/en/latest/Python_User_Interface/#simulation"
+
+[[terms]]
+canonical = "formulation"
+native = "Frequency-Domain Solver"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "This steady-state harmonic solution path is one formulation-specific facility; it is not equivalent to all time-domain or eigenproblem settings. Documentation-only category mapping; not an executable translation."
+source_url = "https://meep.readthedocs.io/en/latest/Python_User_Interface/#frequency-domain-solver"
+
+[[terms]]
+canonical = "numerical_method"
+native = "Yee Lattice"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "The staggered-field discretization is a specific part of Meep FDTD; it is not a generic numerical-method selector. Documentation-only category mapping; not an executable translation."
+source_url = "https://meep.readthedocs.io/en/latest/Yee_Lattice/"
+
+[[terms]]
+canonical = "sensor"
+native = "FluxRegion"
+scope = "documentation_group"
+kind = "group"
+direction = "to_canonical"
+equivalence = "narrower"
+preferred = false
+notes = "A numerical flux-integration region is an observation definition, not a physical receiving device or point-field sensor. Documentation-only category mapping; not an executable translation."
+source_url = "https://meep.readthedocs.io/en/latest/Python_User_Interface/#fluxregion"

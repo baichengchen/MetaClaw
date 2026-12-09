@@ -1,0 +1,75 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+key: scattermimo
+profile_schema_version: '1.0.0'
+label: ScatterMIMO
+engine: hfss
+status: planned
+paper_title: 'ScatterMIMO: Enabling Virtual MIMO with Smart Surfaces'
+description: Passive reflective smart surface with 2-bit phase-shifting patch antennas creating virtual APs for WiFi MIMO at 5 GHz.
+paper_file: scattermimo.pdf
+hfss_pattern: patch_array
+hfss:
+  geometry:
+    cuboid_origin_mode: bottom_at_zero
+  ports:
+    mode: floquet_two_port
+  mock_response:
+    q_factor: 48
+    loss: 0.018
+defaults:
+  cell_width: 30.0
+  cell_height: 30.0
+  substrate_er: 3.68
+  substrate_loss_tangent: 0.012
+  substrate_thickness: 3.0
+  frequency_ghz: 5.18
+  substrate_material: Isola FR408
+  substrate_material_note: Paper uses Isola FR408 (er=3.68, tand=0.012).
+  metal_material: copper
+canonical:
+  schema_version: '1.0.0'
+  physics_domain: rf
+  unit_cell:
+    width_mm: 30.0
+    height_mm: 30.0
+  layers:
+    - name: ground
+      role: metal
+      material: copper
+      thickness_mm: 0.035
+    - name: substrate
+      role: dielectric
+      material: FR4
+      thickness_mm: 3.0
+      eps_r: 3.68
+      loss_tangent: 0.012
+  pattern: patch
+  pattern_params: {}
+  boundaries:
+    xy: periodic
+    z_min: pec
+    z_top: open
+  ports:
+    - type: floquet
+      location: top
+      deembed_mm: 0.0
+  frequency:
+    center_ghz: 5.18
+  outputs:
+    - S11
+    - S12
+    - S21
+    - S22
+  design_flags:
+    transmissive: false
+    ground_plane: true
+    is_unit_cell: true
+simulation:
+  force_two_port: true
+  report_terms:
+    - S11
+    - S12
+    - S21
+    - S22
+implemented: false
+ui_enabled: false

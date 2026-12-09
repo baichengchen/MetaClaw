@@ -1,0 +1,14 @@
+catalog_schema_version: metaclaw.runtime-skill-profile/1.0
+profile_schema_version: '1.0.0'
+key: harp_passive
+label: MetaHz HARP passive native evidence
+engine: harp_v1
+description: Execute a bounded inline discrete passive HARP case in an isolated owned worker using the source checkout's admitted shared resource plan. Retain native fields and numerical evidence without physical RFIC acceptance.
+status: experimental
+maturity: native_evidence_only
+implemented: true
+ui_enabled: false
+verification_scope: bounded_source_runtime_atomic_dispatch_no_physical_rfic_claim
+defaults:
+  mode: direct
+notes: The harp_case parameter must be a complete metahz.harp-case/1 mapping admitted by the restricted runtime lane. This profile does not select a canonical RFIC geometry, repair an active-device boundary, or launch ADO. Generic running-job cancellation policy is unchanged; retained worker checkpoints use the separate CLI resume path.

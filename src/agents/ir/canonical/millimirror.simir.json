@@ -1,0 +1,390 @@
+{
+  "adapter_policy": {
+    "accuracy_mode": "engineering",
+    "allow_surrogates": false,
+    "preferred_targets": [
+      "hfss",
+      "ansys_aedt"
+    ],
+    "require_loss_report": true
+  },
+  "boundaries": [
+    {
+      "id": "boundary_periodic_xy",
+      "kind": "periodic",
+      "properties": {
+        "axes": [
+          "x",
+          "y"
+        ]
+      },
+      "source_path": "canonical.boundaries.xy",
+      "target": "domain"
+    },
+    {
+      "id": "boundary_pec_z_min",
+      "kind": "pec",
+      "properties": {
+        "side": "z_min"
+      },
+      "source_path": "canonical.boundaries.z_min",
+      "target": "node_ground"
+    },
+    {
+      "id": "boundary_open_z_top",
+      "kind": "radiation",
+      "properties": {
+        "side": "z_top"
+      },
+      "source_path": "canonical.boundaries.z_top",
+      "target": "domain"
+    }
+  ],
+  "excitations": [
+    {
+      "frame": "world",
+      "frequency": {
+        "unit": "GHz",
+        "value": 60.0
+      },
+      "id": "excitation_floquet_top",
+      "kind": "floquet_port",
+      "source_semantics": {
+        "canonical_path": "canonical.ports[0]",
+        "deembed_ref": "cuboid_top"
+      },
+      "waveform": {
+        "deembed_distance": {
+          "unit": "mm",
+          "value": 0.0
+        },
+        "location": "top",
+        "modes": 2,
+        "offset_wavelengths": 0.25,
+        "renormalize": true
+      }
+    }
+  ],
+  "frames": [
+    {
+      "id": "world",
+      "parent": null,
+      "transform": {
+        "rotation": {
+          "kind": "euler_xyz",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "frame_ground",
+      "parent": "world",
+      "transform": {
+        "rotation": {
+          "kind": "euler_xyz",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "translation": [
+          0.0,
+          0.0,
+          0.0075
+        ]
+      }
+    },
+    {
+      "id": "frame_substrate",
+      "parent": "world",
+      "transform": {
+        "rotation": {
+          "kind": "euler_xyz",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "translation": [
+          0.0,
+          0.0,
+          0.515
+        ]
+      }
+    }
+  ],
+  "materials": [
+    {
+      "aliases": [
+        "copper"
+      ],
+      "backend_names": {
+        "ansys_aedt": "copper",
+        "hfss": "copper"
+      },
+      "composition": [],
+      "domains": {
+        "em": {}
+      },
+      "id": "mat_copper",
+      "name": "copper",
+      "provenance": [
+        {
+          "id": "source_skill_profile",
+          "kind": "local_file",
+          "label": "MetaClaw HFSS skill profile millimirror",
+          "sha256": "6facf3df5d0e589729713f4c99e0b21739d6235dd660a5635d54052d5c5a50e7",
+          "uri": "python/simulation/skills/millimirror.json"
+        }
+      ],
+      "resolution": {
+        "kind": "backend_native_name",
+        "note": "Material name is explicit in the source profile; no library-property inference was applied."
+      }
+    },
+    {
+      "aliases": [
+        "HP PA 12"
+      ],
+      "backend_names": {
+        "ansys_aedt": "HP PA 12",
+        "hfss": "HP PA 12"
+      },
+      "composition": [],
+      "domains": {
+        "em": {
+          "loss_tangent": {
+            "kind": "constant",
+            "source_ref": "source_skill_profile",
+            "value": 0.0
+          },
+          "relative_permittivity": {
+            "kind": "constant",
+            "source_ref": "source_skill_profile",
+            "value": 2.55
+          }
+        }
+      },
+      "id": "mat_hp_pa_12",
+      "name": "HP PA 12",
+      "provenance": [
+        {
+          "id": "source_skill_profile",
+          "kind": "local_file",
+          "label": "MetaClaw HFSS skill profile millimirror",
+          "sha256": "6facf3df5d0e589729713f4c99e0b21739d6235dd660a5635d54052d5c5a50e7",
+          "uri": "python/simulation/skills/millimirror.json"
+        }
+      ],
+      "resolution": {
+        "kind": "backend_native_name",
+        "note": "Material name is explicit in the source profile; no library-property inference was applied."
+      }
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-07-13T00:00:00Z",
+    "id": "hfss_skill_millimirror",
+    "intent": {
+      "audience": "engineer",
+      "metrics": [
+        "S11"
+      ],
+      "summary": "Metal-backed 3D-printed dielectric cuboid reflective metasurface at 60 GHz (57-71 GHz WiGig band).",
+      "task_type": "ris_optimization"
+    },
+    "source_refs": [
+      {
+        "id": "source_skill_profile",
+        "kind": "local_file",
+        "label": "MetaClaw HFSS skill profile millimirror",
+        "sha256": "6facf3df5d0e589729713f4c99e0b21739d6235dd660a5635d54052d5c5a50e7",
+        "uri": "python/simulation/skills/millimirror.json"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "frame": "frame_ground",
+      "geometry": {
+        "bounds": [
+          2.5,
+          2.5,
+          0.015
+        ],
+        "kind": "box",
+        "parameters": {
+          "size": [
+            2.5,
+            2.5,
+            0.015
+          ]
+        }
+      },
+      "id": "node_ground",
+      "kind": "object",
+      "label": "ground",
+      "material_slots": [
+        {
+          "material_id": "mat_copper",
+          "slot": "body",
+          "thickness": {
+            "unit": "mm",
+            "value": 0.015
+          }
+        }
+      ],
+      "semantic_tags": [
+        "unit_cell_layer",
+        "metal",
+        "ground_plane"
+      ],
+      "source_path": "canonical.layers[0]"
+    },
+    {
+      "frame": "frame_substrate",
+      "geometry": {
+        "bounds": [
+          2.5,
+          2.5,
+          1.0
+        ],
+        "kind": "box",
+        "parameters": {
+          "size": [
+            2.5,
+            2.5,
+            1.0
+          ]
+        }
+      },
+      "id": "node_substrate",
+      "kind": "object",
+      "label": "substrate",
+      "material_slots": [
+        {
+          "material_id": "mat_hp_pa_12",
+          "slot": "body",
+          "thickness": {
+            "unit": "mm",
+            "value": 1.0
+          }
+        }
+      ],
+      "parameterization": {
+        "nominal_value": 1.0,
+        "thickness_mm": {
+          "field": "thickness_mm",
+          "max": 2.0,
+          "min": 0.5
+        },
+        "unit": "mm"
+      },
+      "semantic_tags": [
+        "unit_cell_layer",
+        "dielectric",
+        "substrate"
+      ],
+      "source_path": "canonical.layers[1]"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel_node_substrate_on_node_ground",
+      "kind": "layered_on",
+      "source": "node_substrate",
+      "target": "node_ground"
+    }
+  ],
+  "schema": {
+    "name": "metaclaw.simir",
+    "version": "0.1"
+  },
+  "sensors": [],
+  "studies": [
+    {
+      "frequency": {
+        "unit": "GHz",
+        "value": 60.0
+      },
+      "frequency_sweeps": [
+        {
+          "id": "sweep_operating_band",
+          "name": "OperatingBand",
+          "points": 141,
+          "save_fields": false,
+          "save_rad_fields": false,
+          "start": {
+            "unit": "GHz",
+            "value": 57.0
+          },
+          "stop": {
+            "unit": "GHz",
+            "value": 71.0
+          },
+          "sweep_type": "Interpolating",
+          "type": "linear_count"
+        }
+      ],
+      "id": "study_millimirror_frequency_domain",
+      "kind": "fem_frequency_domain",
+      "outputs": [
+        {
+          "format": "csv",
+          "kind": "s_parameters",
+          "properties": {
+            "expression": "S(1,1)",
+            "primary_sweep": "Freq",
+            "report_category": "modal_solution",
+            "report_name": "MetaClaw_millimirror_S11",
+            "setup_sweep": "OperatingBand"
+          },
+          "source_path": "canonical.outputs[0]",
+          "target": "S11"
+        }
+      ],
+      "solver_hints": {
+        "hfss_solution_type": "Modal",
+        "preferred_target": "hfss"
+      },
+      "target_nodes": [
+        "node_ground",
+        "node_substrate"
+      ]
+    }
+  ],
+  "units": {
+    "angle": "deg",
+    "coordinate_system": "right_handed_z_up",
+    "frequency": "GHz",
+    "length": "mm",
+    "temperature": "K",
+    "time": "ns"
+  }
+}
