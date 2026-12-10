@@ -5,6 +5,13 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 
+[assembly: AssemblyTitle("MetaClaw Suite Launcher")]
+[assembly: AssemblyProduct("MetaClaw")]
+[assembly: AssemblyCompany("MetaHz")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyInformationalVersion("1.0.0")]
+
 internal static class Launcher {
   static void PlainPath(string path) {
     for (string p = Path.GetFullPath(path); !string.IsNullOrEmpty(p); p = Path.GetDirectoryName(p)) {

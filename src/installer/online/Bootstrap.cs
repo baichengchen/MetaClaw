@@ -8,6 +8,13 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 
+[assembly: AssemblyTitle("MetaClaw Online Installer")]
+[assembly: AssemblyProduct("MetaClaw")]
+[assembly: AssemblyCompany("MetaHz")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyInformationalVersion("1.0.0")]
+
 // The executable contains compressed application code, never Node or Python.
 internal static class Bootstrap {
   private const string NodeUrl = "@NODE_URL@";

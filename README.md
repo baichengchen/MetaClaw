@@ -59,3 +59,7 @@ print(summary.designs, summary.variables)
 
 - **License**: [MetaHz Community License 1.0](LICENSE) (also published at [metahz.ai/license](https://metahz.ai/license))
 - **Contact**: [cs@metahz.ai](mailto:cs@metahz.ai)
+
+## Code Signing Policy
+
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). See [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md) and [LICENSE](LICENSE) (Apache-2.0).

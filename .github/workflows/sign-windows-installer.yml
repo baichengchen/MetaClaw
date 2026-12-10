@@ -1,0 +1,160 @@
+# Release signing contact: cs@metahz.ai
+name: Sign Windows online installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Same protected release tag as the selected workflow ref (for example v1.2.3)
+        type: string
+        required: true
+      artifact_name:
+        description: Unsigned workflow artifact name (must start with unsigned-)
+        type: string
+        required: true
+        default: unsigned-windows-installer
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'baichengchen/MetaClaw'
+    runs-on: windows-2022
+    outputs:
+      unsigned-id: ${{ steps.unsigned.outputs.artifact-id }}
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
+      UNSIGNED_NAME: ${{ inputs.artifact_name || 'unsigned-windows-installer' }}
+    steps:
+      - name: Enable long paths for the Windows checkout
+        run: git config --global core.longpaths true
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - name: Bind the run to the protected release source
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_PROTECTED -ne 'true') { throw 'The workflow ref must be protected.' }
+          if ($env:UNSIGNED_NAME -cnotmatch '\Aunsigned-[A-Za-z0-9._-]{1,64}\z') {
+            throw 'Use unsigned- followed by 1 to 64 letters, digits, dots, hyphens or underscores.'
+          }
+          $tagRef = "refs/tags/$env:RELEASE_TAG"
+          if ($env:RELEASE_TAG -cnotlike 'v*') { throw 'Expected a v* release tag.' }
+          git check-ref-format $tagRef
+          if ($LASTEXITCODE -ne 0) { throw 'Invalid release tag.' }
+          if ($env:GITHUB_REF -cne $tagRef) {
+            throw 'Run this workflow on the specified protected release tag.'
+          }
+          $tagCommit = git rev-parse --verify --end-of-options "${tagRef}^{commit}"
+          if ($LASTEXITCODE -ne 0 -or $tagCommit -cne $env:GITHUB_SHA) {
+            throw 'The release tag must identify the commit that triggered this workflow.'
+          }
+          git merge-base --is-ancestor $tagCommit refs/remotes/origin/main
+          if ($LASTEXITCODE -ne 0) { throw 'The release commit must belong to main.' }
+
+      - uses: actions/setup-python@v5
+        id: python
+        with:
+          python-version: '3.11.7'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+
+      - name: Test the signature verifier
+        run: node --test scripts/tests/verify-trusted-signature.test.mjs
+
+      - name: Materialize the installer profile from its tracked release data
+        shell: python
+        run: |
+          import json
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path.cwd() / 'python'))
+          from metaclaw_core.yaml_io import write_yaml
+
+          profile = Path('rust/metaclaw-runtime/src/flexible_service/printed/profile.json')
+          target = Path('python/metaclaw_solvers/flexible_antenna/surface_qualification.yaml')
+          if not target.exists():
+              write_yaml(target, json.loads(profile.read_bytes()))
+
+      - name: Build the unsigned installer for the recorded public suite
+        shell: pwsh
+        env:
+          METACLAW_BUILD_PYTHON: ${{ steps.python.outputs.python-path }}
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run bundle:whatsapp
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node scripts/package-online-installer.mjs --published-suite-default
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload unsigned build for SignPath origin verification
+        id: unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.UNSIGNED_NAME }}-attempt-${{ github.run_attempt }}
+          path: output/online-installer/MetaClaw-Setup-Online.exe
+          if-no-files-found: error
+
+  sign:
+    needs: build
+    runs-on: windows-2022
+    environment: release-signing
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            /scripts/verify-trusted-signature.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+
+      - name: Sign this run's installer with SignPath Foundation
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: metaclaw
+          signing-policy-slug: release-signing
+          github-artifact-id: ${{ needs.build.outputs.unsigned-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 7200
+          output-artifact-directory: ${{ runner.temp }}/signpath-signed
+
+      - name: Verify public trust, publisher and RFC 3161 timestamp
+        shell: pwsh
+        run: |
+          $sdkBin = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
+          $sdk = Get-ChildItem -LiteralPath $sdkBin -Directory |
+            Where-Object { $_.Name -match '^10\.\d+\.\d+\.\d+$' -and (Test-Path -LiteralPath (Join-Path $_.FullName 'x64\signtool.exe') -PathType Leaf) } |
+            Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          if (-not $sdk) { throw 'Windows SDK x64 SignTool is required.' }
+          $signtool = Join-Path $sdk.FullName 'x64\signtool.exe'
+          $signedExe = Join-Path $env:RUNNER_TEMP 'signpath-signed\MetaClaw-Setup-Online.exe'
+          # The helper runs signtool verify /pa /all /tw /v, then checks the embedded timestamp type.
+          node scripts/verify-trusted-signature.mjs --signtool $signtool --expected-publisher 'SignPath Foundation' $signedExe
+          exit $LASTEXITCODE
+
+      - name: Upload verified installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-windows-installer-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/signpath-signed/MetaClaw-Setup-Online.exe
+          if-no-files-found: error
